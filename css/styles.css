@@ -1253,11 +1253,11 @@ textarea.text-input { min-height: 120px; resize: vertical; }
   .compare-row:hover .before { opacity: .55; }
   .compare-row:hover .after { translate: 0 -3px; box-shadow: var(--shadow-lift); }
 
-  /* coloured feature cards: two waves sweep in from the bottom-left corner */
-  .feature-card[class*="card-"]:hover::before,
-  .feature-card[class*="card-"]:focus-within::before,
-  .feature-card[class*="card-"]:hover::after,
-  .feature-card[class*="card-"]:focus-within::after { clip-path: circle(150% at 0% 100%); }
+  /* coloured feature cards and the unmetered band: two waves sweep in from the bottom-left corner */
+  :is(.feature-card[class*="card-"], .unmetered-band):hover::before,
+  :is(.feature-card[class*="card-"], .unmetered-band):focus-within::before,
+  :is(.feature-card[class*="card-"], .unmetered-band):hover::after,
+  :is(.feature-card[class*="card-"], .unmetered-band):focus-within::after { clip-path: circle(150% at 0% 100%); }
 }
 
 /* ---- coloured feature cards: wave reveal (hover only, see block above) ----
@@ -1267,12 +1267,13 @@ textarea.text-input { min-height: 120px; resize: vertical; }
 .feature-card.card-sage, .feature-card.card-lavender { --wave: var(--cream-card); }
 .feature-card.card-ochre, .feature-card.card-peach { --wave: var(--terracotta); }
 .feature-card.card-cream { --wave: var(--ochre); }
+.unmetered-band { --wave: var(--terracotta); }
 
-.feature-card[class*="card-"] { position: relative; isolation: isolate; overflow: hidden; }
+:is(.feature-card[class*="card-"], .unmetered-band) { position: relative; isolation: isolate; overflow: hidden; }
 /* :where() keeps this at zero specificity, so children that set their own position still win */
-:where(.feature-card[class*="card-"]) > * { position: relative; z-index: 1; }
-.feature-card[class*="card-"]::before,
-.feature-card[class*="card-"]::after {
+:where(:is(.feature-card[class*="card-"], .unmetered-band)) > * { position: relative; z-index: 1; }
+:is(.feature-card[class*="card-"], .unmetered-band)::before,
+:is(.feature-card[class*="card-"], .unmetered-band)::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: 0; z-index: 0; pointer-events: none;
   background: var(--wave);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200' preserveAspectRatio='none'%3E%3Cpath d='M0 46 C60 6 120 6 180 38 S300 78 400 22 V200 H0Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
@@ -1281,15 +1282,18 @@ textarea.text-input { min-height: 120px; resize: vertical; }
   transition: clip-path .7s cubic-bezier(.3, .7, .2, 1);
 }
 /* back wave: taller and softer */
-.feature-card[class*="card-"]::before { height: 52%; opacity: .45; }
+:is(.feature-card[class*="card-"], .unmetered-band)::before { height: 52%; opacity: .45; }
 /* front wave: shorter, solid, follows a beat later */
-.feature-card[class*="card-"]::after {
+:is(.feature-card[class*="card-"], .unmetered-band)::after {
   height: 32%;
   -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200' preserveAspectRatio='none'%3E%3Cpath d='M0 30 C70 70 140 70 210 34 S330 0 400 40 V200 H0Z'/%3E%3C/svg%3E");
           mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200' preserveAspectRatio='none'%3E%3Cpath d='M0 30 C70 70 140 70 210 34 S330 0 400 40 V200 H0Z'/%3E%3C/svg%3E");
   transition-delay: .08s;
 }
-.feature-card[class*="card-"]:not(:hover)::after { transition-delay: 0s; }
+:is(.feature-card[class*="card-"], .unmetered-band):not(:hover)::after { transition-delay: 0s; }
+/* the band is wide and short, so its waves sit lower to stay clear of the text */
+.unmetered-band.unmetered-band::before { height: 34%; }
+.unmetered-band.unmetered-band::after { height: 16%; }
 
 /* ---- reduced motion: keep colour feedback, drop movement ---- */
 @media (prefers-reduced-motion: reduce) {
@@ -1302,7 +1306,7 @@ textarea.text-input { min-height: 120px; resize: vertical; }
   .pricing-tier.featured, .price.price-swap,
   .showcase-panel.active, .shot-panel.active, .faq details[open] > *:not(summary) { animation: none; }
   .faq summary::after { transition: none; }
-  .feature-card[class*="card-"]::before, .feature-card[class*="card-"]::after { transition: opacity .2s ease; transition-delay: 0s; }
+  :is(.feature-card[class*="card-"], .unmetered-band)::before, :is(.feature-card[class*="card-"], .unmetered-band)::after { transition: opacity .2s ease; transition-delay: 0s; }
   .faq details::details-content { transition: none; }
 }
 
