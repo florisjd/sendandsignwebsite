@@ -62,7 +62,7 @@
       "@type": "AggregateOffer",
       "priceCurrency": "AUD",
       "lowPrice": "30",
-      "highPrice": "120",
+      "highPrice": "240",
       "offerCount": "3",
       "url": "https://sendandsign.online/pricing"
     }
@@ -102,7 +102,7 @@
         "name": "Which file types are supported?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "PDFs, interactive HTML proposals and Word (.docx) files. Word files are converted to PDF and saved beside the original in SharePoint, so you can check the PDF before sending it. Save Excel and PowerPoint files as PDF first."
+          "text": "PDFs, interactive HTML proposals (Tier 3) and Word (.docx) files. Word files are converted to PDF and saved beside the original in SharePoint, so you can check the PDF before sending it. Save Excel and PowerPoint files as PDF first."
         }
       },
       {
@@ -119,6 +119,14 @@
         "acceptedAnswer": {
           "@type": "Answer",
           "text": "No. Transform with Claude is optional and uses Anthropic's commercial Claude API. Under Anthropic's Commercial Terms, your documents are never used to train Claude or any other model, stay confidential and are never made public. Anthropic deletes them within 30 days, and we never write them to disk. Core signing never uses AI."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can we fix a mistake after sending?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. While an envelope is out for signature you can fix or replace a recipient who hasn't signed, resend one person's link, or replace the document before anyone signs. Old links stop working and every change is recorded in the audit trail. Finished, declined, revoked or expired envelopes can be re-issued from a pre-filled wizard."
         }
       },
       {
@@ -322,7 +330,7 @@
         <article class="feature-card card-sage reveal">
           <p class="eyebrow" style="color:var(--body-strong)">Interactive proposals</p>
           <h3 class="display-sm">Turn static PDFs into interactive proposals.</h3>
-          <p>Clients tick options and pick pricing tiers while totals and 10% GST recalculate on our server. Use optional <strong>Transform with Claude</strong> to build proposals in minutes.</p>
+          <p>Clients tick options and pick pricing tiers while totals and 10% GST recalculate on our server. Use optional <strong>Transform with Claude</strong> to build proposals in minutes. Included in Tier 3.</p>
           <div class="ui">
             <div class="ui-title">Interactive proposal <span class="chip chip-ok">Server-verified total</span></div>
             <div class="ui-sub">AUD totals &amp; GST locked into the signed copy</div>
@@ -506,8 +514,12 @@
           <p>No. Transform with Claude is optional and uses Anthropic&#39;s commercial Claude API. Under Anthropic&#39;s Commercial Terms, your documents are never used to train Claude or any other model, stay confidential and are never made public. Anthropic deletes them within 30 days, and we never write them to disk. Core signing never uses AI. <a class="text-link" href="/transform-with-claude#ai-privacy">How your data is protected</a>.</p>
         </details>
         <details>
+          <summary>Can we fix a mistake after sending?</summary>
+          <p>Yes. While an envelope is out for signature you can fix or replace a recipient who hasn&#39;t signed, resend one person&#39;s link, or replace the document before anyone signs. Old links stop working and every change is recorded in the audit trail. Finished, declined, revoked or expired envelopes can be re-issued from a pre-filled wizard. <a class="text-link" href="/features#edit">How editing works</a>.</p>
+        </details>
+        <details>
           <summary>Which file types are supported?</summary>
-          <p>PDFs, interactive HTML proposals and Word (<code>.docx</code>) files. Word files are converted to PDF and saved beside the original in SharePoint, so you can check the PDF before sending it. Save Excel and PowerPoint files as PDF first. <a class="text-link" href="/features#word">How Word conversion works</a>.</p>
+          <p>PDFs, interactive HTML proposals (Tier 3) and Word (<code>.docx</code>) files. Word files are converted to PDF and saved beside the original in SharePoint, so you can check the PDF before sending it. Save Excel and PowerPoint files as PDF first. <a class="text-link" href="/features#word">How Word conversion works</a>.</p>
         </details>
         <details>
           <summary>How long does installation take?</summary>

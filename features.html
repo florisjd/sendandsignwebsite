@@ -132,7 +132,7 @@
         <h2 class="display-md">A 2-step New Envelope wizard.</h2>
         <p class="lead mt-md">Pick the document, add recipients, send. That's it.</p>
         <ul class="check-list mt-lg">
-          <li><span><strong>Step 1 — Choose document.</strong> Browse any permitted site, library or folder with breadcrumb navigation, file type, size and modified date. Supports PDFs, interactive HTML proposals and Word (<code>.docx</code>) files, which are <a class="text-link" href="#word">converted to PDF</a> for you to check before sending. Save Excel and PowerPoint files as PDF first.</span></li>
+          <li><span><strong>Step 1 — Choose document.</strong> Browse any permitted site, library or folder with breadcrumb navigation, file type, size and modified date. Supports PDFs, interactive HTML proposals (Tier 3) and Word (<code>.docx</code>) files, which are <a class="text-link" href="#word">converted to PDF</a> for you to check before sending. Save Excel and PowerPoint files as PDF first.</span></li>
           <li><span><strong>Step 2 — Recipients &amp; attachments.</strong> Single or multi-signature (up to 20 signers), plus optional supporting files from SharePoint or your computer with a live size indicator.</span></li>
           <li><span><strong>One central hub across sites &amp; Teams.</strong> Connect multiple SharePoint sites and Microsoft Teams (personal app or channel tab) to one master tracking list via the Admin menu.</span></li>
           <li><span><strong>Starts from your own mailbox.</strong> Your invitation comes from your Microsoft 365 account with your usual email signature, so clients recognise it. Codes, automatic reminders, later sequential turns and completion emails come from the <a class="text-link" href="/signing-bridge">signing bridge</a> mail service.</span></li>
@@ -291,6 +291,7 @@
           <li><strong>Open folder</strong> jumps straight to the SharePoint folder with the original and signed copy</li>
           <li>Automatic reminders every 2, 3, 5 or 7 days (or off), plus one-click reminders that issue a fresh link and retire the old one; links expire after 7 to 90 days (14 by default)</li>
           <li>Revoke any unused link with a clear confirmation step</li>
+          <li><a class="text-link" href="#edit">Edit a sent envelope or re-issue a finished one</a> without starting from scratch</li>
         </ul>
       </div>
       <div class="mockup-frame has-shot card-ochre reveal">
@@ -315,6 +316,28 @@
   </section>
 
   <!-- More features grid -->
+  <section class="section anchor-offset" id="edit" style="padding-top:0" aria-labelledby="edit-title">
+    <div class="container">
+      <div class="feature-card card-ochre reveal" style="padding:48px">
+        <div class="split" style="align-items:start">
+          <div>
+            <span class="badge-pill badge-live"><span class="dot"></span> New · Every plan</span>
+            <h2 id="edit-title" class="display-md mt-md">Made a mistake? Fix it without starting again.</h2>
+            <p class="mt-md">Wrong email address, the wrong person, or an out-of-date document? Edit the envelope from the dashboard while it's still out for signature. Once an envelope is finished, re-issue it from a wizard that's already filled in.</p>
+            <p class="body-sm mt-md">Adding or removing recipients and changing the signing order aren't supported: re-issue the envelope instead.</p>
+          </div>
+          <ul class="check-list" style="margin-top:8px">
+            <li><strong>Fix or swap a recipient</strong> who hasn't signed yet, or resend one person's link</li>
+            <li><strong>Replace the document</strong> before anyone has signed</li>
+            <li><strong>Re-issue</strong> a completed, declined, revoked or expired envelope with recipients and settings pre-filled</li>
+            <li><strong>Old links stop working</strong> straight away, and the identity check starts again. An access code requirement stays on</li>
+            <li><strong>Every change is on the record:</strong> recipient changes and replaced documents appear in the audit trail, with the previous email address masked</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="section" style="padding-top:0">
     <div class="container">
       <div class="section-head">
@@ -338,7 +361,7 @@
       <div class="feature-card card-ochre reveal" style="padding:48px">
         <div class="split" style="align-items:start">
           <div>
-            <span class="badge-pill badge-live"><span class="dot"></span> Live now</span>
+            <span class="badge-pill badge-live"><span class="dot"></span> Tier 3 and Custom</span>
             <h2 class="display-md mt-md">Interactive proposals &amp; Transform with Claude.</h2>
             <p class="mt-md">Turn static PDF quotes into interactive, mobile-friendly HTML proposals where clients tick add-ons, choose pricing tiers and fill in fields before signing. AUD totals and 10% GST are recalculated on our server and locked into the signed copy.</p>
             <p class="body-sm mt-md"><strong>Voluntary add-on:</strong> <em>Transform with Claude</em> is part of Tier 3 and you must agree to it first. When used, the PDF you select is sent to Anthropic in the United States. It is <strong>never used to train AI models</strong>, never made public, and deleted by Anthropic within 30 days (<a class="text-link" href="/transform-with-claude#ai-privacy">how your data is protected</a>). A text check compares the result with your original before you approve it. <a class="text-link" href="/transform-with-claude">What is sent and how it is handled</a>.</p>

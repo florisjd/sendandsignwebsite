@@ -72,10 +72,10 @@
           {
             "@type": "Offer",
             "name": "Tier 3",
-            "price": "120",
+            "price": "240",
             "priceCurrency": "AUD",
-            "priceSpecification": { "@type": "UnitPriceSpecification", "price": "120", "priceCurrency": "AUD", "valueAddedTaxIncluded": false },
-            "description": "Everything in Tier 2 plus optional Transform with Claude Document Studio (up to 100 PDF-to-HTML proposal transforms per month) and custom branding.",
+            "priceSpecification": { "@type": "UnitPriceSpecification", "price": "240", "priceCurrency": "AUD", "valueAddedTaxIncluded": false },
+            "description": "Everything in Tier 2 plus interactive HTML proposals, optional Transform with Claude Document Studio (up to 100 PDF-to-HTML proposal transforms per month) and custom branding.",
             "url": "https://sendandsign.online/pricing"
           }
         ]
@@ -183,8 +183,9 @@
               <ul class="check-list">
                 <li><strong>Up to 50 envelopes a month</strong> for one Microsoft 365 tenant</li>
                 <li>One signer per envelope (multi-signer routing is on Tier 2 and up)</li>
-                <li>Send and sign PDFs and interactive HTML proposals</li>
+                <li>Send and sign PDF documents</li>
                 <li>Word (<code>.docx</code>) to PDF conversion</li>
+            <li>Edit sent envelopes &amp; re-issue finished ones</li>
                 <li>6-digit email verification &amp; multi-page certificate</li>
                 <li><a class="text-link" href="/signer-verification">Two-factor access code &amp; passkeys</a> for signers</li>
                 <li>Same-folder save-back &amp; live dashboard</li>
@@ -203,8 +204,9 @@
           <p class="muted" id="sub-tier1">Core SharePoint &amp; Teams e-signing for everyday agreements.</p>
           <ul class="check-list">
             <li><strong>Unlimited, unmetered envelopes</strong> for your whole team (subject only to standard Microsoft 365 Outlook sending limits)</li>
-            <li>Send and sign PDFs and interactive HTML proposals</li>
+            <li>Send and sign PDF documents</li>
             <li>Word (<code>.docx</code>) to PDF conversion</li>
+            <li>Edit sent envelopes &amp; re-issue finished ones</li>
             <li>6-digit email verification &amp; multi-page certificate</li>
             <li><a class="text-link" href="/signer-verification">Two-factor access code &amp; passkeys</a> for signers</li>
             <li>Same-folder save-back &amp; live dashboard</li>
@@ -225,6 +227,7 @@
           <ul class="check-list">
             <li>Everything in Tier 1 (including unlimited envelopes)</li>
             <li>Word (<code>.docx</code>) to PDF conversion</li>
+            <li>Edit sent envelopes &amp; re-issue finished ones</li>
             <li>Up to 20 signers per envelope</li>
             <li>Parallel or strict sequential (1 → 2 → 3) order</li>
           </ul>
@@ -235,13 +238,14 @@
         <article class="pricing-tier featured reveal">
           <span class="badge-pill badge-on-dark"><span class="dot"></span> Most complete</span>
           <h2 class="title-lg">Tier 3</h2>
-          <div class="price" id="price-tier3">$120 <span class="price-cycle" style="font-size:15px;font-weight:500;opacity:.8">+ GST / month</span></div>
-          <p id="sub-tier3">Adds optional Transform with Claude Document Studio and your branding.</p>
+          <div class="price" id="price-tier3">$240 <span class="price-cycle" style="font-size:15px;font-weight:500;opacity:.8">+ GST / month</span></div>
+          <p id="sub-tier3">Adds interactive HTML proposals, optional Transform with Claude and your branding.</p>
           <ul class="check-list">
             <li>Everything in Tier 2 (unlimited envelopes)</li>
             <li>Word (<code>.docx</code>) to PDF conversion</li>
+            <li>Edit sent envelopes &amp; re-issue finished ones</li>
             <li><strong>Transform with Claude:</strong> up to 100 PDF-to-HTML proposal transforms per month</li>
-            <li>Turn PDFs into interactive, priced HTML proposals</li>
+            <li><strong>Interactive HTML proposals:</strong> clients tick options and pick pricing while AUD and GST totals recalculate</li>
             <li>Built-in text-fidelity check before sending</li>
             <li><strong>Custom branding:</strong> your logo &amp; colour on the signing portal and emails</li>
             <li>Voluntary add-on: you agree to it before use. <a href="/transform-with-claude" style="color:inherit">How it handles your data</a></li>
@@ -258,6 +262,7 @@
           <ul class="check-list">
             <li>Everything in Tier 3, with a Custom licence and Claude allowance</li>
             <li>Word (<code>.docx</code>) to PDF conversion</li>
+            <li>Edit sent envelopes &amp; re-issue finished ones</li>
             <li>Hosted in Australian Azure regions on your own domain</li>
             <li>Your encryption key, retention periods and mail service</li>
             <li>Your logo &amp; colours in the signing portal and emails</li>
@@ -269,7 +274,7 @@
         </article>
       </div>
       <p class="center muted body-sm mt-lg container">Prices are in Australian dollars and exclude GST, which is added at checkout and shown on your tax invoice. All paid plans include unlimited, unmetered envelopes — bounded only by
-        your standard Microsoft 365 Outlook sending limits. The Free plan allows 50 envelopes a month. Word-to-PDF conversion is included on every plan. The only other plan allowance is 100 <em>Transform with Claude</em>
+        your standard Microsoft 365 Outlook sending limits. The Free plan allows 50 envelopes a month. Word-to-PDF conversion and envelope editing and re-issue are included on every plan. The only other plan allowance is 100 <em>Transform with Claude</em>
         PDF-to-HTML transforms per month on Tier 3 (custom allowances available on Custom plans). <em>Transform with Claude</em> is a voluntary add-on you must agree to: when used, the PDF you select is sent to
         Anthropic in the United States, is never used to train AI models and is deleted by Anthropic within 30 days (<a class="text-link" href="/transform-with-claude#ai-privacy">details</a>). A Global or SharePoint Administrator can upgrade or renew inside
         SharePoint under <em>Admin → Licence &amp; plan</em>, by Stripe checkout or activation key.</p>
@@ -505,7 +510,7 @@
 
           if (p1) p1.innerHTML = '$300 <span class="price-cycle" style="font-size:15px;font-weight:500;opacity:.75">+ GST / year ($25/mo)</span>';
           if (p2) p2.innerHTML = '$600 <span class="price-cycle" style="font-size:15px;font-weight:500;opacity:.75">+ GST / year ($50/mo)</span>';
-          if (p3) p3.innerHTML = '$1,200 <span class="price-cycle" style="font-size:15px;font-weight:500;opacity:.8">+ GST / year ($100/mo)</span>';
+          if (p3) p3.innerHTML = '$2,400 <span class="price-cycle" style="font-size:15px;font-weight:500;opacity:.8">+ GST / year ($200/mo)</span>';
         } else {
           monthlyBtn.style.background = 'var(--teal)';
           monthlyBtn.style.color = '#ffffff';
