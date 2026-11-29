@@ -1641,3 +1641,41 @@ mark.todo { background: #ffe58a; color: #5a3d00; padding: 0 4px; border-radius: 
   .ci-phases .step-card::after { scale: 1 1; transition: none; }
   .motion .ci-bridge { animation: none; }
 }
+
+/* =========================================================
+   AI and confidential documents: prominent assurance band
+   ========================================================= */
+.ai-assurance {
+  background: var(--brand-teal); color: var(--on-dark);
+  border-radius: var(--r-xl); padding: 48px 56px;
+  border: 3px solid var(--sage);
+  box-shadow: 0 24px 48px -28px rgba(10, 26, 26, 0.55);
+}
+.ai-assurance-head { max-width: 760px; }
+.ai-assurance h2 { color: #fff; margin: var(--s-md) 0 0; }
+.ai-assurance .ai-no { color: var(--ochre); white-space: nowrap; }
+.ai-assurance-head p { color: rgba(255,255,255,.9); margin: var(--s-md) 0 0; }
+.ai-assurance-points {
+  list-style: none; margin: var(--s-xl) 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
+}
+.ai-assurance-points li {
+  position: relative; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14);
+  border-radius: var(--r-lg); padding: 20px 20px 20px 60px; color: rgba(255,255,255,.9); line-height: 1.55;
+}
+.ai-assurance-points li::before {
+  content: "\2713"; position: absolute; left: 18px; top: 18px;
+  width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--sage); color: #fff; font-weight: 700; font-size: 15px;
+}
+.ai-assurance-points strong { color: #fff; display: block; margin-bottom: 4px; font-size: 17px; }
+.ai-assurance-fine { margin: var(--s-lg) 0 0; font-size: 14px; color: rgba(255,255,255,.75); }
+.ai-assurance-fine a { color: #fff; text-decoration: underline; }
+.motion .ai-assurance.in .ai-assurance-points li { animation: chip-pop .45s var(--ease) both; }
+.motion .ai-assurance.in .ai-assurance-points li:nth-child(2) { animation-delay: .1s; }
+.motion .ai-assurance.in .ai-assurance-points li:nth-child(3) { animation-delay: .2s; }
+.motion .ai-assurance.in .ai-assurance-points li:nth-child(4) { animation-delay: .3s; }
+@media (max-width: 900px) {
+  .ai-assurance { padding: 32px 24px; }
+  .ai-assurance-points { grid-template-columns: 1fr; }
+}
