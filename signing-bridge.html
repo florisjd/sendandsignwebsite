@@ -146,7 +146,7 @@
             <tr><td>Where it came from</td><td>SharePoint site address and folder path. SharePoint access tokens are never sent</td></tr>
             <tr><td>Envelope details</td><td>Title, client name and email, signing order, governing law and the email-code identity check</td></tr>
             <tr><td>Recipients (1 to 20)</td><td>Name, email address, role, signing order and a hash of each signing link</td></tr>
-            <tr><td>Optional extras</td><td>Sender name, custom message and supporting attachments for later signers (deleted once their turn arrives); company name; custom colour and logo on Custom plans</td></tr>
+            <tr><td>Optional extras</td><td>Sender name, custom message and supporting attachments for later signers (deleted once their turn arrives); company name; custom colour and logo on Tier 3 and Custom plans</td></tr>
             <tr><td>Dashboard and actions</td><td>Status checks about every 30 seconds, confirmation that the signed file was saved (its fingerprint), reminders, cancellations, your hub site address and one-off licence activation keys</td></tr>
           </tbody>
         </table>
@@ -170,7 +170,7 @@
             <tr><td>Passkey (if the signer saves one)</td><td>A public key and signature counter, keyed by a SHA-256 hash of the signer's email address. No biometric data is received (<a class="text-link" href="/signer-verification#passkeys">details</a>)</td></tr>
             <tr><td>Consent</td><td>Acceptance of electronic signing, with the version and a fingerprint of the exact wording</td></tr>
             <tr><td>Signature and choices</td><td>Drawn, typed or uploaded signature, optional adopted name, signature position, and any proposal options or text entered</td></tr>
-            <tr><td>Network evidence</td><td>IP address, browser details, and times in UTC and AWST, captured automatically</td></tr>
+            <tr><td>Network evidence</td><td>IP address, browser details, and times in UTC and the Australian time zone chosen for the envelope (Perth by default), captured automatically</td></tr>
             <tr><td>If they decline</td><td>Any reason they type, with IP address, browser details and time</td></tr>
             <tr><td>Download</td><td>A hashed download link for the signed copy, active during the 7-day window</td></tr>
           </tbody>
@@ -190,7 +190,7 @@
         <article class="content-card reveal"><h3 class="title-md">2. Encrypt and store</h3><p>The envelope is encrypted. Only lookup details (envelope and tenant IDs, status and dates) and hashes sit outside the encrypted record.</p></article>
         <article class="content-card reveal"><h3 class="title-md">3. Verify the signer</h3><p>The signer opens their link, receives a code by email and enters it before seeing the document.</p></article>
         <article class="content-card reveal"><h3 class="title-md">4. Seal</h3><p>Signatures are applied and a certificate and audit trail are added. Proposal totals and 10% GST are recalculated by the server. A new SHA-256 fingerprint is made.</p></article>
-        <article class="content-card reveal"><h3 class="title-md">5. Record and email</h3><p>Each event is added to a hash-chained audit trail. The bridge emails codes, automated reminders (after 5 days), turn invitations and completion notices through its own mail service. The sender’s first invitations and manual reminders go from their Microsoft 365 mailbox. Signed PDFs up to 10 MB are attached; HTML proposals are sent as a link.</p></article>
+        <article class="content-card reveal"><h3 class="title-md">5. Record and email</h3><p>Each event is added to a hash-chained audit trail. The bridge emails codes, automated reminders (every 5 days unless the sender picks 2, 3 or 7 days or turns them off), turn invitations and completion notices through its own mail service. The sender’s first invitations and manual reminders go from their Microsoft 365 mailbox. Signed PDFs up to 10 MB are attached; HTML proposals are sent as a link.</p></article>
         <article class="content-card reveal"><h3 class="title-md">6. Return and delete</h3><p>Your SharePoint web part saves the signed copy to the original folder using the sender’s own permissions. Once the fingerprint is confirmed, the original document is deleted from the bridge.</p></article>
       </div>
     </div>

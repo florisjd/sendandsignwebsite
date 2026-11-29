@@ -141,7 +141,7 @@
       <div class="section-head"><p class="eyebrow">How it works</p><h2 class="display-md">SharePoint in, SharePoint back.</h2></div>
       <div class="grid grid-3">
         <div class="content-card"><p class="eyebrow">1 · Inside your tenant</p><h3 class="title-md">Send from a library</h3><p>Staff pick a PDF or interactive HTML proposal they can already open (save Office files as PDF first), add 1 to 20 recipients and send the invitation from their own Microsoft 365 mailbox. Parallel or sequential routing is available from Tier 2; in a sequence, later turns are emailed by the Signing Bridge.</p></div>
-        <div class="content-card"><p class="eyebrow">2 · Outside SharePoint</p><h3 class="title-md">Client signs with no login</h3><p>The signer opens a single-use link, enters a 6-digit email code, accepts electronic consent, then draws, types or uploads a signature. IP address, browser, consent fingerprint and UTC and AWST times are recorded.</p></div>
+        <div class="content-card"><p class="eyebrow">2 · Outside SharePoint</p><h3 class="title-md">Client signs with no login</h3><p>The signer opens a single-use link, enters a 6-digit email code, accepts electronic consent, then draws, types or uploads a signature. IP address, browser, consent fingerprint and times in UTC and the envelope’s Australian time zone are recorded.</p></div>
         <div class="content-card"><p class="eyebrow">3 · Back in SharePoint</p><h3 class="title-md">Signed copy filed beside the original</h3><p>A certificate and audit trail are added. Your web part checks the file’s fingerprint and saves it to the same folder using the signed-in user’s permissions. Everyone receives a completion email (PDF attached up to 10 MB; HTML as a 7-day download link).</p></div>
       </div>
       <p class="body-sm muted mt-md">Built for simple commercial contracts under s 10 of the <em>Electronic Transactions Act 1999</em> (Cth) and the State and Territory equivalents. Not for deeds, <em>Corporations Act</em> s 127 executions, wills or witnessed instruments. <a class="text-link" href="/compliance">Compliance details</a>.</p>
@@ -392,10 +392,10 @@ foreach ($req in $pending) {
           <thead><tr><th scope="col">Plan</th><th scope="col">What’s included</th></tr></thead>
           <tbody>
             <tr><td><strong>Free</strong></td><td>Single-signer signing for one tenant, up to 50 envelopes a month. For solo workers and teams of two or three</td></tr>
-            <tr><td><strong>Tier 1</strong></td><td>Single-signer PDF and HTML signing, email code check, certificate, verified save-back, dashboard, automatic 5-day and manual reminders, hub and Teams, audit archiving, CC recipients</td></tr>
+            <tr><td><strong>Tier 1</strong></td><td>Single-signer PDF and HTML signing, email code check, certificate, verified save-back, dashboard, automatic reminders every 2, 3, 5 or 7 days or off, link expiry of 7 to 90 days, your own signed file name pattern, Australian state time zones, manual reminders, hub and Teams, audit archiving, CC recipients</td></tr>
             <tr><td><strong>Tier 2</strong></td><td>Tier 1 plus multi-signer routing (parallel or sequential, up to 20 recipients per envelope)</td></tr>
-            <tr><td><strong>Tier 3</strong></td><td>Tier 2 plus <a class="text-link" href="/transform-with-claude">Transform with Claude</a> (voluntary): 100 transforms a month, 5 refinements each</td></tr>
-            <tr><td><strong>Custom</strong></td><td>Tier 3 plus your logo and colour on the portal and bridge emails, and custom Claude limits</td></tr>
+            <tr><td><strong>Tier 3</strong></td><td>Tier 2 plus <a class="text-link" href="/transform-with-claude">Transform with Claude</a> (voluntary): 100 transforms a month, 5 refinements each, and your logo and colour on the portal and bridge emails</td></tr>
+            <tr><td><strong>Custom</strong></td><td>Tier 3 plus custom Claude limits, or <a class="text-link" href="/custom-implementation">your own signing bridge in Australian Azure</a></td></tr>
           </tbody>
         </table>
       </div>
