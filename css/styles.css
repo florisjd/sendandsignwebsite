@@ -1698,3 +1698,11 @@ mark.todo { background: #ffe58a; color: #5a3d00; padding: 0 4px; border-radius: 
 @media (prefers-reduced-motion: reduce) {
   .brand-demo-top, .brand-demo-logo, .brand-demo-btn, .brand-demo-swatches button { transition: none; }
 }
+
+/* Branding page demo: button shape and "Secured by" note */
+.brand-demo-btn { border-radius: var(--brand-radius, 999px); transition: background-color .35s ease, color .35s ease, border-radius .3s ease; }
+.brand-demo-secured { margin-top: 10px; font-size: 11px; color: var(--muted); }
+.brand-demo-shapes { display: flex; gap: 8px; }
+.brand-demo-shapes button { font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--hairline); background: var(--canvas); color: var(--ink); cursor: pointer; }
+.brand-demo-shapes button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.brand-demo-shapes button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }

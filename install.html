@@ -27,7 +27,7 @@
   <link rel="icon" href="assets/favicon-48.png" type="image/png" sizes="48x48">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="stylesheet" href="css/styles.css?v=20261130a">
+  <link rel="stylesheet" href="css/styles.css?v=20261130b">
 <script>
   (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
   new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -46,6 +46,30 @@
     #main .ig-checks { grid-template-columns: minmax(0, 1fr); }
     @media (max-width: 767px) { #main .grid, #main .ig-layout, #main .ig-prereq { grid-template-columns: minmax(0, 1fr); } }
   </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://sendandsign.online/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Install guide",
+          "item": "https://sendandsign.online/install"
+        }
+      ]
+    }
+  ]
+}
+  </script>
 </head>
 
 <body>
@@ -316,7 +340,7 @@ foreach ($req in $pending) {
               <p class="mt-lg">On first launch these are created for you in SharePoint:</p>
               <div class="grid grid-3">
                 <div class="content-card"><p class="eyebrow">SharePoint list</p><h4 class="title-sm"><code>SendAndSignTracking</code></h4><p class="body-sm">Status, recipients, SHA-256 hashes, origin folder and hash-chained audit logs. Raw signing tokens are never stored here.</p></div>
-                <div class="content-card"><p class="eyebrow">SharePoint list</p><h4 class="title-sm"><code>SendAndSignSettings</code></h4><p class="body-sm">Your <a class="text-link" href="/branding-and-settings">branding and organisation settings</a>: logo address and colour (Tier 3 and Custom), signature footer, default timezone and file name pattern.</p></div>
+                <div class="content-card"><p class="eyebrow">SharePoint list</p><h4 class="title-sm"><code>SendAndSignSettings</code></h4><p class="body-sm">Your <a class="text-link" href="/branding-and-settings">branding and organisation settings</a>: logo, colours, messages, contact card and brand profiles, plus signature footer, default timezone and file name pattern.</p></div>
                 <div class="content-card"><p class="eyebrow">Library folder</p><h4 class="title-sm"><code>SendAndSign_Archive</code></h4><p class="body-sm">Administrators’ tamper-evident JSON audit archive files.</p></div>
               </div>
               <p class="ig-note mt-md"><strong>Setup Doctor</strong> detects a missed consent or API approval and links you to the fix. Admins also get a three-step <strong>Getting Started</strong> checklist.</p>
@@ -394,7 +418,7 @@ foreach ($req in $pending) {
             <tr><td><strong>Free</strong></td><td>Single-signer signing for one tenant, up to 50 envelopes a month. For solo workers and teams of two or three</td></tr>
             <tr><td><strong>Tier 1</strong></td><td>Single-signer PDF signing, email code check, certificate, verified save-back, dashboard, automatic reminders every 2, 3, 5 or 7 days or off, link expiry of 7 to 90 days, your own signed file name pattern, Australian state time zones, manual reminders, editing sent envelopes and re-issuing finished ones, hub and Teams, audit archiving, CC recipients</td></tr>
             <tr><td><strong>Tier 2</strong></td><td>Tier 1 plus multi-signer routing (parallel or sequential, up to 20 recipients per envelope)</td></tr>
-            <tr><td><strong>Tier 3</strong></td><td>Tier 2 plus interactive HTML proposals, <a class="text-link" href="/transform-with-claude">Transform with Claude</a> (voluntary): 100 transforms a month, 5 refinements each, and your logo and colour on the portal and bridge emails</td></tr>
+            <tr><td><strong>Tier 3</strong></td><td>Tier 2 plus interactive HTML proposals, <a class="text-link" href="/transform-with-claude">Transform with Claude</a> (voluntary): 100 transforms a month, 5 refinements each</td></tr>
             <tr><td><strong>Custom</strong></td><td>Tier 3 plus custom Claude limits, or <a class="text-link" href="/custom-implementation">your own signing bridge in Australian Azure</a></td></tr>
           </tbody>
         </table>

@@ -27,7 +27,7 @@
   <link rel="icon" href="assets/favicon-48.png" type="image/png" sizes="48x48">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="stylesheet" href="css/styles.css?v=20261130a">
+  <link rel="stylesheet" href="css/styles.css?v=20261130b">
 <script>
   (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
   new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -35,6 +35,81 @@
   'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
   })(window,document,'script','dataLayer','GTM-5B7S4TZL');
 </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://sendandsign.online/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Security",
+          "item": "https://sendandsign.online/security"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Signer 2FA & passkeys",
+          "item": "https://sendandsign.online/signer-verification"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do signers need a Microsoft 365 account or an app for the access code or passkeys?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Both work in Safari, Chrome, Edge and Firefox on phones and computers, with no guest accounts and nothing to install."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Send & Sign store fingerprints or Face ID data?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Never. Biometric checks happen inside the secure hardware of the signer's own device. We store only a public key, indexed by a SHA-256 hash of the signer's email address."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do the access code or passkeys cost extra per envelope?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Both are included at $0 per envelope on every Send & Sign plan."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if a signer uses an office PC without a fingerprint reader or camera?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The browser shows a passkey QR code they can scan with their iPhone or Android phone. Or they can verify with the email code and the out-of-band access code."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if a signer gets a new phone and loses their passkey?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They let the sender know. The sender, signed in to SharePoint, can allow a fallback to the email code and access code for that envelope, so nobody with only email access can get around the passkey."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
 </head>
 
 <body>
