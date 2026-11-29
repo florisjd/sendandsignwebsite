@@ -13,9 +13,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Install guide — Send &amp; Sign</title>
-  <meta name="description" content="Install Send &amp; Sign in 3–5 minutes: connect Microsoft 365, upload the package, approve five delegated permissions, add the web part and run a test.">
+  <meta name="description" content="Install Send &amp; Sign in 3–5 minutes: connect Microsoft 365, upload the package, approve four delegated permissions, add the web part and run a test.">
   <meta property="og:title" content="Install guide — Send &amp; Sign">
-  <meta property="og:description" content="Install Send &amp; Sign in 3–5 minutes: connect Microsoft 365, upload the package, approve five delegated permissions, add the web part and run a test.">
+  <meta property="og:description" content="Install Send &amp; Sign in 3–5 minutes: connect Microsoft 365, upload the package, approve four delegated permissions, add the web part and run a test.">
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://sendandsign.online/install">
   <meta property="og:url" content="https://sendandsign.online/install">
@@ -246,7 +246,7 @@
               <div class="ig-panel active" role="tabpanel" id="panel-scope-all" aria-labelledby="tab-scope-all"><p class="body-sm">Select <strong>Enable this app and add it to all sites</strong>, so any site can use the web part straight away.</p></div>
               <div class="ig-panel" role="tabpanel" id="panel-scope-pilot" aria-labelledby="tab-scope-pilot" hidden><p class="body-sm">Select <strong>Only enable this app</strong>, then on each pilot site go to <strong>Site contents → + New → App</strong>.</p></div>
               <div class="ig-subcard mt-md">
-                <div class="ig-perm-head"><h4 class="title-sm">Approve the 5 delegated permissions</h4><span class="ig-perm-count" id="igPermCount">0 of 5 approved</span></div>
+                <div class="ig-perm-head"><h4 class="title-sm">Approve the 4 delegated permissions</h4><span class="ig-perm-count" id="igPermCount">0 of 4 approved</span></div>
                 <p class="body-sm">Go to <strong>Advanced → API access</strong> (press <code>F5</code> if it was already open). Approve each pending request and mark it here.</p>
                 <div class="data-table-wrap">
                   <table class="data-table ig-perm">
@@ -255,10 +255,10 @@
                       <tr data-perm="user"><td>Microsoft Graph</td><td><code>User.Read</code></td><td>Reads the sender’s display name, job title and email for email signatures.</td><td><button type="button" class="ig-approve">Approve</button></td></tr>
                       <tr data-perm="mail"><td>Microsoft Graph</td><td><code>Mail.Send</code></td><td>Sends the sender’s invitations and manual reminders from their own mailbox. Codes and automatic emails use the signing bridge’s mail service.</td><td><button type="button" class="ig-approve">Approve</button></td></tr>
                       <tr data-perm="sites"><td>Microsoft Graph</td><td><code>Sites.Read.All</code></td><td>Read-only discovery of sites and libraries the user can already access.</td><td><button type="button" class="ig-approve">Approve</button></td></tr>
-                      <tr data-perm="people"><td>Microsoft Graph</td><td><code>People.Read</code></td><td>Suggests recipients from the sender’s directory and recent contacts.</td><td><button type="button" class="ig-approve">Approve</button></td></tr>
                       <tr data-perm="env"><td>esign-api</td><td><code>Envelope.ReadWrite</code></td><td>Registers encrypted envelopes and syncs signed copies with the Signing Bridge.</td><td><button type="button" class="ig-approve">Approve</button></td></tr>
                     </tbody>
                   </table>
+                  <p class="body-sm muted mt-md">Installed an earlier version? It also asked for <code>People.Read</code>, which is no longer used. Approving it again isn't needed, and you can remove it under <strong>API access</strong>.</p>
                 </div>
               </div>
               <p class="ig-note"><strong>All 5 permissions are delegated (signed-in user only).</strong> Send &amp; Sign can’t read sites, files or mailboxes the signed-in user can’t already access.</p>
@@ -278,7 +278,7 @@ Invoke-WebRequest -Uri "https://sign.sendandsign.online/downloads/spfx-send-and-
 Add-PnPApp -Path $pkgPath -Scope Tenant -Publish -SkipFeatureDeployment -Overwrite
 
 $pending = Get-PnPTenantServicePrincipalPermissionRequests
-$wanted = @("User.Read", "Mail.Send", "Sites.Read.All", "People.Read", "Envelope.ReadWrite")
+$wanted = @("User.Read", "Mail.Send", "Sites.Read.All", "Envelope.ReadWrite")
 foreach ($req in $pending) {
   if ($wanted -contains $req.Scope) {
     Approve-PnPTenantServicePrincipalPermissionRequest -RequestId $req.Id
@@ -595,13 +595,14 @@ foreach ($req in $pending) {
         return [cbs.filter(function (c) { return c.checked; }).length, cbs.length];
       }
       function refresh() {
-        var perms = Object.keys(state.perms).filter(function (k) { return state.perms[k]; }).length;
+        var permRows = $$(".ig-perm tbody tr"), permTotal = permRows.length;
+        var perms = permRows.filter(function (tr) { return state.perms[tr.dataset.perm]; }).length;
         $$("[data-progress]").forEach(function (el) {
           var c = count(el.dataset.progress), d = c[0], t = c[1];
-          if (el.dataset.progress === "s2") { d += perms; t += 5; }
+          if (el.dataset.progress === "s2") { d += perms; t += permTotal; }
           el.textContent = d + " of " + t + " items ticked";
         });
-        var pc = $("#igPermCount"); pc.textContent = perms + " of 5 approved"; pc.classList.toggle("all", perms === 5);
+        var pc = $("#igPermCount"); pc.textContent = perms + " of " + permTotal + " approved"; pc.classList.toggle("all", perms === permTotal);
         var done = 0;
         steps.forEach(function (step) {
           var n = step.dataset.step, isDone = !!state.steps[n];
