@@ -132,7 +132,7 @@
         <h2 class="display-md">A 2-step New Envelope wizard.</h2>
         <p class="lead mt-md">Pick the document, add recipients, send. That's it.</p>
         <ul class="check-list mt-lg">
-          <li><span><strong>Step 1 — Choose document.</strong> Browse any permitted site, library or folder with breadcrumb navigation, file type, size and modified date. Supports PDFs and interactive HTML proposals (Office files appear with a "save as PDF first" hint).</span></li>
+          <li><span><strong>Step 1 — Choose document.</strong> Browse any permitted site, library or folder with breadcrumb navigation, file type, size and modified date. Supports PDFs, interactive HTML proposals and Word (<code>.docx</code>) files, which are <a class="text-link" href="#word">converted to PDF</a> for you to check before sending. Save Excel and PowerPoint files as PDF first.</span></li>
           <li><span><strong>Step 2 — Recipients &amp; attachments.</strong> Single or multi-signature (up to 20 signers), plus optional supporting files from SharePoint or your computer with a live size indicator.</span></li>
           <li><span><strong>One central hub across sites &amp; Teams.</strong> Connect multiple SharePoint sites and Microsoft Teams (personal app or channel tab) to one master tracking list via the Admin menu.</span></li>
           <li><span><strong>Starts from your own mailbox.</strong> Your invitation comes from your Microsoft 365 account with your usual email signature, so clients recognise it. Codes, automatic reminders, later sequential turns and completion emails come from the <a class="text-link" href="/signing-bridge">signing bridge</a> mail service.</span></li>
@@ -150,6 +150,28 @@
         </div>
         <div class="shot-panel" role="tabpanel" id="panel-wiz-2" aria-labelledby="tab-wiz-2" hidden>
           <picture><source type="image/webp" srcset="assets/screens/env-step2.webp"><img class="screenshot-shot" src="assets/screens/env-step2.png" alt="Step 2 of the New Envelope wizard: selected document, agreement title, single or multiple signatures, recipient name and email, optional message and supporting attachments." width="1917" height="882" loading="lazy"></picture>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section anchor-offset" id="word" style="padding-top:0" aria-labelledby="word-title">
+    <div class="container">
+      <div class="feature-card card-sage reveal" style="padding:48px">
+        <div class="split" style="align-items:start">
+          <div>
+            <span class="badge-pill badge-live"><span class="dot"></span> New · Every plan</span>
+            <h2 id="word-title" class="display-md mt-md">Send Word documents. We'll make the PDF.</h2>
+            <p class="mt-md">Pick a Word (<code>.docx</code>) file and Send &amp; Sign converts it to PDF and saves it beside the original in SharePoint. You open the PDF, check it, then send it. From there it's an ordinary PDF envelope: the PDF is what gets fingerprinted and signed.</p>
+            <p class="body-sm mt-md">Layout can differ slightly from Word, especially with fonts such as Aptos, so always check the PDF before you send it. Excel and PowerPoint files still need saving as PDF first.</p>
+          </div>
+          <ul class="check-list" style="margin-top:8px">
+            <li><strong>No new permissions:</strong> nothing extra to approve in Microsoft 365, and no new sub-processor</li>
+            <li><strong>Isolated converter:</strong> a locked-down container on our signing bridge with no internet access, no stored secrets and a read-only file system</li>
+            <li><strong>Nothing kept:</strong> the Word file and PDF are held in memory only and deleted the moment the conversion finishes. File names and contents are never logged</li>
+            <li><strong>Unsafe files refused:</strong> <code>.docx</code> only, up to 10 MB. Files with macros, passwords or externally linked content are rejected</li>
+            <li>Only signed-in senders with a current licence can convert</li>
+          </ul>
         </div>
       </div>
     </div>
@@ -351,7 +373,7 @@
     <div class="container">
       <div class="callout">
         <span class="ico" aria-hidden="true">!</span>
-        <p><strong>Simple contracts only · PDF &amp; interactive HTML proposals.</strong> Send &amp; Sign is built for everyday agreements under the <em>Electronic Transactions Act 1999</em> (Cth) s 10. It is not intended for deeds, witnessed instruments, wills, powers of attorney, statutory declarations, affidavits or land-registry documents. Word, Excel and PowerPoint files must be saved as PDF first. <a class="text-link" href="/compliance#scope">Read full scope &amp; exclusions</a>.</p>
+        <p><strong>Simple contracts only · PDF &amp; interactive HTML proposals.</strong> Send &amp; Sign is built for everyday agreements under the <em>Electronic Transactions Act 1999</em> (Cth) s 10. It is not intended for deeds, witnessed instruments, wills, powers of attorney, statutory declarations, affidavits or land-registry documents. Word files are converted to PDF for you; Excel and PowerPoint files must be saved as PDF first. <a class="text-link" href="/compliance#scope">Read full scope &amp; exclusions</a>.</p>
       </div>
     </div>
   </section>

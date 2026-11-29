@@ -143,6 +143,7 @@
           <tbody>
             <tr><td>Sender and organisation</td><td>Microsoft Entra tenant ID, sender’s user ID and email address</td></tr>
             <tr><td>The document</td><td>The full PDF or interactive HTML proposal (PDFs up to about 18 MB), its file name and SHA-256 fingerprint</td></tr>
+            <tr><td>Word file to convert (optional)</td><td>A <code>.docx</code> file up to 10 MB, passed to an isolated converter with no internet access. It and the PDF are held in memory only and deleted as soon as the conversion finishes. File names and contents are not logged. <a class="text-link" href="/features#word">Details</a></td></tr>
             <tr><td>Where it came from</td><td>SharePoint site address and folder path. SharePoint access tokens are never sent</td></tr>
             <tr><td>Envelope details</td><td>Title, client name and email, signing order, governing law and the email-code identity check</td></tr>
             <tr><td>Recipients (1 to 20)</td><td>Name, email address, role, signing order and a hash of each signing link</td></tr>
