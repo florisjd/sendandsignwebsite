@@ -1579,3 +1579,65 @@ mark.todo { background: #ffe58a; color: #5a3d00; padding: 0 4px; border-radius: 
   .legal-layout { grid-template-columns: minmax(0, 1fr); }
   .legal-toc { position: static; }
 }
+
+/* =========================================================
+   Custom Implementation page (.ci): colour and movement
+   ========================================================= */
+/* staggered entrance for cards in a row (delays only the entrance, not hover) */
+.ci .grid > .reveal:nth-child(3n+2) { transition-delay: .1s, .1s, 0s, 0s, 0s, 0s; }
+.ci .grid > .reveal:nth-child(3n+3) { transition-delay: .2s, .2s, 0s, 0s, 0s, 0s; }
+.ci .grid-4 > .reveal:nth-child(4) { transition-delay: .3s, .3s, 0s, 0s, 0s, 0s; }
+.ci .feature-card .title-md { font-size: 18px; }
+.ci-glance .feature-card { gap: 10px; }
+.ci-glance .display-sm { font-size: 30px; }
+.ci-tag { align-self: flex-start; background: rgba(255,255,255,.55); color: var(--ink); }
+
+/* the bridge node gently pulses: it's the part that's yours */
+.motion .ci-bridge { animation: ci-glow 3.2s ease-in-out infinite; }
+@keyframes ci-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(217, 119, 75, 0); }
+  50% { box-shadow: 0 0 0 6px rgba(217, 119, 75, .35); }
+}
+
+/* highlighted last column in comparison tables */
+.ci-highlight .data-table th:last-child { background: var(--teal); color: #fff; }
+.ci-highlight .data-table td:last-child { background: rgba(94, 140, 106, .12); color: var(--ink); font-weight: 500; }
+.ci-highlight .data-table tr { transition: background-color var(--dur-fast) ease; }
+
+/* phases: a coloured progress bar fills across each card as it appears */
+.ci-phases .step-card { position: relative; overflow: hidden; }
+.ci-phases .step-card::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px;
+  background: var(--phase, var(--terracotta));
+  transform-origin: left center; scale: 0 1; transition: scale .9s var(--ease) .3s;
+}
+.ci-phases .step-card.in::after { scale: 1 1; }
+.ci-phases .step-card:nth-child(3n+2)::after { transition-delay: .45s; }
+.ci-phases .step-card:nth-child(3n+3)::after { transition-delay: .6s; }
+.ci-phases .step-card:nth-child(1) { --phase: var(--terracotta); }
+.ci-phases .step-card:nth-child(2) { --phase: var(--ochre); }
+.ci-phases .step-card:nth-child(3) { --phase: var(--sage); }
+.ci-phases .step-card:nth-child(4) { --phase: var(--teal); }
+.ci-phases .step-card:nth-child(5) { --phase: var(--terracotta); }
+.ci-phases .step-card:nth-child(6) { --phase: var(--sage); }
+.ci-phases .step-num { background: var(--phase); color: var(--ink); }
+.ci-phases .step-card:nth-child(4) .step-num { color: #fff; }
+
+/* boundary cards: coloured top accent */
+.ci-accents .content-card { border-top: 5px solid var(--accent, var(--terracotta)); }
+.ci-accents .content-card:nth-child(5n+1) { --accent: var(--terracotta); }
+.ci-accents .content-card:nth-child(5n+2) { --accent: var(--ochre); }
+.ci-accents .content-card:nth-child(5n+3) { --accent: var(--sage); }
+.ci-accents .content-card:nth-child(5n+4) { --accent: var(--teal); }
+.ci-accents .content-card:nth-child(5n+5) { --accent: var(--terracotta); }
+
+@media (hover: hover) and (pointer: fine) {
+  .ci-highlight .data-table tbody tr:hover td { background: var(--surface-soft); }
+  .ci-highlight .data-table tbody tr:hover td:last-child { background: rgba(94, 140, 106, .24); }
+  .ci-phases .step-card:hover .step-num { background: var(--phase); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ci .grid > .reveal { transition-delay: 0s !important; }
+  .ci-phases .step-card::after { scale: 1 1; transition: none; }
+  .motion .ci-bridge { animation: none; }
+}

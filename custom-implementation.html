@@ -27,7 +27,7 @@
   <link rel="icon" href="assets/favicon-48.png" type="image/png" sizes="48x48">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="stylesheet" href="css/styles.css?v=20261129b">
+  <link rel="stylesheet" href="css/styles.css?v=20261129c">
 <script>
   (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
   new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -97,7 +97,7 @@
   </div>
 </header>
 
-<main id="main">
+<main id="main" class="ci">
 
   <section class="photo-hero panel-edge is-banner custom-banner" style="--focus: 100% 35%; --focus-mobile: 85% center">
     <picture><source type="image/webp" srcset="assets/hero/custom-960.webp 960w, assets/hero/custom-1920.webp 1920w" sizes="100vw"><img class="photo-hero-img" src="assets/hero/custom-1920.jpg" srcset="assets/hero/custom-960.jpg 960w, assets/hero/custom-1920.jpg 1920w" sizes="100vw" alt="A smiling clay-animated woman turns a gold key in a small safe on her desk, beside a server cabinet, a little timber bridge, a phone showing a green tick and a map of Australia." width="1920" height="1080" fetchpriority="high"></picture>
@@ -115,14 +115,80 @@
     </div>
   </section>
 
-  <section class="section anchor-offset" id="compare" style="padding-top:48px" aria-labelledby="compare-title">
+  <section class="section" style="padding-top:48px" aria-labelledby="glance-title">
+    <div class="container">
+      <h2 id="glance-title" class="vh">At a glance</h2>
+      <div class="grid grid-4 ci-glance">
+        <article class="feature-card card-teal reveal">
+          <p class="eyebrow" style="color:var(--on-dark-soft)">Location</p>
+          <h3 class="display-sm">Sydney</h3>
+          <p>Azure Australia East, with backups to Australia Southeast (Melbourne).</p>
+        </article>
+        <article class="feature-card card-terracotta reveal">
+          <p class="eyebrow" style="color:var(--ink)">Encryption</p>
+          <h3 class="display-sm">Your Key Vault</h3>
+          <p>Your AES-256-GCM key is generated and kept in your own Azure subscription.</p>
+        </article>
+        <article class="feature-card card-sage reveal">
+          <p class="eyebrow" style="color:var(--ink)">Web address</p>
+          <h3 class="display-sm">Your domain</h3>
+          <p>Signers see your address, such as <code>sign.yourcompany.com.au</code>.</p>
+        </article>
+        <article class="feature-card card-ochre reveal">
+          <p class="eyebrow" style="color:var(--ink)">Delivery</p>
+          <h3 class="display-sm">6 phases</h3>
+          <p>From scoping to handover, working alongside your IT team.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0" aria-labelledby="flow-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">How it fits together</p>
+        <h2 id="flow-title" class="display-md">Same SharePoint. Same signers. Your bridge in the middle.</h2>
+      </div>
+      <div class="arch reveal">
+        <div class="arch-node card-cream">
+          <p class="eyebrow" style="margin:0">Your Microsoft 365</p>
+          <h3>SharePoint &amp; Teams</h3>
+          <ul>
+            <li>Staff send and track from the same web part</li>
+            <li>Signed copies are filed in the same folder</li>
+          </ul>
+        </div>
+        <div class="arch-arrow" aria-hidden="true">⇄</div>
+        <div class="arch-node card-teal ci-bridge">
+          <p class="eyebrow" style="margin:0;color:var(--on-dark-soft)">Your Azure · Australia East</p>
+          <h3>Your signing bridge</h3>
+          <ul>
+            <li>Dedicated server and database</li>
+            <li>Your Key Vault, logs and backups</li>
+            <li>Your domain and mail service</li>
+          </ul>
+        </div>
+        <div class="arch-arrow" aria-hidden="true">⇄</div>
+        <div class="arch-node card-terracotta">
+          <p class="eyebrow" style="margin:0;color:var(--ink)">Outside</p>
+          <h3>External signer</h3>
+          <ul>
+            <li>Emailed 6-digit code, no Microsoft login</li>
+            <li>Signs on any phone or computer</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section anchor-offset" id="compare" style="padding-top:0" aria-labelledby="compare-title">
     <div class="container">
       <div class="section-head">
         <p class="eyebrow">Standard hosted or Custom Implementation</p>
         <h2 id="compare-title" class="display-md">What changes.</h2>
         <p class="lead">Your staff keep the same SharePoint web part and Teams tab, and your clients still sign with an emailed 6-digit code and no Microsoft login. What changes is where the signing bridge runs and who controls it.</p>
       </div>
-      <div class="data-table-wrap" tabindex="0" role="region" aria-label="Comparison">
+      <div class="data-table-wrap ci-highlight reveal" tabindex="0" role="region" aria-label="Comparison">
         <table class="data-table stack">
           <thead><tr><th scope="col">Area</th><th scope="col">Standard hosted service</th><th scope="col">Custom Implementation</th></tr></thead>
           <tbody>
@@ -148,7 +214,7 @@
         <h2 id="retention-title" class="display-md">Keep signing data for as long as your policy says.</h2>
         <p class="lead">Your signed files, tracking list and audit archive stay in your SharePoint, under your own Microsoft 365 retention rules. These settings control the temporary copies on your bridge.</p>
       </div>
-      <div class="data-table-wrap" tabindex="0" role="region" aria-label="Retention settings">
+      <div class="data-table-wrap ci-highlight reveal" tabindex="0" role="region" aria-label="Retention settings">
         <table class="data-table stack">
           <thead><tr><th scope="col">Item</th><th scope="col">Standard default</th><th scope="col">On your bridge</th></tr></thead>
           <tbody>
@@ -170,12 +236,12 @@
         <h2 id="security-title" class="display-md">Your IT team owns every layer.</h2>
       </div>
       <div class="grid grid-3">
-        <article class="content-card reveal"><h3 class="title-md">Single organisation</h3><p>The server, disk, database, secrets and backups serve your organisation only.</p></article>
-        <article class="content-card reveal"><h3 class="title-md">Your keys</h3><p>The AES-256-GCM key is generated in your subscription and kept in your Key Vault. Once our setup access is removed, we can’t read your signing data.</p></article>
-        <article class="content-card reveal"><h3 class="title-md">Hardened runtime</h3><p>Locked-down containers running without root, HTTPS only, and a hardened Linux server with a firewall and key-only administrator access.</p></article>
-        <article class="content-card reveal"><h3 class="title-md">Your monitoring</h3><p>Send health checks and logs to your own Azure monitoring, such as Log Analytics or Microsoft Sentinel.</p></article>
-        <article class="content-card reveal"><h3 class="title-md">SharePoint stays delegated</h3><p>Signed copies are still saved by your web part as the signed-in user. The bridge needs no SharePoint permissions and stores no SharePoint credentials.</p></article>
-        <article class="content-card reveal"><h3 class="title-md">Know the limit</h3><p>The running server uses the encryption key, so anyone with full control of that server could read its data. A lost key cannot be recovered, so keep a secured emergency copy.</p></article>
+        <article class="feature-card card-teal reveal"><h3 class="title-md">Single organisation</h3><p>The server, disk, database, secrets and backups serve your organisation only.</p></article>
+        <article class="feature-card card-terracotta reveal"><h3 class="title-md">Your keys</h3><p>The AES-256-GCM key is generated in your subscription and kept in your Key Vault. Once our setup access is removed, we can’t read your signing data.</p></article>
+        <article class="feature-card card-sage reveal"><h3 class="title-md">Hardened runtime</h3><p>Locked-down containers running without root, HTTPS only, and a hardened Linux server with a firewall and key-only administrator access.</p></article>
+        <article class="feature-card card-ochre reveal"><h3 class="title-md">Your monitoring</h3><p>Send health checks and logs to your own Azure monitoring, such as Log Analytics or Microsoft Sentinel.</p></article>
+        <article class="feature-card card-cream reveal"><h3 class="title-md">SharePoint stays delegated</h3><p>Signed copies are still saved by your web part as the signed-in user. The bridge needs no SharePoint permissions and stores no SharePoint credentials.</p></article>
+        <article class="feature-card card-teal reveal"><h3 class="title-md">Know the limit</h3><p>The running server uses the encryption key, so anyone with full control of that server could read its data. A lost key cannot be recovered, so keep a secured emergency copy.</p></article>
       </div>
     </div>
   </section>
@@ -187,7 +253,7 @@
         <h2 id="process-title" class="display-md">Six phases, from scoping to handover.</h2>
         <p class="lead">We work through the rollout with your Azure and Microsoft 365 administrators.</p>
       </div>
-      <div class="grid grid-3">
+      <div class="grid grid-3 ci-phases">
         <div class="step-card reveal"><span class="step-num">1</span><h3 class="title-md">Scoping</h3><p>Agree the Azure region, setup, web addresses, mail service, retention periods, Microsoft sign-in arrangement and whether Claude is allowed.</p></div>
         <div class="step-card reveal"><span class="step-num">2</span><h3 class="title-md">Provisioning</h3><p>With your Azure administrator, using limited access to one resource group: compute, Key Vault, logging and the backup target.</p></div>
         <div class="step-card reveal"><span class="step-num">3</span><h3 class="title-md">Hardening and keys</h3><p>Deploy the containers, harden the server, set up HTTPS certificates and generate your encryption key.</p></div>
@@ -205,9 +271,9 @@
         <h2 id="options-title" class="display-md">Start simple, add what you need.</h2>
       </div>
       <div class="grid grid-3">
-        <article class="content-card reveal"><h3 class="title-md">Hardened single virtual machine</h3><p>The standard setup: one Ubuntu server in Australia East running the signing bridge, portal and web proxy, with Azure Key Vault and encrypted backups to Australia Southeast.</p></article>
-        <article class="content-card reveal"><h3 class="title-md">Azure Container Apps</h3><p>For teams that prefer managed Azure services. Starts from our Bicep template and is designed, completed and tested with you as part of scoping.</p></article>
-        <article class="content-card reveal"><h3 class="title-md">Scoped add-ons</h3><p>Azure Front Door with web application firewall (a global Microsoft service, so confirm it suits your residency rules), your branding on the portal and emails, and CRM or practice system integrations.</p></article>
+        <article class="feature-card card-sage reveal"><span class="badge-pill ci-tag">Standard</span><h3 class="title-md">Hardened single virtual machine</h3><p>The standard setup: one Ubuntu server in Australia East running the signing bridge, portal and web proxy, with Azure Key Vault and encrypted backups to Australia Southeast.</p></article>
+        <article class="feature-card card-ochre reveal"><span class="badge-pill ci-tag">Managed Azure</span><h3 class="title-md">Azure Container Apps</h3><p>For teams that prefer managed Azure services. Starts from our Bicep template and is designed, completed and tested with you as part of scoping.</p></article>
+        <article class="feature-card card-cream reveal"><span class="badge-pill ci-tag">Optional</span><h3 class="title-md">Scoped add-ons</h3><p>Azure Front Door with web application firewall (a global Microsoft service, so confirm it suits your residency rules), your branding on the portal and emails, and CRM or practice system integrations.</p></article>
       </div>
     </div>
   </section>
@@ -219,7 +285,7 @@
         <h2 id="boundary-title" class="display-md">What still leaves your Azure environment.</h2>
         <p class="lead">Your own bridge keeps the signing engine, database and backups in Australia. It does not cut you off from the internet. Include these in your privacy assessment.</p>
       </div>
-      <div class="grid grid-3">
+      <div class="grid grid-3 ci-accents">
         <article class="content-card reveal"><h3 class="title-md">Email to signers</h3><p>Codes, reminders and completion emails, including signed PDFs up to 10 MB, go through your mail service to each recipient’s email provider, wherever it is.</p></article>
         <article class="content-card reveal"><h3 class="title-md">Signers’ devices</h3><p>Clients sign from their own browser, wherever they are, and can download their own copy.</p></article>
         <article class="content-card reveal"><h3 class="title-md">Microsoft services</h3><p>Azure and Microsoft 365 run under your Microsoft agreement and its data location commitments. Check where your SharePoint data is held.</p></article>
@@ -235,7 +301,7 @@
         <p class="eyebrow">Shared responsibility</p>
         <h2 id="responsibility-title" class="display-md">Who looks after what.</h2>
       </div>
-      <div class="data-table-wrap" tabindex="0" role="region" aria-label="Responsibilities">
+      <div class="data-table-wrap ci-highlight reveal" tabindex="0" role="region" aria-label="Responsibilities">
         <table class="data-table stack">
           <thead><tr><th scope="col">Area</th><th scope="col">Send & Sign</th><th scope="col">Your organisation</th></tr></thead>
           <tbody>
