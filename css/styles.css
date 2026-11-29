@@ -307,7 +307,7 @@ code, .mono {
   background: var(--canvas);
 }
 .mobile-menu ul { list-style: none; margin: 0 0 var(--s-md); padding: 0; }
-.mobile-menu a { display: block; padding: 12px 0; font-weight: 500; text-decoration: none; color: var(--ink); border-bottom: 1px solid var(--hairline-soft); }
+.mobile-menu li a { display: block; padding: 12px 0; font-weight: 500; text-decoration: none; color: var(--ink); border-bottom: 1px solid var(--hairline-soft); }
 .mobile-menu.open { display: block; }
 
 /* ---------- sections ---------- */
@@ -1153,7 +1153,7 @@ textarea.text-input { min-height: 120px; resize: vertical; }
 
 /* ---- nav ---- */
 .nav-links a { transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease; }
-.mobile-menu a { transition: color var(--dur-fast) ease, padding-left var(--dur) var(--ease); }
+.mobile-menu li a { transition: color var(--dur-fast) ease, padding-left var(--dur) var(--ease); }
 
 /* ---- links ---- */
 .text-link {
@@ -1230,7 +1230,7 @@ textarea.text-input { min-height: 120px; resize: vertical; }
 
   .nav-links a:hover { background: var(--surface-soft); }
   .nav-links a[aria-current="page"]:hover { background: var(--surface-card); }
-  .mobile-menu a:hover { color: var(--terracotta-text); padding-left: 6px; }
+  .mobile-menu li a:hover { color: var(--terracotta-text); padding-left: 6px; }
 
   .text-link:hover { text-decoration-color: currentColor; text-underline-offset: 5px; }
   .arrow-link:hover::after { translate: 4px 0; }
@@ -1298,7 +1298,7 @@ textarea.text-input { min-height: 120px; resize: vertical; }
 /* ---- reduced motion: keep colour feedback, drop movement ---- */
 @media (prefers-reduced-motion: reduce) {
   .btn, .feature-card, .content-card, .step-card, .pricing-tier, .compare-row > div,
-  .feature-card .ui, .step-card .ui, .tab-indicator, .arrow-link::after, .mobile-menu a {
+  .feature-card .ui, .step-card .ui, .tab-indicator, .arrow-link::after, .mobile-menu li a {
     translate: none !important;
     transition-property: background-color, color, border-color, opacity, box-shadow;
   }

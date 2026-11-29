@@ -19,7 +19,7 @@
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://sendandsign.online/branding-and-settings">
   <meta property="og:url" content="https://sendandsign.online/branding-and-settings">
-  <meta property="og:image" content="https://sendandsign.online/assets/hero/features-1920.jpg">
+  <meta property="og:image" content="https://sendandsign.online/assets/hero/branding-1920.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#fffaf0">
   <link rel="icon" href="assets/favicon-16.png" type="image/png" sizes="16x16">
@@ -27,7 +27,7 @@
   <link rel="icon" href="assets/favicon-48.png" type="image/png" sizes="48x48">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="stylesheet" href="css/styles.css?v=20261129e">
+  <link rel="stylesheet" href="css/styles.css?v=20261130a">
 <script>
   (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
   new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -84,12 +84,13 @@
 
 <main id="main" class="ci">
 
-  <section class="page-hero">
-    <div class="container hero-grid">
-      <div>
+  <section class="photo-hero panel-edge is-banner" style="--focus: 100% center; --focus-mobile: 80% center">
+    <picture><source type="image/webp" srcset="assets/hero/branding-960.webp 960w, assets/hero/branding-1920.webp 1920w" sizes="100vw"><img class="photo-hero-img" src="assets/hero/branding-1920.jpg" srcset="assets/hero/branding-960.jpg 960w, assets/hero/branding-1920.jpg 1920w" sizes="100vw" alt="A smiling clay-animated man in a green shirt presses an ochre colour swatch onto his laptop's signing page, beside a fan of colour swatches, a blank logo badge, neatly labelled files, a wall clock and a small map of Australia." width="1920" height="1080" fetchpriority="high"></picture>
+    <div class="container">
+      <div class="hero-panel">
         <span class="badge-pill badge-live"><span class="dot"></span> New · Branding &amp; settings</span>
         <h1 class="display-xl">Your brand. Your timezone. Your filing rules.</h1>
-        <p class="lead">Set it once in SharePoint, and every new envelope follows it. Open <strong>Admin → Branding &amp; settings</strong> on your Send &amp; Sign dashboard, preview your changes and save. No developer needed.</p>
+        <p class="lead">Set it once in SharePoint, and every new envelope follows it. No developer needed.</p>
         <div class="btn-row">
           <a class="btn btn-primary" href="https://sign.sendandsign.online/setup">Start free trial</a>
           <a class="btn btn-secondary" href="/pricing">See plans</a>
@@ -98,6 +99,17 @@
           <li>Business details, timezone and file names on every plan</li>
           <li>Logo and colour on Tier 3 and Custom</li>
         </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:48px" aria-labelledby="screen-title">
+    <div class="container split" style="align-items:center">
+      <div class="reveal">
+        <p class="eyebrow">One settings screen</p>
+        <h2 id="screen-title" class="display-md">Choose, preview, save.</h2>
+        <p class="lead mt-md">Open <strong>Admin → Branding &amp; settings</strong> on your Send &amp; Sign dashboard. Pick a colour and see the signing page change, with a readability check before you save.</p>
+        <p class="mt-md">Try it: choose a colour on the right.</p>
       </div>
       <div class="brand-demo reveal" id="brand-demo" style="--brand:#1a3a3a;--brand-ink:#ffffff">
         <p class="eyebrow" style="margin:0">Preview · try a colour</p>
@@ -317,6 +329,7 @@
           <li><a href="/security">Security &amp; architecture</a></li>
           <li><a href="/signer-verification">Signer 2FA &amp; passkeys</a></li>
           <li><a href="/signing-bridge">Signing bridge &amp; data</a></li>
+          <li><a href="/dpa">Data processing (DPA)</a></li>
           <li><a href="/security#permissions">API permissions</a></li>
           <li><a href="/security#package">Inside the .sppkg</a></li>
         </ul>

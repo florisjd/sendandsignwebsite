@@ -27,7 +27,7 @@
   <link rel="icon" href="assets/favicon-48.png" type="image/png" sizes="48x48">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="stylesheet" href="css/styles.css?v=20261129e">
+  <link rel="stylesheet" href="css/styles.css?v=20261130a">
 <script>
   (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
   new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -415,7 +415,7 @@ foreach ($req in $pending) {
         <table class="data-table">
           <thead><tr><th scope="col">Item on the Signing Bridge</th><th scope="col">When it is deleted</th></tr></thead>
           <tbody>
-            <tr><td>Original document and later-turn attachments</td><td>Immediately once your SharePoint confirms the signed copy; at the next hourly clean-up if declined, cancelled or expired; kept up to 90 days if never saved back</td></tr>
+            <tr><td>Original document and later-turn attachments</td><td>Immediately once your SharePoint confirms the signed copy; at the next hourly clean-up if declined, cancelled or expired; kept up to 12 months, with reminders to the sender, if never saved back</td></tr>
             <tr><td>Signed copy</td><td>7 days after confirmed save-back to SharePoint</td></tr>
             <tr><td>Envelope details and audit trail</td><td>90 days after the envelope finishes</td></tr>
             <tr><td>Signer sessions</td><td>30 minutes</td></tr>
@@ -502,6 +502,7 @@ foreach ($req in $pending) {
           <li><a href="/security">Security &amp; architecture</a></li>
           <li><a href="/signer-verification">Signer 2FA &amp; passkeys</a></li>
           <li><a href="/signing-bridge">Signing bridge &amp; data</a></li>
+          <li><a href="/dpa">Data processing (DPA)</a></li>
           <li><a href="/security#permissions">API permissions</a></li>
           <li><a href="/security#package">Inside the .sppkg</a></li>
         </ul>
