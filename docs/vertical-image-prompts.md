@@ -78,3 +78,29 @@ Alt text: A smiling clay-animated young man in a wheelchair signs a service agre
 > Colour palette: deep teal (#1a3a3a), terracotta (#d9774b), ochre (#e8b94a), sage (#5e8c6a), on warm cream. No real logos, no readable text or numbers, no brand names, no watermarks. Cheerful, energetic, professional, uncluttered.
 
 Alt text: A smiling clay-animated account manager in a teal blazer celebrates at his standing desk as his laptop shows a proposal with the middle pricing option chosen and a phone shows a green tick.
+
+---
+
+## Colour pop add-on (append to any prompt above when regenerating)
+
+> Make the scene noticeably more colourful than a plain cream office: use one bold, saturated feature colour for the back wall or a large backdrop element (choose from rich teal #1f6f6a, sunny ochre #f2b632, terracotta #e0703f, or deep coral #e2574c), and add 3–4 bright accent props (e.g. a cobalt-blue mug, a magenta flowering plant, a lime-green folder, a striped rug). Keep the left 40% of the frame low-detail (a smooth colour-block wall or soft gradient, no objects), but it does not need to be cream. Avoid beige-on-beige; aim for a cheerful, high-contrast claymation palette with soft lighting.
+
+---
+
+## Solutions hub — `assets/hero/solutions-1920.jpg`
+
+> A vibrant, high-quality claymation (stop-motion plasticine) illustration, 16:9 wide banner, 1920×1080. Soft studio lighting, gentle shadows, visible fingerprint texture in the clay, glossy-matte finish. The left 40% of the frame is a smooth, empty wall painted in a warm sunny ochre (#f2b632) fading gently into soft coral (#e2574c) — no objects or details there, keep it clear for text.
+>
+> On the right side: a cheerful cut-away clay "dollhouse" building, three storeys tall and two rooms wide, like a doll's house with the front wall removed, so we see six small rooms at once. Each room has its own bold wall colour and one small, happy clay character signing or celebrating with a phone or tablet showing a big green tick:
+> – top left, rich teal room (#1f6f6a): an HR manager handing a new starter a welcome lanyard;
+> – top right, cobalt-blue room: an accountant with round glasses giving a thumbs-up beside a calculator;
+> – middle left, terracotta room (#e0703f): a property manager holding up house keys next to a tiny model house;
+> – middle right, lime-green room: a salesperson doing a fist pump beside a laptop showing three pricing cards, the middle one ticked;
+> – bottom left, magenta-pink room: a young man in a wheelchair signing on a tablet while a support worker smiles beside him;
+> – bottom right, sunny yellow room: a builder in a hard hat and high-vis vest pointing at rolled-out house plans, with an architect in a black turtleneck holding a small model.
+>
+> Little paper-plane envelopes in white and ochre fly between the rooms on dotted clay trails, all leading to a large glowing green tick badge on the building's rooftop. A small timber cut-out map of Australia sits on the roof beside the tick, and a couple of potted plants and a striped awning add extra colour.
+>
+> Colour palette: saturated and joyful — teal, cobalt blue, terracotta, lime green, magenta, sunny yellow and coral, balanced with deep teal (#1a3a3a) outlines and cream highlights. No real logos, no readable text or numbers, no brand names, no watermarks. Busy but tidy, playful, professional.
+
+Alt text: A colourful clay-animated cut-away building with six brightly painted rooms, where an HR manager, accountant, property manager, salesperson, NDIS participant and builder each celebrate a signed document, with paper-plane envelopes flying up to a big green tick on the roof.
