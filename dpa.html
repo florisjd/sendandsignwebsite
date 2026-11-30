@@ -154,10 +154,12 @@
             <tr><td>Signer evidence and audit trail<br><span class="body-sm muted">Names, emails, IP address, browser, code and consent times, fingerprints</span></td><td data-label="Purpose">Evidence under the ETA, Corporations Act and Evidence Act</td><td data-label="Longest kept"><strong>90 days</strong> after the envelope closes (up to 12 months only while an unsaved signed copy is held)</td><td data-label="Destroyed by">Database delete, including linked token indexes, secure delete on</td></tr>
             <tr><td>Signing links, one-time codes and session IDs</td><td data-label="Purpose">Authentication</td><td data-label="Longest kept"><strong>Never stored in plain text.</strong> SHA-256 hashes only; sessions last 30 minutes</td><td data-label="Destroyed by">Hash only, purged automatically</td></tr>
             <tr><td>Transform with Claude previews</td><td data-label="Purpose">Human review before sending</td><td data-label="Longest kept"><strong>Memory only</strong>, up to 30 minutes, never written to disk</td><td data-label="Destroyed by">Cleared from memory</td></tr>
+            <tr><td>Saved passkey<br><span class="body-sm muted">Public key, counter and a hash of the organisation and signer email</span></td><td data-label="Purpose">Passkey sign-in for returning signers</td><td data-label="Longest kept">Until removed. Contact the sending organisation or us</td><td data-label="Destroyed by">Deleted on request</td></tr>
             <tr><td>Encrypted backups</td><td data-label="Purpose">Disaster recovery</td><td data-label="Longest kept"><strong>14 days</strong>, encrypted. The encryption key is not in the backup</td><td data-label="Destroyed by">Automatic scheduled deletion</td></tr>
           </tbody>
         </table>
       </div>
+      <p class="fine mt-md">Zoho CRM extension users: when a user signs in to Microsoft 365 from Zoho, our server also holds temporary Microsoft access in memory for under an hour. It is never saved.</p>
     </div>
   </section>
 
@@ -168,7 +170,7 @@
         <h2 id="sec-title" class="display-md">Technical and organisational safeguards.</h2>
       </div>
       <div class="grid grid-3">
-        <article class="feature-card card-teal reveal"><h3 class="title-md">Encryption</h3><p>TLS 1.3 with HSTS preload in transit. AES-256-GCM encryption at rest for each envelope, bound to its envelope ID, with secure delete switched on.</p></article>
+        <article class="feature-card card-teal reveal"><h3 class="title-md">Encryption</h3><p>TLS 1.2 or 1.3 with HSTS preload in transit. AES-256-GCM encryption at rest for each envelope, bound to its envelope ID, with secure delete switched on.</p></article>
         <article class="feature-card card-terracotta reveal"><h3 class="title-md">Tenant isolation</h3><p>Every call from SharePoint carries a verified Microsoft Entra ID token, checked for audience, issuer, tenant and scope against our tenant register. Envelopes are locked to their tenant.</p></article>
         <article class="feature-card card-sage reveal"><h3 class="title-md">Hardened servers</h3><p>Read-only containers running without root or extra Linux capabilities, slow-connection timeouts, strict security headers, key-only SSH, fail2ban and a firewall, and automatic security updates.</p></article>
         <article class="feature-card card-ochre reveal"><h3 class="title-md">Tamper detection</h3><p>Daily checks of the database, every envelope's encryption and every audit chain, plus daily file-integrity monitoring. Code lockouts and rate limits raise real-time security alerts.</p></article>
@@ -227,7 +229,7 @@
           </div>
           <div>
             <p>If you cancel or remove the web part, every signed document and tracking list stays in your SharePoint Online. Anything left on the signing bridge is deleted on the normal 90-day schedule.</p>
-            <p class="mt-md">Want it gone sooner? Email <a class="text-link" href="mailto:floris@sendandsign.online">floris@sendandsign.online</a> and we'll delete your tenant's bridge records early.</p>
+            <p class="mt-md">Need it removed sooner? Contact us to arrange it: <a class="text-link" href="mailto:floris@sendandsign.online">floris@sendandsign.online</a> and we'll delete your tenant's bridge records early.</p>
           </div>
         </div>
       </div>
@@ -312,6 +314,8 @@
           <li><a href="/contact">Book a demo</a></li>
           <li><a href="/contact?intent=pilot">Start a pilot</a></li>
           <li><a href="/contact">Contact</a></li>
+          <li><a href="/privacy">Privacy</a></li>
+          <li><a href="/terms">Terms</a></li>
         </ul>
       </div>
     </div>

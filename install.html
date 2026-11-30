@@ -127,7 +127,7 @@
     <div class="container">
       <div class="hero-panel">
         <div class="ig-badges">
-          <span class="badge-pill badge-live"><span class="dot"></span> Package 2.0.20.0</span>
+          <span class="badge-pill badge-live"><span class="dot"></span> Package 2.0.31.0</span>
           <span class="badge-pill">3–5 minutes</span>
           <span class="badge-pill">No PowerShell required</span>
         </div>
@@ -244,7 +244,7 @@
               <span class="ig-status">Not started</span><span class="ig-chev" aria-hidden="true"></span>
             </button>
             <div class="ig-step-body">
-              <p><a class="text-link" href="https://sign.sendandsign.online/downloads/spfx-send-and-sign.sppkg" target="_blank" rel="noopener">Download <code>spfx-send-and-sign.sppkg</code></a> (version 2.0.20.0).</p>
+              <p><a class="text-link" href="https://sign.sendandsign.online/downloads/spfx-send-and-sign.sppkg" target="_blank" rel="noopener">Download <code>spfx-send-and-sign.sppkg</code></a> (version 2.0.31.0).</p>
               <div class="ig-subcard">
                 <h4 class="title-sm">Recommended for IT teams: verify the download</h4>
                 <p class="body-sm">Compare the file's SHA-256 with the <code>sha256</code> value in the <a class="text-link" href="https://sign.sendandsign.online/downloads/sppkg-manifest.json" target="_blank" rel="noopener">package manifest</a>. In PowerShell:</p>
@@ -285,7 +285,7 @@
                   <p class="body-sm muted mt-md">Installed an earlier version? It also asked for <code>People.Read</code>, which is no longer used. Approving it again isn't needed, and you can remove it under <strong>API access</strong>.</p>
                 </div>
               </div>
-              <p class="ig-note"><strong>All 5 permissions are delegated (signed-in user only).</strong> Send &amp; Sign can’t read sites, files or mailboxes the signed-in user can’t already access.</p>
+              <p class="ig-note"><strong>All 4 permissions are delegated (signed-in user only).</strong> Send &amp; Sign can’t read sites, files or mailboxes the signed-in user can’t already access.</p>
               <div class="faq">
                 <details>
                   <summary>Option B · PnP.PowerShell instead</summary>
@@ -474,7 +474,7 @@ foreach ($req in $pending) {
       <div class="faq">
         <details><summary>“The requested permission isn’t valid”</summary><p>Consent isn’t complete. A Global Administrator completes the <a class="text-link" href="https://sign.sendandsign.online/api/auth/consent" target="_blank" rel="noopener">consent page</a>, then in <strong>API access</strong> press <code>F5</code> and click <strong>Approve</strong>.</p></details>
         <details><summary><code>TENANT_NOT_ONBOARDED</code> or a Setup Doctor prompt</summary><p>Click <strong>Connect Microsoft 365</strong> on the Setup Doctor card, or open the <a class="text-link" href="https://sign.sendandsign.online/setup" target="_blank" rel="noopener">Setup Hub</a>, as a Global Administrator.</p></details>
-        <details><summary><code>AADSTS65001</code> or a missing <code>esign-api</code> token</summary><p>A permission is still pending. In <strong>SharePoint Admin Center → Advanced → API access</strong> approve <code>esign-api / Envelope.ReadWrite</code> and the four Microsoft Graph scopes.</p></details>
+        <details><summary><code>AADSTS65001</code> or a missing <code>esign-api</code> token</summary><p>A permission is still pending. In <strong>SharePoint Admin Center → Advanced → API access</strong> approve <code>esign-api / Envelope.ReadWrite</code> and the three Microsoft Graph scopes.</p></details>
         <details><summary><code>ADMIN_ROLE_REQUIRED</code> when entering a licence key</summary><p>Use a Global or SharePoint Administrator account. If newly promoted, sign out and in again, then enter the key under <strong>Admin → Licence &amp; plan</strong>.</p></details>
         <details><summary>A large PDF won’t upload</summary><p>Compress it to 18 MB or less before sending.</p></details>
         <details><summary>Status is Signed but the signed file isn’t in the folder yet</summary><p>A user with write access to that folder needs to open the Send &amp; Sign dashboard and click <strong>Refresh</strong>.</p></details>
@@ -560,6 +560,8 @@ foreach ($req in $pending) {
           <li><a href="/contact">Book a demo</a></li>
           <li><a href="/contact?intent=pilot">Start a pilot</a></li>
           <li><a href="/contact">Contact</a></li>
+          <li><a href="/privacy">Privacy</a></li>
+          <li><a href="/terms">Terms</a></li>
         </ul>
       </div>
     </div>

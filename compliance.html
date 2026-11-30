@@ -168,7 +168,7 @@
           <tbody>
             <tr>
               <td><strong>s 10(1)(a) — Identification</strong><br><span class="body-sm muted">Who signed</span></td>
-              <td>Each signer receives a unique 256-bit single-use link bound to their email address and must enter a mandatory 6-digit email code before the document unlocks (link-only signing is refused; five wrong codes lock the check). Senders can also require an <a class="text-link" href="/signer-verification#access-code">out-of-band access code</a> shared outside email, and returning signers can verify with a <a class="text-link" href="/signer-verification#passkeys">passkey</a>. The signer recorded on the certificate is always the code-verified recipient — any differently typed name is stored separately as an adopted signature name.</td>
+              <td>Each signer receives a unique 256-bit single-use link bound to their email address and must enter a mandatory 6-digit email code before the document unlocks (link-only signing is refused; five wrong codes lock the check). Senders can also require an <a class="text-link" href="/signer-verification#access-code">out-of-band access code</a> shared outside email, and returning signers can verify with a <a class="text-link" href="/signer-verification#passkeys">passkey</a>. The signer recorded on the certificate is always the recipient who verified by email code or passkey — any differently typed name is stored separately as an adopted signature name.</td>
             </tr>
             <tr>
               <td><strong>s 10(1)(a) — Intention</strong><br><span class="body-sm muted">They meant to sign</span></td>
@@ -180,7 +180,7 @@
             </tr>
             <tr>
               <td><strong>s 10(1)(c) — Consent &amp; paper opt-out</strong><br><span class="body-sm muted">Agreed to sign electronically</span></td>
-              <td>The consent wording (<code>AU-ETA-1999-v1</code>) is defined and served by our signing service — never by the signer's browser — and states that electronic signing is binding and that the signer may choose paper instead. Each signer's acceptance is recorded with the version and SHA-256 fingerprint of the exact wording shown, and printed on the certificate.</td>
+              <td>The consent wording (currently <code>AU-ETA-2026-v2</code>) is defined and served by our signing service — never by the signer's browser — and states that electronic signing is binding and that the signer may choose paper instead. Each signer's acceptance is recorded with the version and SHA-256 fingerprint of the exact wording shown, and printed on the certificate.</td>
             </tr>
             <tr>
               <td><strong>s 9 (Writing) &amp; s 12 (Retention &amp; integrity)</strong><br><span class="body-sm muted">Accessible &amp; unchanged</span></td>
@@ -198,8 +198,8 @@
         <p class="eyebrow">Australian case law, designed in</p>
         <h2 class="display-md">The right person, provably.</h2>
         <p class="lead mt-md">In <em>Williams Group Australia Pty Ltd v Crocker</em> [2016] NSWCA 265, the court would not bind a person to an electronic signature that could not be shown to be theirs.</p>
-        <p class="mt-md">Send &amp; Sign tethers every signing session to the specific recipient it was issued to with a mandatory 6-digit email code, real client IP and browser capture. The signer's identity on the certificate is always the token-bound, OTP-verified recipient — if someone types a different name, it is recorded separately as an "adopted" signature name.</p>
-        <p class="mt-md">Where email alone isn't enough, such as a personal guarantee, an <a class="text-link" href="/signer-verification">out-of-band access code and device passkeys</a> prove the signer had more than access to an inbox, and each check is recorded on the certificate.</p>
+        <p class="mt-md">Send &amp; Sign tethers every signing session to the specific recipient it was issued to with a mandatory 6-digit email code, real client IP and browser capture. The signer's identity on the certificate is always the recipient bound to the link, verified by email code or passkey — if someone types a different name, it is recorded separately as an "adopted" signature name.</p>
+        <p class="mt-md">Where email alone isn't enough, such as a personal guarantee, an <a class="text-link" href="/signer-verification">out-of-band access code</a> shows the signer had more than access to an inbox, and each completed check is recorded on the certificate.</p>
       </div>
       <div class="mockup-frame card-ochre reveal">
         <div class="cert">
@@ -226,9 +226,9 @@
         <p class="eyebrow">Evidence on every document</p>
         <h2 id="evidence-title" class="display-md">What travels with every signed copy.</h2>
         <ul class="check-list mt-lg">
-          <li><strong>Multi-page Certificate of Electronic Signature:</strong> states the Australian ETA s 10 simple-contract scope (<code>SimpleContract-ETA1999-s10</code>), sender, sent and completed times, identity check used, every signer's OTP verification time, signing time, IP address, browser, adopted name, consent version + text SHA-256, and every event in the signing history.</li>
+          <li><strong>Multi-page Certificate of Electronic Signature:</strong> states the Australian ETA s 10 simple-contract scope (<code>SimpleContract-ETA1999-s10</code>), sender, sent and completed times, identity check used, each signer's email code or passkey verification time, signing time, IP address, browser, adopted name, consent version + text SHA-256, and every event in the signing history.</li>
           <li><strong>Clear timestamps:</strong> certificate and audit trail events show <strong>UTC and the Australian state time zone chosen for the envelope</strong> (Sydney, Melbourne, Brisbane, Adelaide, Perth, Hobart or Darwin; Perth by default), and dates read DD/MM/YYYY (day/month/year). Visual signature stamps show the same local time.</li>
-          <li><strong>Independent verification:</strong> export the full RFC 8785 hash-chained audit trail as a JSON evidence pack, or use one-click <strong>Verify HTML integrity</strong> for signed interactive proposals.</li>
+          <li><strong>Independent verification:</strong> signers can download a hash-chained JSON evidence pack covering their own signing events. The certificate lists the full audit trail, and signed interactive proposals have one-click <strong>Verify HTML integrity</strong>.</li>
           <li><strong>Corrections on the record:</strong> if a sender fixes a recipient or replaces the document before anyone signs, the old links stop working and the change is added to the audit trail (the previous email address is masked).</li>
           <li><strong>A copy for every party:</strong> completion emails attach the signed PDF (up to 10 MB) for the sender and every signer, while your permanent copy is filed in SharePoint.</li>
           <li><strong>Australian privacy notice:</strong> signers see an APP 5 collection notice. Invitation, code and receipt emails are strictly transactional.</li>
@@ -251,7 +251,7 @@
       <div class="section-head">
         <p class="eyebrow">Data minimisation &amp; retention</p>
         <h2 id="retention-title" class="display-md">Your SharePoint stays the system of record.</h2>
-        <p class="lead">Our signing service holds zero SharePoint or Microsoft Graph permissions and deletes documents as soon as they are no longer needed.</p>
+        <p class="lead">For SharePoint users, our signing service holds no SharePoint or Microsoft Graph permissions. It deletes documents on the schedule below.</p>
       </div>
       <div class="data-table-wrap reveal">
         <table class="data-table">
@@ -331,8 +331,8 @@
     <div class="unmetered-band reveal">
       <div>
         <span class="badge-pill badge-on-dark"><span class="dot"></span> Included on every plan</span>
-        <h2 id="unmetered-title" class="display-md">Unlimited, unmetered envelopes for every user.</h2>
-        <p>No per-envelope fees, no surprise overage bills, and no per-seat metering. Every team member can send as many agreements as they need — bounded only by your standard Microsoft 365 Outlook sending limits.</p>
+        <h2 id="unmetered-title" class="display-md">No per-envelope fees on paid plans.</h2>
+        <p>No per-envelope fees, no surprise overage bills, and no per-seat metering. There is no monthly envelope cap on paid plans. A fair-use limit of 200 envelopes an hour per organisation (20 during the trial) and your Microsoft 365 sending limits apply.</p>
         <p class="unmetered-fine">On every paid plan. The Free plan allows 50 envelopes a month, and Tier 3 includes 100 Transform with Claude PDF-to-HTML proposal transforms a month (custom allowances available on Custom plans).</p>
       </div>
       <div class="unmetered-stat">
@@ -430,6 +430,8 @@
           <li><a href="/contact">Book a demo</a></li>
           <li><a href="/contact?intent=pilot">Start a pilot</a></li>
           <li><a href="/contact">Contact</a></li>
+          <li><a href="/privacy">Privacy</a></li>
+          <li><a href="/terms">Terms</a></li>
         </ul>
       </div>
     </div>

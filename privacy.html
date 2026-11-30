@@ -117,7 +117,7 @@
       <article class="legal-doc">
 
         <h2 id="who-we-are">1. Who we are</h2>
-        <p>Send &amp; Sign is operated by <mark class="todo">[LEGAL ENTITY NAME]</mark> (ABN <mark class="todo">[ABN]</mark>) of <mark class="todo">[BUSINESS ADDRESS]</mark>, Australia ("Send &amp; Sign", "we", "us"). This policy explains how we handle personal information under the <em>Privacy Act 1988</em> (Cth) and the Australian Privacy Principles (APPs). Where the EU or UK General Data Protection Regulation applies, it also describes the rights it gives you.</p>
+        <p>Send &amp; Sign is operated by <mark class="todo">[LEGAL ENTITY NAME]</mark> (ABN <mark class="todo">[ABN]</mark>) of <mark class="todo">[BUSINESS ADDRESS]</mark>, Australia ("Send &amp; Sign", "we", "us"). This policy explains how we handle personal information under the <em>Privacy Act 1988</em> (Cth) and the Australian Privacy Principles (APPs).</p>
         <p>It covers:</p>
         <ul>
           <li>our website, sendandsign.online;</li>
@@ -129,7 +129,7 @@
         <h2 id="roles">2. Our role for your data</h2>
         <p>We handle personal information in two different capacities:</p>
         <ul>
-          <li><strong>On behalf of our customers.</strong> When an organisation uses Send &amp; Sign, the documents it sends and the details of the people who sign them belong to that organisation. We process them only to deliver the service on its instructions. Under the GDPR we act as a <em>processor</em> and the organisation is the <em>controller</em>. If you signed a document someone sent you, contact that organisation first about your information.</li>
+          <li><strong>On behalf of our customers.</strong> When an organisation uses Send &amp; Sign, the documents it sends and the details of the people who sign them belong to that organisation. We process them only to deliver the service on its instructions. If you signed a document someone sent you, contact that organisation first about your information.</li>
           <li><strong>For our own business.</strong> For website visitors, people who contact us, trial users and customer administrators, we decide how the information is used, and we are responsible for it.</li>
         </ul>
 
@@ -144,7 +144,7 @@
         <ul>
           <li>Your Microsoft 365 tenant identifier and domain, and the hub site address, recorded when you register your tenant on the signing bridge.</li>
           <li>Administrator and billing contact names and email addresses, plan and subscription details, and correspondence with us.</li>
-          <li><mark class="todo">[Billing data: describe what is collected and by which payment provider, or state that billing is by invoice.]</mark></li>
+          <li>Billing: Stripe collects your payment card details, billing address and ABN. We receive your plan, subscription status and contact details, not your card number.</li>
         </ul>
         <h3>Senders (your staff)</h3>
         <ul>
@@ -155,11 +155,12 @@
           <li>the document being signed and the signed copy;</li>
           <li>signer names and email addresses, roles, signing order and any cover message;</li>
           <li>evidence of each signing step: one-time code verification time, document delivery time, signing time, IP address, browser details, the adopted name, the signature image, and the consent text and version accepted;</li>
-          <li>SHA-256 fingerprints of the original and signed documents, and the audit trail.</li>
+          <li>SHA-256 fingerprints of the original and signed documents, and the audit trail;</li>
+          <li>if used: a hash of the sender's access code, and a signer's passkey public key. We never receive fingerprint or face data.</li>
         </ul>
         <p>Signing links are 256-bit random tokens stored only as SHA-256 hashes. One-time codes are not written to logs.</p>
         <h3>Transform with Claude (optional)</h3>
-        <p>If an organisation turns on Transform with Claude, Send &amp; Sign uses Anthropic's Claude API to turn a PDF into an interactive HTML proposal. <mark class="todo">[CONFIRM WITH ADVISOR: describe exactly what document content and instructions are sent to Anthropic, and how long Anthropic keeps them.]</mark> Every transformed document is reviewed and approved by a person before it can be sent.</p>
+        <p>If an organisation turns on Transform with Claude, Send &amp; Sign uses Anthropic's Claude API to turn a PDF into an interactive HTML proposal. When a user runs it, we send Anthropic in the United States the selected PDF (or its text), the file name, layout choice, your organisation name and the typed instructions, plus the current draft for changes. Anthropic does not train its models on this material and deletes it within 30 days, or keeps it longer where its usage policy or the law requires. We keep previews in memory for up to 30 minutes. Every transformed document is reviewed and approved by a person before it can be sent.</p>
 
         <h2 id="use">4. How we use it</h2>
         <ul>
@@ -182,7 +183,10 @@
               <tr><td>Original document, once signing completes</td><td>As soon as your SharePoint confirms it holds the signed copy, checked against its SHA-256 fingerprint.</td></tr>
               <tr><td>Signed copy</td><td>7 days after SharePoint confirms the save-back, so signers have a download window.</td></tr>
               <tr><td>Original document, if declined, cancelled or expired</td><td>Within the hour.</td></tr>
-              <tr><td>Envelope record: names, emails, fingerprints, audit trail</td><td>After 90 days.</td></tr>
+              <tr><td>Envelope record: names, emails, fingerprints, audit trail</td><td>90 days after the envelope finishes.</td></tr>
+              <tr><td>Signed copy not yet saved to SharePoint, with its original and record</td><td>Kept until saved, for up to 12 months after signing, with reminders to the sender.</td></tr>
+              <tr><td>Encrypted backups</td><td>After 14 days.</td></tr>
+              <tr><td>Saved passkeys</td><td>Until removed on request.</td></tr>
             </tbody>
           </table>
         </div>
@@ -195,11 +199,12 @@
           <table class="data-table">
             <thead><tr><th>Provider</th><th>Purpose</th><th>Location</th></tr></thead>
             <tbody>
-              <tr><td><mark class="todo">[HOSTING PROVIDER]</mark></td><td>Hosts the signing bridge and signing portal</td><td><mark class="todo">[REGION]</mark></td></tr>
-              <tr><td><mark class="todo">[EMAIL PROVIDER]</mark></td><td>Sends one-time verification codes and service emails, if not sent from the sender's own mailbox</td><td><mark class="todo">[REGION]</mark></td></tr>
+              <tr><td>Hostinger</td><td>Signing bridge, signing portal and encrypted backups</td><td>Jakarta, Indonesia</td></tr>
+              <tr><td>Hostinger Mail</td><td>One-time codes and service emails</td><td>Outside Australia <mark class="todo">[confirm country]</mark></td></tr>
               <tr><td>Microsoft</td><td>Your Microsoft 365 tenant. Invitations and reminders are sent from the sender's own mailbox through Microsoft Graph</td><td>Your tenant's region</td></tr>
-              <tr><td>Anthropic (optional)</td><td>Transform with Claude, only if your organisation turns it on</td><td><mark class="todo">[REGION]</mark></td></tr>
-              <tr><td>Hostinger</td><td>Hosts this website and our business email</td><td><mark class="todo">[REGION]</mark></td></tr>
+              <tr><td>Anthropic (optional)</td><td>Transform with Claude, only when a user runs it</td><td>United States</td></tr>
+              <tr><td>Stripe</td><td>Subscription billing</td><td>United States and other countries</td></tr>
+              <tr><td>Hostinger</td><td>This website and our business email</td><td><mark class="todo">[confirm country]</mark></td></tr>
               <tr><td>Google</td><td>Website analytics (Google Analytics, Google Tag Manager)</td><td>United States and other countries</td></tr>
               <tr><td>Zoho</td><td>Marketplace listing and the Zoho CRM extension (see <a href="#integrations">section 9</a>)</td><td>Your Zoho data centre</td></tr>
             </tbody>
@@ -208,27 +213,27 @@
         <p>We may also disclose information if the law requires it, to protect rights and safety, or as part of a business sale, with the same protections continuing to apply.</p>
 
         <h2 id="overseas">7. Overseas disclosure</h2>
-        <p>Some of our providers store or process information outside Australia, including in <mark class="todo">[COUNTRIES]</mark>. Our standard hosted signing bridge is not located in Australia. We take reasonable steps, as APP 8 requires, to make sure overseas recipients handle personal information consistently with the APPs. Organisations that need onshore processing can use our Custom Implementation service, which runs the signing bridge in their own Azure subscription.</p>
+        <p>Some of our providers store or process information outside Australia, including Indonesia and the United States. <mark class="todo">[Add the email and website countries.]</mark> Our standard hosted signing bridge is not located in Australia. We take reasonable steps, as APP 8 requires, to make sure overseas recipients handle personal information consistently with the APPs. Organisations that need onshore processing can use our Custom Implementation service, which runs the signing bridge in their own Azure subscription.</p>
 
         <h2 id="security">8. How we protect it</h2>
         <ul>
-          <li>AES-256-GCM encryption of documents and signer details on the signing bridge, with each record bound to its envelope. The key is held on the same server, so this protects backups and stored copies but not a server someone fully controls.</li>
+          <li>AES-256-GCM encryption of documents and signer details on the signing bridge, with each record bound to its envelope. Organisation account records and passkey public keys are not encrypted separately. The key is held on the same server, so this protects backups and stored copies but not a server someone fully controls.</li>
           <li>HTTPS with HSTS, a strict CORS allowlist, and anti-framing and no-referrer headers.</li>
           <li>Single-use links stored only as hashes, a lockout after five wrong codes, and links that stop working once signed, declined or revoked.</li>
-          <li>The signing bridge holds no SharePoint or Microsoft Graph permissions. The web part uses four delegated permissions that run as the signed-in user.</li>
+          <li>For SharePoint users, the signing bridge holds no SharePoint or Microsoft Graph permissions. The Zoho CRM extension is different (section 9). The web part uses four delegated permissions that run as the signed-in user.</li>
           <li>Logs never contain signing links, codes or document contents.</li>
         </ul>
         <p>Full details are on our <a href="/security">Security &amp; architecture</a> page. If a data breach is likely to cause serious harm, we will notify affected customers and the Office of the Australian Information Commissioner, as the Notifiable Data Breaches scheme requires.</p>
 
         <h2 id="integrations">9. Zoho CRM extension</h2>
-        <p>The Send &amp; Sign extension for Zoho CRM lets a user send a document from a Zoho deal for signature through their own SharePoint. Data moves only when the user starts it, and only after they sign in to Microsoft 365 and approve the transfer.</p>
+        <p>The Send &amp; Sign extension for Zoho CRM lets a user send a document from a Zoho deal for signature through their own SharePoint. Data moves when a user starts it after signing in to Microsoft 365, or through a request authenticated with a key shared with your Zoho organisation.</p>
         <ul>
           <li><strong>From Zoho Marketplace:</strong> when you install the extension, Zoho may share your name and email address with us, with your consent. We use them only to manage your installation, trial and support. We don't add them to marketing lists without separate consent.</li>
           <li><strong>From Zoho CRM:</strong> the deal name and identifier, the document you choose, and the contact names and email addresses you choose as signers. <mark class="todo">[CONFIRM exact fields]</mark></li>
           <li><strong>To SharePoint:</strong> the document is saved to the SharePoint library you choose, as you, using your own Microsoft 365 permissions.</li>
           <li><strong>To the signing bridge:</strong> while the document is out for signature, the same as any other envelope (see <a href="#storage">section 5</a>).</li>
           <li><strong>Back to Zoho CRM:</strong> when signing completes, the extension updates the deal's stage. <mark class="todo">[CONFIRM: e.g. Closed Won, plus a note linking to the signed copy]</mark></li>
-          <li><strong>Zoho credentials:</strong> <mark class="todo">[CONFIRM: state whether Send &amp; Sign stores any Zoho tokens, and if so how they are encrypted and when they are revoked]</mark></li>
+          <li><strong>Zoho credentials:</strong> When you sign in to Microsoft 365 from Zoho, our server holds temporary access to read and write SharePoint sites and send email as you. It is kept in memory only, for less than an hour, and is not saved. <mark class="todo">[Confirm what Zoho credentials, if any, are stored.]</mark></li>
         </ul>
         <p>Uninstalling the extension stops all further transfers. Records already saved in SharePoint stay there.</p>
 
@@ -239,7 +244,6 @@
         <ul>
           <li><strong>Access and correction:</strong> you can ask for a copy of the personal information we hold about you, and ask us to correct it.</li>
           <li><strong>Signers:</strong> because the signed record belongs to the organisation that sent it, we pass these requests on to that organisation, and we help it respond.</li>
-          <li><strong>EU and UK residents:</strong> you can also ask us to erase or restrict your information, object to how we use it, or receive it in a portable format. You may complain to your local data protection authority.</li>
           <li><strong>Marketing:</strong> we only send marketing emails with your consent, and every email has an unsubscribe link.</li>
         </ul>
         <p>Email <a href="mailto:floris@sendandsign.online">floris@sendandsign.online</a>. We respond within 30 days. If you're not satisfied with our response, you can complain to the Office of the Australian Information Commissioner at <a href="https://www.oaic.gov.au" rel="noopener">oaic.gov.au</a>.</p>
@@ -316,6 +320,8 @@
           <li><a href="/contact">Book a demo</a></li>
           <li><a href="/contact?intent=pilot">Start a pilot</a></li>
           <li><a href="/contact">Contact</a></li>
+          <li><a href="/privacy">Privacy</a></li>
+          <li><a href="/terms">Terms</a></li>
         </ul>
       </div>
     </div>

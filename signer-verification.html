@@ -165,7 +165,7 @@
       <div class="hero-panel">
         <span class="badge-pill"><span class="dot"></span> New · Included on every plan</span>
         <h1 class="display-xl">Two-factor authentication and passkeys for every signer.</h1>
-        <p class="lead">A compromised or shared inbox is no longer enough to sign. Add an access code your client gets another way, and let returning signers verify with Face ID, Touch ID or Windows Hello. No guest accounts, no SMS fees.</p>
+        <p class="lead">Add an access code your client gets another way, so a compromised or shared inbox is not enough to sign. Returning signers can also verify with Face ID, Touch ID or Windows Hello instead of the email code. No guest accounts, no SMS fees.</p>
         <div class="btn-row">
           <a class="btn btn-primary" href="#layers">See the three layers</a>
           <a class="btn btn-secondary" href="#evidence">What goes on the certificate</a>
@@ -187,7 +187,7 @@
           <tbody>
             <tr><td>1. Single-use link + 6-digit email code<br><span class="body-sm muted">Always on</span></td><td>Forwarded links and anyone viewing the document without verifying</td><td><strong>$0</strong></td><td>Every plan</td></tr>
             <tr><td>2. Out-of-band access code (2FA)<br><span class="body-sm muted">Optional, per envelope</span></td><td>Compromised email accounts and shared or monitored inboxes</td><td><strong>$0</strong></td><td>Every plan</td></tr>
-            <tr><td>3. Device passkeys (WebAuthn)<br><span class="body-sm muted">Face ID, Touch ID, Windows Hello</span></td><td>Phishing and lookalike sites, and repeat attacks from a compromised inbox</td><td><strong>$0</strong></td><td>Every plan</td></tr>
+            <tr><td>3. Device passkeys (WebAuthn)<br><span class="body-sm muted">Face ID, Touch ID, Windows Hello</span></td><td>A faster, phishing-resistant alternative to the email code. Optional: the email code still works</td><td><strong>$0</strong></td><td>Every plan</td></tr>
           </tbody>
         </table>
       </div>
@@ -204,7 +204,7 @@
       </div>
       <div class="grid" style="gap:16px">
         <div class="content-card reveal"><h3 class="title-md">Nothing shown before the code</h3><p>The signing bridge withholds the PDF or interactive proposal until the signer has entered their code. Opening a link again, or on another device, asks for the checks again. Each emailed code works once.</p></div>
-        <div class="content-card reveal"><h3 class="title-md">Brute-force lockout</h3><p>Five wrong codes lock verification permanently (<code>HTTP 423</code>) and alert our operations team in real time. Resends have a 30-second cooldown.</p></div>
+        <div class="content-card reveal"><h3 class="title-md">Brute-force lockout</h3><p>Five wrong codes lock verification for that link (<code>HTTP 423</code>) and alert our operations team. The sender can issue a new link. Resends have a 30-second cooldown.</p></div>
       </div>
     </div>
   </section>
@@ -224,7 +224,7 @@
       </div>
       <div class="grid grid-2 mt-lg">
         <div class="feature-card card-ochre reveal"><h3>Hints that can't leak the code</h3><p>Send &amp; Sign blocks any hint that contains the code itself.</p></div>
-        <div class="feature-card card-sage reveal"><h3>Prompted for guarantees</h3><p>Documents that mention a "personal guarantee" or "guarantor" get a recommendation to turn on the access code before sending.</p></div>
+        <div class="feature-card card-sage reveal"><h3>Prompted for guarantees</h3><p>When "personal guarantee" or "guarantor" appears in the file name or title, or in an interactive proposal, the app recommends the access code. It does not read the contents of PDF or Word files, so turn the code on yourself for any guarantee.</p></div>
       </div>
     </div>
   </section>
@@ -246,7 +246,7 @@
           </ul>
         </div>
         <div class="grid" style="gap:16px">
-          <div class="content-card reveal"><h3 class="title-md">Phishing-resistant</h3><p>Every passkey is bound to <code>sign.sendandsign.online</code>. On a lookalike site, the browser refuses to use it.</p></div>
+          <div class="content-card reveal"><h3 class="title-md">Phishing-resistant</h3><p>Every passkey is bound to <code>sign.sendandsign.online</code>, so a lookalike site cannot use it. Because the email code remains available, use an access code when an inbox may be compromised.</p></div>
           <div class="content-card reveal"><h3 class="title-md">No biometrics stored</h3><p>Fingerprints and face data never leave the signer's device. We store only a public key and a signature counter, keyed by a one-way SHA-256 hash of the sending organisation and the signer's email address. No plaintext emails are kept in the passkey store.</p></div>
           <div class="content-card reveal"><h3 class="title-md">Lost phone?</h3><p>If you lose your passkey, verify with the emailed code, plus the access code if one is required.</p></div>
         </div>
@@ -368,6 +368,8 @@
           <li><a href="/contact">Book a demo</a></li>
           <li><a href="/contact?intent=pilot">Start a pilot</a></li>
           <li><a href="/contact">Contact</a></li>
+          <li><a href="/privacy">Privacy</a></li>
+          <li><a href="/terms">Terms</a></li>
         </ul>
       </div>
     </div>

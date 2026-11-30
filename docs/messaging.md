@@ -17,7 +17,7 @@ Avoid: claiming documents never leave the tenant (a temporary encrypted copy is 
 ## 2. One flat price
 
 - **One flat monthly fee per organisation**, in AUD, plus GST.
-- **No per-user (seat) or per-envelope fees.** Unlimited users and envelopes on paid plans.
+- **No per-user (seat) or per-envelope fees.** Unlimited users and no monthly envelope cap on paid plans. Never say "unlimited envelopes": a fair-use limit of 200 envelopes an hour per organisation (20 during the trial) applies.
 - Free plan, then from **$30 + GST a month**. 14-day trial, no card needed.
 
 Say: "one flat price for your whole organisation", "no seat fees", "no per-envelope fees".
