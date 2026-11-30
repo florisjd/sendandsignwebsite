@@ -7,6 +7,8 @@
 
   # 0. Block direct web access to Git files
   RewriteRule ^\.git - [F,L]
+  # Block internal working files (image prompts, page fragments, build scripts)
+  RewriteRule ^docs(/|$) - [F,L]
 
   # 1. Force HTTPS and non-www (canonical domain)
   RewriteCond %{HTTPS} !=on [OR]
