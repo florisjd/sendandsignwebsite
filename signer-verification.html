@@ -78,7 +78,7 @@
           "name": "Does Send & Sign store fingerprints or Face ID data?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Never. Biometric checks happen inside the secure hardware of the signer's own device. We store only a public key, indexed by a SHA-256 hash of the signer's email address."
+            "text": "Never. Biometric checks happen inside the secure hardware of the signer's own device. We store only a public key and a signature counter, keyed by a one-way SHA-256 hash of the sending organisation and the signer's email address."
           }
         },
         {
@@ -102,7 +102,7 @@
           "name": "What if a signer gets a new phone and loses their passkey?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "They let the sender know. The sender, signed in to SharePoint, can allow a fallback to the email code and access code for that envelope, so nobody with only email access can get around the passkey."
+            "text": "They verify with the emailed code, plus the access code if one is required."
           }
         }
       ]
@@ -203,7 +203,7 @@
         <p class="lead mt-md">Every envelope uses a 256-bit single-use link, stored only as a SHA-256 hash, together with a mandatory 6-digit code emailed to the signer.</p>
       </div>
       <div class="grid" style="gap:16px">
-        <div class="content-card reveal"><h3 class="title-md">Nothing shown before the code</h3><p>The signing bridge withholds the PDF or interactive proposal until the signer has entered their code.</p></div>
+        <div class="content-card reveal"><h3 class="title-md">Nothing shown before the code</h3><p>The signing bridge withholds the PDF or interactive proposal until the signer has entered their code. Opening a link again, or on another device, asks for the checks again. Each emailed code works once.</p></div>
         <div class="content-card reveal"><h3 class="title-md">Brute-force lockout</h3><p>Five wrong codes lock verification permanently (<code>HTTP 423</code>) and alert our operations team in real time. Resends have a 30-second cooldown.</p></div>
       </div>
     </div>
@@ -241,14 +241,14 @@
           <h3 class="title-lg" style="color:#fff">Verify once, then one tap</h3>
           <ul class="check-list">
             <li><strong>First document:</strong> the signer verifies with the email code (and the access code, if set), then clicks <strong>Save Passkey</strong>. A passkey can't be saved until verification succeeds.</li>
-            <li><strong>Every document after that:</strong> a <strong>Verify with Passkey</strong> button at the top of the signing portal completes verification in one tap.</li>
+            <li><strong>Later documents from the same organisation:</strong> <strong>Verify with Passkey</strong> replaces the email code. It never replaces an access code.</li>
             <li><strong>Desktop without biometrics:</strong> the browser shows a QR code to scan with their phone, or they can use the email code and access code instead.</li>
           </ul>
         </div>
         <div class="grid" style="gap:16px">
           <div class="content-card reveal"><h3 class="title-md">Phishing-resistant</h3><p>Every passkey is bound to <code>sign.sendandsign.online</code>. On a lookalike site, the browser refuses to use it.</p></div>
-          <div class="content-card reveal"><h3 class="title-md">No biometrics stored</h3><p>Fingerprints and face data never leave the signer's device. We store only a public key and a signature counter, keyed by a one-way SHA-256 hash of the signer's email address. No plaintext emails are kept in the passkey store.</p></div>
-          <div class="content-card reveal"><h3 class="title-md">No email-only reset</h3><p>If a signer loses their phone, someone with access to their email can't reset the passkey. Only the signed-in sender in SharePoint can allow a one-time fallback for that envelope.</p></div>
+          <div class="content-card reveal"><h3 class="title-md">No biometrics stored</h3><p>Fingerprints and face data never leave the signer's device. We store only a public key and a signature counter, keyed by a one-way SHA-256 hash of the sending organisation and the signer's email address. No plaintext emails are kept in the passkey store.</p></div>
+          <div class="content-card reveal"><h3 class="title-md">Lost phone?</h3><p>If you lose your passkey, verify with the emailed code, plus the access code if one is required.</p></div>
         </div>
       </div>
     </div>
@@ -283,10 +283,10 @@
       </div>
       <div class="faq">
         <details><summary>Do signers need a Microsoft 365 account or an app for the access code or passkeys?</summary><p>No. Both work in Safari, Chrome, Edge and Firefox on phones and computers, with no guest accounts and nothing to install.</p></details>
-        <details><summary>Does Send &amp; Sign store fingerprints or Face ID data?</summary><p>Never. Biometric checks happen inside the secure hardware of the signer's own device. We store only a public key, indexed by a SHA-256 hash of the signer's email address.</p></details>
+        <details><summary>Does Send &amp; Sign store fingerprints or Face ID data?</summary><p>Never. Biometric checks happen inside the secure hardware of the signer's own device. We store only a public key and a signature counter, keyed by a one-way SHA-256 hash of the sending organisation and the signer's email address.</p></details>
         <details><summary>Do the access code or passkeys cost extra per envelope?</summary><p>No. Both are included at $0 per envelope on every Send &amp; Sign plan.</p></details>
         <details><summary>What if a signer uses an office PC without a fingerprint reader or camera?</summary><p>The browser shows a passkey QR code they can scan with their iPhone or Android phone. Or they can verify with the email code and the out-of-band access code.</p></details>
-        <details><summary>What if a signer gets a new phone and loses their passkey?</summary><p>They let the sender know. The sender, signed in to SharePoint, can allow a fallback to the email code and access code for that envelope, so nobody with only email access can get around the passkey.</p></details>
+        <details><summary>What if a signer gets a new phone and loses their passkey?</summary><p>They verify with the emailed code, plus the access code if one is required.</p></details>
       </div>
     </div>
   </section>
