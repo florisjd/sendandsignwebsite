@@ -18,7 +18,7 @@ TEAMS = [
 INDUSTRIES = [
     ("electronic-signatures-for-accountants", "Accounting firms", "Engagement letters and tax declarations", "Accounting firms"),
     ("electronic-signatures-for-real-estate", "Real estate", "Agency and tenancy paperwork", "Real estate"),
-    ("electronic-signatures-for-construction", "Construction &amp; trades", "Subcontracts, variations and SWMS", "Construction &amp; trades"),
+    ("electronic-signatures-for-construction", "Construction &amp; architecture", "Client agreements, variations and SWMS", "Construction &amp; architecture"),
     ("electronic-signatures-for-ndis-providers", "NDIS providers", "Service agreements and consents", "NDIS providers"),
 ]
 SOLUTION_SLUGS = {s for s, *_ in TEAMS + INDUSTRIES} | {"solutions"}
