@@ -20,6 +20,29 @@
     });
   }
 
+  // Solutions dropdown: click or keyboard to open; hover opens it for mouse users
+  document.querySelectorAll("[data-nav-dd]").forEach(function (dd) {
+    var btn = dd.querySelector(".nav-dd-toggle");
+    if (!btn) return;
+    var hoverTimer;
+    function setOpen(open) {
+      dd.classList.toggle("open", open);
+      btn.setAttribute("aria-expanded", String(open));
+    }
+    btn.addEventListener("click", function () { setOpen(!dd.classList.contains("open")); });
+    dd.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && dd.classList.contains("open")) { setOpen(false); btn.focus(); }
+    });
+    dd.addEventListener("focusout", function (e) {
+      if (!dd.contains(e.relatedTarget)) setOpen(false);
+    });
+    document.addEventListener("click", function (e) { if (!dd.contains(e.target)) setOpen(false); });
+    if (window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      dd.addEventListener("mouseenter", function () { clearTimeout(hoverTimer); setOpen(true); });
+      dd.addEventListener("mouseleave", function () { hoverTimer = setTimeout(function () { setOpen(false); }, 180); });
+    }
+  });
+
   // Tabs (accessible tablist pattern)
   document.querySelectorAll("[role='tablist']").forEach(function (list) {
     var tabs = Array.prototype.slice.call(list.querySelectorAll("[role='tab']"));
