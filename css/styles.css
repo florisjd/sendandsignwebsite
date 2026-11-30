@@ -1746,3 +1746,20 @@ mark.todo { background: #ffe58a; color: #5a3d00; padding: 0 4px; border-radius: 
 .nav-links .nav-dd-panel .nav-dd-all::after { content: " \2192"; }
 .nav-links .nav-dd-panel .nav-dd-all:hover { background: none; text-decoration: underline; }
 @media (max-width: 1240px) { .nav-dd-panel { left: 0; transform: none; } }
+
+/* ---------- Accent tables (Solutions vertical pages) ----------
+   Header in the page's hero colour, first column tinted. Header text colours
+   are chosen for WCAG AA contrast against each accent. */
+.accent-table { border-color: var(--accent-line); }
+.accent-table .data-table th { background: var(--accent); color: var(--accent-ink); }
+.accent-table .data-table td:first-child { background: var(--accent-soft); box-shadow: inset 4px 0 0 var(--accent); }
+.accent-table .data-table td { border-bottom-color: var(--accent-line); }
+.accent-teal    { --accent: #1f6f6a; --accent-ink: #fff;    --accent-soft: #e3f1ef; --accent-line: #b9dbd7; }
+.accent-cobalt  { --accent: #2f5fb3; --accent-ink: #fff;    --accent-soft: #e6edf9; --accent-line: #c3d3ef; }
+.accent-terra   { --accent: #b5502a; --accent-ink: #fff;    --accent-soft: #fbe8de; --accent-line: #f1c7b1; }
+.accent-lime    { --accent: #8cc63f; --accent-ink: #1a3a3a; --accent-soft: #eef7e1; --accent-line: #cfe6ac; }
+.accent-magenta { --accent: #b8336d; --accent-ink: #fff;    --accent-soft: #fbe4ee; --accent-line: #f0bfd4; }
+.accent-sunny   { --accent: #f2b632; --accent-ink: #1a3a3a; --accent-soft: #fdf3d9; --accent-line: #f2d88e; }
+@media (hover: hover) {
+  .accent-table .data-table tbody tr:hover td { background: var(--accent-soft); }
+}

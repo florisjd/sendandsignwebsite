@@ -104,3 +104,69 @@ Alt text: A smiling clay-animated account manager in a teal blazer celebrates at
 > Colour palette: saturated and joyful — teal, cobalt blue, terracotta, lime green, magenta, sunny yellow and coral, balanced with deep teal (#1a3a3a) outlines and cream highlights. No real logos, no readable text or numbers, no brand names, no watermarks. Busy but tidy, playful, professional.
 
 Alt text: A colourful clay-animated cut-away building with six brightly painted rooms, where an HR manager, accountant, property manager, salesperson, NDIS participant and builder each celebrate a signed document, with paper-plane envelopes flying up to a big green tick on the roof.
+
+---
+
+# Colour pop versions (v2)
+
+Each vertical gets its own feature wall colour, matching its room in the Solutions hub image, so the set reads as one family without every page being cream. Characters match the v1 images so pages stay recognisable. Save as `assets/hero/<name>-v2-1920.jpg` so the v1 files can be kept until you're happy.
+
+## HR v2 — rich teal — `assets/hero/hr-v2-1920.jpg`
+
+> Vibrant, high-quality claymation (stop-motion plasticine) illustration, 16:9 wide banner, 1920×1080, soft studio lighting, gentle shadows, visible fingerprint texture, glossy-matte finish. The left 40% of the frame is a smooth, empty wall in rich teal (#1f6f6a) with a soft gradient to a lighter aqua, no objects, kept clear for text.
+>
+> On the right: a friendly clay HR manager in her 40s with a short dark bob and a sunny yellow cardigan (#f2b632) stands at a light timber desk, smiling as she hands a beaming new starter a bright coral lanyard (#e2574c) with a blank badge. The new starter, in a cobalt-blue shirt, holds a phone showing a big green tick. On the desk: a signed contract with an ochre signature line, a magenta flowering plant in a terracotta pot, a lime-green folder, and a striped mug. On the teal wall behind: a round white clock, a small timber cut-out map of Australia on a shelf, and a string of colourful paper bunting.
+>
+> Palette: rich teal walls with pops of sunny yellow, coral, cobalt, magenta and lime. Cheerful, welcoming, high-contrast, uncluttered. No real logos, no readable text or numbers, no brand names, no watermarks.
+
+Alt text: A smiling clay-animated HR manager in a yellow cardigan hands a coral lanyard to a new starter holding a phone with a green tick, in front of a rich teal wall with colourful bunting and a small map of Australia.
+
+## Accounting firms v2 — cobalt blue — `assets/hero/accountants-v2-1920.jpg`
+
+> Vibrant, high-quality claymation (stop-motion plasticine) illustration, 16:9 wide banner, 1920×1080, soft studio lighting, gentle shadows, visible fingerprint texture, glossy-matte finish. The left 40% of the frame is a smooth, empty wall in cobalt blue (#2f5fb3) with a soft gradient to a lighter sky blue, no objects, kept clear for text.
+>
+> On the right: a cheerful clay accountant in his 50s with round glasses, a neat grey beard and a sunny yellow vest (#f2b632) over a white shirt sits at a light timber desk, giving a thumbs-up while holding a signed document with a green tick stamp. On the desk: a chunky clay calculator with a paper roll curling off it, a laptop showing a simple document with a gold seal, a coral coffee mug (#e2574c), and a lime-green succulent pot. Behind him on a shelf: a row of lever-arch folders in terracotta, lime, magenta and yellow, a wall calendar with one date circled in coral, a round white clock, and a small timber cut-out map of Australia.
+>
+> Palette: cobalt-blue walls with pops of sunny yellow, coral, lime, magenta and terracotta. Cheerful, confident, high-contrast, uncluttered. No real logos, no ATO branding, no readable text or numbers, no brand names, no watermarks.
+
+Alt text: A smiling clay-animated accountant in a yellow vest gives a thumbs-up while holding a signed document, beside a calculator and a row of brightly coloured folders against a cobalt-blue wall.
+
+## Real estate v2 — terracotta — `assets/hero/real-estate-v2-1920.jpg`
+
+> Vibrant, high-quality claymation (stop-motion plasticine) illustration, 16:9 wide banner, 1920×1080, soft studio lighting, gentle shadows, visible fingerprint texture, glossy-matte finish. The left 40% of the frame is a smooth, empty wall in warm terracotta (#e0703f) with a soft gradient to peach, no objects, kept clear for text.
+>
+> On the right: a smiling clay property manager in her 30s with curly auburn hair tied back and a rich teal blazer (#1f6f6a) holds up a smartphone showing a big green tick and dangles a set of house keys on a sunny yellow key tag. Beside her on a timber sideboard: a small clay model of an Australian house with a cobalt-blue front door, a lime-green lawn and a magenta bougainvillea. Behind her, a happy young couple of clay tenants, one in a coral jumper and one in a yellow top, hold a moving box. Also on the sideboard: a lease sign with a blank yellow banner, a potted fern, and a small timber cut-out map of Australia.
+>
+> Palette: terracotta walls with pops of teal, sunny yellow, cobalt, magenta and lime. Cheerful, welcoming, high-contrast, uncluttered. No real logos, no agency branding, no readable text, no watermarks.
+
+Alt text: A smiling clay-animated property manager in a teal blazer holds up a phone with a green tick and a set of house keys beside a colourful model house, while two new tenants with a moving box smile in front of a terracotta wall.
+
+## Sales & proposals v2 — lime green — `assets/hero/sales-v2-1920.jpg`
+
+> Vibrant, high-quality claymation (stop-motion plasticine) illustration, 16:9 wide banner, 1920×1080, soft studio lighting, gentle shadows, visible fingerprint texture, glossy-matte finish. The left 40% of the frame is a smooth, empty wall in fresh lime green (#8cc63f) with a soft gradient to a pale mint, no objects, kept clear for text.
+>
+> On the right: an upbeat clay account manager in his 30s with short black hair and a cobalt-blue blazer over a coral shirt (#e2574c) stands at a timber standing desk, grinning with a celebratory fist pump. His laptop shows three pricing cards, the middle one in sunny yellow with a big tick. Beside it a phone shows a green tick. On the desk: a shiny brass desk bell, a magenta coffee mug, a stack of proposals tied with a teal ribbon, and a small potted cactus. On the wall behind: a clay bar chart of four rising blocks in teal, coral, magenta and yellow, a round white clock, and a small timber cut-out map of Australia on a shelf. A few confetti pieces float in the air.
+>
+> Palette: lime-green walls with pops of cobalt, coral, sunny yellow, magenta and teal. Energetic, celebratory, high-contrast, uncluttered. No real logos, no readable text or numbers, no brand names, no watermarks.
+
+Alt text: A smiling clay-animated account manager in a cobalt blazer celebrates at his standing desk as his laptop shows the middle pricing option ticked, with colourful confetti and a rising clay bar chart on a lime-green wall.
+
+## NDIS providers v2 — magenta pink — `assets/hero/ndis-v2-1920.jpg`
+
+> Vibrant, high-quality claymation (stop-motion plasticine) illustration, 16:9 wide banner, 1920×1080, soft studio lighting, gentle shadows, visible fingerprint texture, glossy-matte finish. The left 40% of the frame is a smooth, empty wall in soft magenta pink (#d94f8a) with a gentle gradient to blush, no objects, kept clear for text.
+>
+> On the right, in a cosy home lounge: a smiling young clay man using a wheelchair, in a cobalt-blue T-shirt, signs on a tablet with a stylus; the tablet shows a big green tick. His mum, a plan nominee in a sunny yellow cardigan, sits beside him on a teal couch and rests a hand on his shoulder. A friendly support coordinator in a lime-green top with a lanyard leans in warmly, holding an open picture-style booklet with simple icons only. On the low timber coffee table: a coral teapot and mismatched bright mugs, and a small potted plant. Behind them: a bookshelf with colourful book spines, a striped rug, and a small timber cut-out map of Australia.
+>
+> Palette: magenta-pink walls with pops of teal, cobalt, sunny yellow, lime and coral. Respectful, dignified and empowering — the participant is clearly the one in control and signing. Warm, joyful, uncluttered. No real logos, no NDIS branding, no readable text, no watermarks.
+
+Alt text: A smiling clay-animated young man in a wheelchair signs a service agreement on a tablet, with his mum beside him on a teal couch and a support coordinator holding a picture booklet, in a lounge with a magenta-pink wall.
+
+## Construction & architecture v2 — sunny yellow — `assets/hero/construction-v2-1920.jpg`
+
+> Vibrant, high-quality claymation (stop-motion plasticine) illustration, 16:9 wide banner, 1920×1080, soft studio lighting, gentle shadows, visible fingerprint texture, glossy-matte finish. The left 40% of the frame is a smooth, empty backdrop in sunny yellow (#f2b632) with a soft gradient to a warm orange sky, no objects, kept clear for text.
+>
+> On the right, on a tidy building site: a cheerful clay builder in her 40s wearing a white hard hat, clear safety glasses, a bright orange high-vis vest with reflective stripes and a teal work shirt holds up a phone showing a big green tick and points at rolled-out house plans on a timber trestle table. Beside her, a smiling architect in a black turtleneck with round glasses holds a small white model house with a cobalt-blue roof, and a homeowner in a coral jumper gives a thumbs-up. On the trestle: a magenta tape measure, a lime-green spirit level and a thermos. Behind them: a partly built timber house frame, a stack of terracotta bricks, a bright cobalt cement mixer, and a small timber cut-out map of Australia leaning against the frame.
+>
+> Palette: sunny yellow backdrop with pops of orange, teal, cobalt, coral, magenta and lime. Cheerful, practical, safe (all PPE worn correctly), high-contrast, uncluttered. No real logos, no readable text, no brand names, no watermarks.
+
+Alt text: A smiling clay-animated builder in a hard hat and high-vis vest holds up a phone with a green tick beside house plans, with an architect holding a model house and a homeowner giving a thumbs-up, against a sunny yellow backdrop.
