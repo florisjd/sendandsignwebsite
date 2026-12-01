@@ -6,7 +6,21 @@
     <atom:link href="https://sendandsign.online/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Practical guides on SharePoint e-signatures and Australian compliance for Microsoft 365 teams.</description>
     <language>en-au</language>
-    <lastBuildDate>Fri, 27 Nov 2026 01:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 01:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Microsoft 365 for NDIS Providers: 5 Counter-Intuitive Truths</title>
+      <link>https://sendandsign.online/blog/microsoft-365-for-ndis-providers</link>
+      <guid isPermaLink="true">https://sendandsign.online/blog/microsoft-365-for-ndis-providers</guid>
+      <pubDate>Tue, 01 Dec 2026 01:00:00 GMT</pubDate>
+      <category>Microsoft 365</category>
+      <category>NDIS</category>
+      <category>Privacy Act 1988</category>
+      <category>SharePoint</category>
+      <category>Power Automate</category>
+      <category>Electronic signatures</category>
+
+      <description>Privacy exemptions, licence mix, incident deadlines, Copilot oversharing and e-signature costs: five things NDIS providers on Microsoft 365 often get wrong.</description>
+    </item>
     <item>
       <title>The Digital Wardrobe Dilemma: 6 Powerful Microsoft 365 Takeaways Most Businesses Miss</title>
       <link>https://sendandsign.online/blog/microsoft-365-features-businesses-miss</link>
