@@ -81,9 +81,12 @@ AddCharset utf-8 .txt .json .md
   ExpiresByType image/jpeg "access plus 1 year"
   ExpiresByType image/x-icon "access plus 1 year"
 
-  # Styles, scripts & fonts
-  ExpiresByType text/css "access plus 1 month"
-  ExpiresByType application/javascript "access plus 1 month"
+  # Styles, scripts & fonts: every page links them with a ?v= version,
+  # so they can be cached for a year (bump ?v= on every change)
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType application/x-javascript "access plus 1 year"
+  ExpiresByType text/javascript "access plus 1 year"
   ExpiresByType font/woff2 "access plus 1 year"
   ExpiresByType video/mp4 "access plus 1 month"
   ExpiresByType text/vtt "access plus 1 day"

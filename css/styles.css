@@ -742,7 +742,7 @@ textarea.text-input { min-height: 120px; resize: vertical; }
   margin-top: var(--s-section);
 }
 .footer-grid { display: grid; grid-template-columns: 1.6fr repeat(5, 1fr); gap: var(--s-lg); }
-.footer h4 { font-size: 14px; font-weight: 600; color: var(--ink); margin: 0 0 12px; }
+.footer h2, .footer h4 { font-family: inherit; font-size: 14px; line-height: inherit; letter-spacing: normal; font-weight: 600; color: var(--ink); margin: 0 0 12px; }
 .footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
 .footer a { color: var(--body); text-decoration: none; }
 .footer a:hover { color: var(--ink); text-decoration: underline; }

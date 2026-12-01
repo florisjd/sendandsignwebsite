@@ -7,7 +7,7 @@ import pathlib
 import re
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-CSS_V = "20261130d"
+CSS_V = "20261201a"
 JS_V = "20261201a"
 
 # (slug, nav label, short description, footer label)
@@ -48,7 +48,7 @@ def dropdown(current):
 def footer_col(indent):
     i2 = indent + "  "
     i3 = i2 + "  "
-    lines = [f"{indent}<div>", f"{i2}<h4>Solutions</h4>", f"{i2}<ul>"]
+    lines = [f"{indent}<div>", f"{i2}<h2>Solutions</h2>", f"{i2}<ul>"]
     for slug, _, _, label in TEAMS + INDUSTRIES:
         lines.append(f'{i3}<li><a href="/{slug}">{label}</a></li>')
     lines.append(f'{i3}<li><a href="/solutions">All solutions</a></li>')
@@ -72,9 +72,9 @@ def process(path: pathlib.Path):
 
     # 3. Footer: drop the stopgap link, add (or refresh) the Solutions column before Company
     html = re.sub(r'\n\s*<li><a href="/electronic-signatures-for-hr">For HR teams</a></li>', "", html)
-    html = re.sub(r'\n(\s*)<div>\s*<h4>Solutions</h4>.*?</div>', "", html, flags=re.S)
-    html = re.sub(r'\n(\s*)<div>(\s*)<h4>Company</h4>',
-                  lambda m: "\n" + footer_col(m.group(1)) + "\n" + m.group(1) + "<div>" + m.group(2) + "<h4>Company</h4>",
+    html = re.sub(r'\n(\s*)<div>\s*<h2>Solutions</h2>.*?</div>', "", html, flags=re.S)
+    html = re.sub(r'\n(\s*)<div>(\s*)<h2>Company</h2>',
+                  lambda m: "\n" + footer_col(m.group(1)) + "\n" + m.group(1) + "<div>" + m.group(2) + "<h2>Company</h2>",
                   html, count=1)
 
     # 4. Cache-busting versions
