@@ -7,7 +7,7 @@ import pathlib
 import re
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-CSS_V = "20261201a"
+CSS_V = "20261201b"
 JS_V = "20261201a"
 
 # (slug, nav label, short description, footer label)
@@ -78,7 +78,8 @@ def process(path: pathlib.Path):
                   html, count=1)
 
     # 4. Cache-busting versions
-    html = re.sub(r"styles\.css\?v=[0-9a-z]+", f"styles.css?v={CSS_V}", html)
+    # pages link the minified stylesheet (run docs/tools/minify-css.py after editing css/styles.css)
+    html = re.sub(r"styles(?:\.min)?\.css\?v=[0-9a-z]+", f"styles.min.css?v={CSS_V}", html)
     html = re.sub(r"main\.js\?v=[0-9a-z]+", f"main.js?v={JS_V}", html)
 
     if html != orig:
