@@ -122,19 +122,19 @@
         <img src="assets/cta-mascot.svg" alt="" width="320" height="288" class="mt-xl" style="max-width:300px">
       </div>
       <div class="feature-card card-cream">
-        <form id="demo-form" class="form" action="/contact-submit.php" method="post" novalidate>
+        <form id="demo-form" class="form" action="/contact-submit.php" method="post" novalidate toolname="book_demo" tooldescription="Request a demo or a 14-day pilot of Send &amp; Sign, the electronic signature app that runs inside Microsoft 365 (SharePoint, Teams and Outlook) for one flat price per organisation. Sends the details to the Send &amp; Sign team, who reply by email to arrange a time. Australian organisations only.">
           <!-- spam traps: hidden from people, filled by bots -->
-          <div class="hp-field" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+          <div class="hp-field" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off" toolparamdescription="Spam check. Always leave this empty."></div>
           <input type="hidden" name="started" id="f-started" value="">
           <div class="form-row">
-            <div class="field"><label for="f-name">Name</label><input class="text-input" id="f-name" name="name" autocomplete="name" required></div>
-            <div class="field"><label for="f-email">Work email</label><input class="text-input" id="f-email" name="email" type="email" autocomplete="email" required></div>
+            <div class="field"><label for="f-name">Name</label><input class="text-input" id="f-name" name="name" autocomplete="name" required toolparamdescription="Full name of the person requesting the demo."></div>
+            <div class="field"><label for="f-email">Work email</label><input class="text-input" id="f-email" name="email" type="email" autocomplete="email" required toolparamdescription="Work email address. The team replies here to arrange the demo."></div>
           </div>
-          <div class="field"><label for="f-company">Company</label><input class="text-input" id="f-company" name="company" autocomplete="organization" required></div>
+          <div class="field"><label for="f-company">Company</label><input class="text-input" id="f-company" name="company" autocomplete="organization" required toolparamdescription="Name of the organisation that would use Send &amp; Sign."></div>
           <input type="hidden" name="country" value="Australia">
           <div class="field">
             <label for="f-state">State or territory</label>
-            <select class="text-input" id="f-state" name="state" autocomplete="address-level1" required>
+            <select class="text-input" id="f-state" name="state" autocomplete="address-level1" required toolparamdescription="Australian state or territory the organisation is based in: ACT, NSW, NT, QLD, SA, TAS, VIC or WA.">
               <option value="">Select…</option>
                 <option>ACT</option>
                 <option>NSW</option>
@@ -149,7 +149,7 @@
           <div class="form-row">
             <div class="field">
               <label for="f-size">Microsoft 365 user count</label>
-              <select class="text-input" id="f-size" name="tenant_size" required>
+              <select class="text-input" id="f-size" name="tenant_size" required toolparamdescription="Number of users in the organisation's Microsoft 365 tenant, as one of the listed ranges.">
                 <option value="">Select…</option>
                 <option>1–50 users</option>
                 <option>51–250 users</option>
@@ -160,7 +160,7 @@
             </div>
             <div class="field">
               <label for="f-volume">Documents per month</label>
-              <select class="text-input" id="f-volume" name="monthly_volume" required>
+              <select class="text-input" id="f-volume" name="monthly_volume" required toolparamdescription="Roughly how many documents the organisation sends for signature each month, as one of the listed ranges.">
                 <option value="">Select…</option>
                 <option>Under 25</option>
                 <option>25–100</option>
@@ -172,7 +172,7 @@
           <div class="form-row">
             <div class="field">
               <label for="f-claude">Interested in Claude Studio?</label>
-              <select class="text-input" id="f-claude" name="claude_studio" required>
+              <select class="text-input" id="f-claude" name="claude_studio" required toolparamdescription="yes if the organisation wants Claude Studio interactive proposals (Tier 3); no for PDF signing only.">
                 <option value="">Select…</option>
                 <option value="yes">Yes — interactive proposals</option>
                 <option value="no">No — PDF signing only</option>
@@ -180,7 +180,7 @@
             </div>
             <div class="field">
               <label for="f-intent">I'm interested in</label>
-              <select class="text-input" id="f-intent" name="intent">
+              <select class="text-input" id="f-intent" name="intent" toolparamdescription="What the request is for: demo (a demo), pilot (a 14-day pilot), claude (Tier 3, Transform with Claude), custom (custom branding or volume), dedicated (Custom Implementation in your own Azure), enterprise (enterprise roadmap). Defaults to demo.">
                 <option value="demo">A demo</option>
                 <option value="pilot">Starting a 14-day pilot</option>
                 <option value="claude">Tier 3 (Transform with Claude)</option>
@@ -190,7 +190,7 @@
               </select>
             </div>
           </div>
-          <div class="field"><label for="f-msg">Anything we should know? <span class="muted" style="font-weight:400">(optional)</span></label><textarea class="text-input" id="f-msg" name="message" placeholder="e.g. We send ~200 NDAs and quotes a month from our Sales hub."></textarea></div>
+          <div class="field"><label for="f-msg">Anything we should know? <span class="muted" style="font-weight:400">(optional)</span></label><textarea class="text-input" id="f-msg" name="message" toolparamdescription="Optional free-text notes, for example which documents they send and from which SharePoint site." placeholder="e.g. We send ~200 NDAs and quotes a month from our Sales hub."></textarea></div>
           <p id="form-error" class="form-error" role="alert" hidden></p>
           <button class="btn btn-primary" type="submit">Book my demo</button>
           <p class="form-note">We'll only use these details to arrange your demo.</p>
@@ -314,6 +314,6 @@
   <img class="footer-mountains" src="/assets/mountains.svg" alt="" width="1440" height="240" loading="lazy">
 </footer>
 
-<script src="js/main.js?v=20261130a" defer></script>
+<script src="js/main.js?v=20261201a" defer></script>
 </body>
 </html>

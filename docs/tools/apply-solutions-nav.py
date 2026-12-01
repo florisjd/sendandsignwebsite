@@ -8,7 +8,7 @@ import re
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 CSS_V = "20261130d"
-JS_V = "20261130a"
+JS_V = "20261201a"
 
 # (slug, nav label, short description, footer label)
 TEAMS = [

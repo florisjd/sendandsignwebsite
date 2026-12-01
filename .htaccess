@@ -46,6 +46,8 @@
 AddType image/webp .webp
 AddType video/mp4 .mp4
 AddType text/vtt .vtt
+AddType application/json .json
+AddCharset utf-8 .txt .json .md
 
 <IfModule mod_headers.c>
   # Ensures CDNs and proxies cache WebP and PNG/JPG versions separately
@@ -55,6 +57,13 @@ AddType text/vtt .vtt
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
 </IfModule>
+
+# Agent discovery: point AI agents at the ARD manifest (also listed in robots.txt)
+<FilesMatch "\.html$">
+  <IfModule mod_headers.c>
+    Header set Link "</.well-known/ard.json>; rel=\"ard\""
+  </IfModule>
+</FilesMatch>
 
 # ==============================================================================
 # Browser Caching

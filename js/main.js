@@ -228,25 +228,47 @@
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
+      // WebMCP: when an AI agent submits through the book_demo tool, tell it the outcome.
+      var agent = !!e.agentInvoked;
+      var settle = null;
+      if (agent && typeof e.respondWith === "function") {
+        e.respondWith(new Promise(function (resolve) { settle = resolve; }));
+      }
+      var reply = function (text) { if (settle) { settle(text); settle = null; } };
       if (err) err.hidden = true;
-      if (!form.checkValidity()) { form.reportValidity(); return; }
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        reply("Not sent: some required fields are missing or invalid.");
+        return;
+      }
       var btn = form.querySelector("button[type='submit']");
       var label = btn ? btn.textContent : "";
       if (btn) { btn.disabled = true; btn.textContent = "Sending…"; }
+      var body = new FormData(form);
+      // Agents fill forms in under a second: skip the too-fast check for them
+      // (the honeypot and per-IP rate limit still apply).
+      if (agent) body.set("started", "");
       fetch(form.getAttribute("action"), {
         method: "POST",
-        body: new FormData(form),
+        body: body,
         headers: { "Accept": "application/json" }
       })
         .then(function (res) {
           return res.json().catch(function () { return { ok: false }; });
         })
         .then(function (data) {
-          if (data && data.ok) { showSuccess(); return; }
-          showError((data && data.error) || "Sorry, your request could not be sent. Please email floris@sendandsign.online directly.");
+          if (data && data.ok) {
+            showSuccess();
+            reply("Demo request sent. The Send & Sign team will email the address given to arrange a time.");
+            return;
+          }
+          var msg = (data && data.error) || "Sorry, your request could not be sent. Please email floris@sendandsign.online directly.";
+          showError(msg);
+          reply("Not sent: " + msg);
         })
         .catch(function () {
           showError("We couldn't reach the server. Please check your connection, or email floris@sendandsign.online.");
+          reply("Not sent: the server could not be reached.");
         })
         .then(function () {
           if (btn) { btn.disabled = false; btn.textContent = label; }
