@@ -2,4 +2,3 @@ User-agent: *
 Allow: /
 
 Sitemap: https://sendandsign.online/sitemap.xml
-Agentmap: https://sendandsign.online/.well-known/ard.json
