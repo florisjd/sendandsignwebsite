@@ -58,6 +58,10 @@
   var scrollDir = 1;
   var lastState = "";
   var lastLanded = -2;
+  // Each flight keeps the path it took off on: 1 = the downward path (scrolling
+  // down), -1 = its own upward path (scrolling back up). `noseDeg` is the
+  // plane's current heading, eased so a mid-air change of direction is a turn.
+  var flightDir = 1, flightSeg = -1, noseDeg = null;
 
   function canFly() {
     return !userPaused && !reduceMotion.matches && !narrow.matches && docks.length >= 2 && !!flying;
@@ -116,49 +120,107 @@
     };
   }
 
-  // A loop-the-loop between two docks. Steps alternate sides, so when the docks
-  // sit on opposite sides the loop happens midway across, heading towards the
-  // next dock; when they line up, it swings out to the right and comes back.
-  function buildLoop(p0, p2, vw) {
-    var H = Math.max(180, p2.y - p0.y);
-    var midY = (p0.y + p2.y) / 2;
-    var loopR = clamp(H * 0.2, 80, 110);
-    var minX = 48, maxX = vw - 48;
-    var across = Math.abs(p2.x - p0.x) > 160;
-    var dir = across && p2.x < p0.x ? -1 : 1;
-    var loopX, outX;
-    if (across) {
-      loopX = (p0.x + p2.x) / 2;
-      outX = loopX + dir * loopR * 1.4;
-    } else {
-      outX = clamp(vw * 0.82, Math.min(maxX, p0.x + 260), maxX);
-      loopX = p0.x + (outX - p0.x) * 0.62;
-    }
-    var apex = { x: loopX, y: midY - loopR };
-    var room = dir > 0 ? (vw - 36) - apex.x : apex.x - 36;
-    var handle = Math.min(loopR * 1.9, Math.max(48, room));
+  // The flight path between two docks, as a chain of Hermite curves through
+  // waypoints. It leaves and lands along the parked heading (nose up and to the
+  // right), so the plane never has to spin into its dock:
+  //   take-off: climb up-right, crest, roll over and dive
+  //   middle:   one loop-the-loop, heading towards the next dock
+  //   landing:  swing round underneath and come up into the dock
+  var UP_RIGHT = { x: Math.SQRT1_2, y: -Math.SQRT1_2 };
+  function unit(x, y) { var l = Math.hypot(x, y) || 1; return { x: x / l, y: y / l }; }
+  function wp(x, y, d) { return { x: x, y: y, d: d }; }
+
+  function hermite(a, b, u) {
+    var k = Math.hypot(b.x - a.x, b.y - a.y) * 1.15;
+    var m0x = a.d.x * k, m0y = a.d.y * k, m1x = b.d.x * k, m1y = b.d.y * k;
+    var u2 = u * u, u3 = u2 * u;
+    var h00 = 2 * u3 - 3 * u2 + 1, h10 = u3 - 2 * u2 + u, h01 = -2 * u3 + 3 * u2, h11 = u3 - u2;
+    var g00 = 6 * u2 - 6 * u, g10 = 3 * u2 - 4 * u + 1, g01 = -6 * u2 + 6 * u, g11 = 3 * u2 - 2 * u;
     return {
-      p0: p0,
-      c1a: { x: clamp(outX, minX, maxX), y: p0.y + H * 0.78 },
-      c1b: { x: clamp(apex.x + dir * handle, minX, maxX), y: apex.y },
-      apex: apex,
-      c2a: { x: clamp(apex.x - dir * handle, minX, maxX), y: apex.y },
-      c2b: { x: clamp(across ? p2.x - dir * 40 : apex.x + loopR * 0.7, minX, maxX), y: p2.y - H * 0.08 },
-      p2: p2
+      x: h00 * a.x + h10 * m0x + h01 * b.x + h11 * m1x,
+      y: h00 * a.y + h10 * m0y + h01 * b.y + h11 * m1y,
+      dx: g00 * a.x + g10 * m0x + g01 * b.x + g11 * m1x,
+      dy: g00 * a.y + g10 * m0y + g01 * b.y + g11 * m1y
     };
+  }
+
+  function buildLoop(p0, p2, vw) {
+    var H = Math.max(260, p2.y - p0.y);
+    var midY = (p0.y + p2.y) / 2;
+    var R = clamp(H * 0.12, 48, 90);          // take-off and landing curls
+    var r = clamp(H * 0.15, 60, 105);         // the loop-the-loop
+    var minX = 40, maxX = vw - 40;
+    function cx(x) { return clamp(x, minX, maxX); }
+    var across = Math.abs(p2.x - p0.x) > 160;
+    // d: which way the plane travels through the loop. When both docks sit on
+    // the same side it loops out to the right, then turns back to land.
+    var d = across ? (p2.x < p0.x ? -1 : 1) : 1;
+    var hook = !across || d < 0;
+    var lx = across ? (p0.x + p2.x) / 2 : p0.x + 320;
+    lx = clamp(lx, minX + r, maxX - r);
+    var ly = midY - r * 0.3;
+
+    var pts = [wp(p0.x, p0.y, UP_RIGHT)];
+    if (d < 0) {
+      // climb, crest heading right, roll over into a dive, then sweep left
+      pts.push(wp(cx(p0.x + R * 1.1), p0.y - R * 0.75, unit(1, 0.05)));
+      pts.push(wp(cx(p0.x + R * 2), p0.y + R * 0.4, unit(0, 1)));
+    } else {
+      pts.push(wp(cx(p0.x + R * 1.2), p0.y - R * 0.6, unit(1, 0.2)));
+    }
+    // loop-the-loop: enter along the bottom, pull up, over the top, back down
+    pts.push(wp(lx - d * r * 0.35, ly + r, unit(d, 0.12)));
+    pts.push(wp(lx + d * r, ly, unit(0, -1)));
+    pts.push(wp(lx, ly - r, unit(-d, 0)));
+    pts.push(wp(lx - d * r, ly, unit(0, 1)));
+    pts.push(wp(lx + d * r * 0.35, ly + r * 1.05, unit(d, 0.12)));
+    if (!across) {
+      // wide turn back towards the dock
+      pts.push(wp(cx(lx + r * 1.5), ly + r * 1.9, unit(0, 1)));
+      pts.push(wp(lx, ly + r * 2.6, unit(-1, 0)));
+    }
+    if (hook) {
+      // swing under the dock and curl up into it
+      // (each waypoint sits so the chord to the next one lies between their
+      // headings, which keeps the turn one smooth curve with no wobble)
+      pts.push(wp(cx(p2.x + R * 0.1), p2.y + R * 2.1, unit(-1, 0)));
+      pts.push(wp(cx(p2.x - R * 0.85), p2.y + R * 1.2, unit(0, -1)));
+    } else {
+      pts.push(wp(cx(p2.x - R * 1.1), p2.y + R * 1.6, unit(1, -2)));
+    }
+    pts.push(wp(p2.x, p2.y, UP_RIGHT));
+
+    // Sample by arc length so the plane keeps an even speed through the curls.
+    var N = 32, samples = [], len = 0, prev = null;
+    for (var i = 0; i < pts.length - 1; i++) {
+      for (var j = 0; j < N; j++) {
+        var pt = hermite(pts[i], pts[i + 1], j / N);
+        if (prev) len += Math.hypot(pt.x - prev.x, pt.y - prev.y);
+        pt.s = len; samples.push(pt); prev = pt;
+      }
+    }
+    var end = hermite(pts[pts.length - 2], pts[pts.length - 1], 1);
+    len += Math.hypot(end.x - prev.x, end.y - prev.y);
+    end.s = len; samples.push(end);
+    return { samples: samples, length: len };
   }
 
   function f(n) { return n.toFixed(1); }
 
-  function pointOnLoop(loop, u) {
-    return u <= 0.5 ? bezier(loop.p0, loop.c1a, loop.c1b, loop.apex, u * 2)
-                    : bezier(loop.apex, loop.c2a, loop.c2b, loop.p2, (u - 0.5) * 2);
+  function pointOnLoop(path, u) {
+    var target = clamp(u, 0, 1) * path.length, sm = path.samples;
+    var lo = 0, hi = sm.length - 1;
+    while (hi - lo > 1) { var mid = (lo + hi) >> 1; if (sm[mid].s < target) lo = mid; else hi = mid; }
+    var a = sm[lo], b = sm[hi], k = (target - a.s) / Math.max(1e-6, b.s - a.s);
+    return {
+      x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k,
+      dx: a.dx + (b.dx - a.dx) * k, dy: a.dy + (b.dy - a.dy) * k
+    };
   }
 
-  // Puffs trail behind the direction of travel: earlier on the path when
-  // scrolling down, later on it when scrolling back up.
-  function drawSmoke(loop, t) {
-    var forward = scrollDir >= 0;
+  // Puffs trail behind the plane: earlier on the path while it flies forward,
+  // later on it if the reader reverses mid-flight.
+  function drawSmoke(loop, t, forward) {
     var head = forward ? Math.floor(t / PUFF_STEP) : Math.ceil(t / PUFF_STEP);
     for (var k = 0; k < PUFF_COUNT; k++) {
       var idx = forward ? head - k : head + k;
@@ -212,21 +274,31 @@
     for (var i = 1; i < cover.length; i++) { if (cover[i] > 0) seg = i - 1; }
     var q = cover[seg + 1];
     // Wait until the new step is a fifth of the way in, land just before it stops.
-    var t = q <= 0.2 ? 0 : q >= 0.9 ? 1 : (q - 0.2) / 0.7;
+    var lin = q <= 0.2 ? 0 : q >= 0.9 ? 1 : (q - 0.2) / 0.7;
+    var t = 0.55 * lin + 0.45 * lin * lin * (3 - 2 * lin);   // gentle speed-up and touch-down
     var airborne = t > 0.005 && t < 0.995;
 
     var p0 = centre(docks[seg]);
     var p2 = centre(docks[seg + 1]);
-    var loop = buildLoop(p0, p2, vw);
-    var pos = airborne ? pointOnLoop(loop, t) : (t <= 0.5 ? p0 : p2);
 
-    // Parked in a dock the mark sits at its logo angle (nose up and to the right,
-    // -45deg); in the air it turns to face along the path. `steer` blends the two
-    // at take-off and landing.
-    var steer = airborne ? Math.min(smoothstep(0.02, 0.22, t), 1 - smoothstep(0.78, 0.98, t)) : 0;
-    var tangent = airborne ? Math.atan2((pos.dy || 1) * scrollDir, (pos.dx || 0) * scrollDir) * 180 / Math.PI : PARKED_DEG;
-    var turn = ((tangent - PARKED_DEG + 540) % 360) - 180;
-    var heading = PARKED_DEG + turn * steer;
+    // While parked, decide which way the next take-off goes: from the upper dock
+    // it flies the downward path, from the lower dock its own upward path. Both
+    // leave and land nose up-right, so the plane always flies forwards.
+    if (!airborne || seg !== flightSeg) { flightDir = t <= 0.5 ? 1 : -1; flightSeg = seg; }
+    var loop = flightDir > 0 ? buildLoop(p0, p2, vw) : buildLoop(p2, p0, vw);
+    var u = flightDir > 0 ? t : 1 - t;
+    var pos = airborne ? pointOnLoop(loop, u) : (t <= 0.5 ? p0 : p2);
+
+    // Moving along its path the nose faces the way it flies; if the reader
+    // reverses mid-flight the plane turns round (eased below) and heads back.
+    var forward = flightDir * scrollDir > 0;
+    var steer = airborne ? Math.min(smoothstep(0.02, 0.22, u), 1 - smoothstep(0.78, 0.98, u)) : 0;
+    var target = airborne ? Math.atan2(pos.dy, pos.dx) * 180 / Math.PI + (forward ? 0 : 180) : PARKED_DEG;
+    if (noseDeg === null || !airborne) noseDeg = target;
+    var diff = ((target - noseDeg + 540) % 360) - 180;
+    noseDeg += Math.abs(diff) > 60 ? diff * 0.22 : diff;
+    var heading = noseDeg;
+    if (airborne && Math.abs(diff) > 60) scheduleRender();   // keep turning after scrolling stops
     var scale = airborne ? 1 + 0.1 * Math.sin(t * Math.PI) : 1;
 
     flying.style.transform = "translate3d(" + f(pos.x) + "px," + f(pos.y) + "px,0) scale(" + scale.toFixed(3) + ")";
@@ -238,7 +310,7 @@
     if (state !== lastState) { flying.className = state; lastState = state; }
     root.classList.toggle("flight-airborne", airborne);
 
-    if (airborne) drawSmoke(loop, t);
+    if (airborne) drawSmoke(loop, u, forward);
 
     var landed = airborne ? -1 : (t <= 0.5 ? seg : seg + 1);
     if (landed !== lastLanded) {
