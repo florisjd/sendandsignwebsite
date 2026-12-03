@@ -27,7 +27,7 @@
   <link rel="icon" href="assets/favicon-48.png" type="image/png" sizes="48x48">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="stylesheet" href="css/styles.min.css?v=20261201b">
+  <link rel="stylesheet" href="css/styles.min.css?v=20261203f">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -225,51 +225,327 @@
     </div>
   </section>
 
-  <!-- HOW IT WORKS -->
-  <section class="section anchor-offset" id="how-it-works">
+  <!-- ENVELOPE FLIGHT OVERLAY (decorative; js/home-journey.js drives it on wide screens) -->
+  <div class="flight-stage" aria-hidden="true">
+    <svg class="flight-trail" width="100%" height="100%"><path id="flight-arc-path" class="flight-arc-path" d=""/></svg>
+    <div id="flying-envelope" class="flying-envelope state-1">
+      <svg viewBox="0 0 100 100" width="72" height="72" class="env-svg">
+        <g id="env-group" class="env-group">
+          <g transform="translate(10 18)">
+            <rect x="8" y="14" width="64" height="42" rx="6" class="env-body"/>
+            <rect x="8" y="14" width="64" height="9" rx="3" class="env-brand-stripe"/>
+            <g class="env-doc-layer"><rect x="18" y="6" width="44" height="26" rx="3" class="env-doc"/><line x1="25" y1="13" x2="55" y2="13" class="env-doc-line"/><line x1="25" y1="19" x2="47" y2="19" class="env-doc-line"/></g>
+            <path d="M9 17 L40 39 L71 17" class="env-crease"/>
+            <g class="env-sig-layer"><path d="M22 38 C28 32, 33 43, 39 36 C44 31, 49 41, 56 35" class="env-signature"/></g>
+            <g class="env-lock-layer"><rect x="30" y="24" width="20" height="16" rx="3" class="env-lock-box"/><path d="M35 24 V20 A5 5 0 0 1 45 20 V24" class="env-lock-shackle"/></g>
+            <g class="env-folder-layer"><path d="M12 14 H30 L35 19 H68 V54 H12 Z" class="env-folder-outline"/></g>
+            <g class="env-seal-layer"><circle cx="58" cy="44" r="11" class="env-seal-circle"/><path d="M53 44 L56.5 47.5 L63.5 40.5" class="env-seal-check"/></g>
+          </g>
+        </g>
+        <g id="plane-group" class="plane-group">
+          <g transform="translate(50 50) scale(0.84) rotate(45) translate(-50 -50)">
+            <path d="M46 60 L88 14 L56 84 Z" class="plane-fold" stroke-width="9" stroke-linejoin="round"/>
+            <path d="M10 46 L88 14 L56 84 L46 60 Z M46 60 L88 14" class="plane-stroke" fill="none" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- JOURNEY STACK: on wide screens each step is a full-screen card that slides up over the last -->
+  <div class="journey-stack">
+
+  <!-- JOURNEY INTRO: three connected parts -->
+  <section class="section journey-step anchor-offset" id="how-it-works" aria-labelledby="how-title">
+    <div class="container journey-grid">
+      <div class="journey-copy">
+        <p class="eyebrow">How it works</p>
+        <h2 id="how-title" class="display-lg journey-heading">
+          <span class="envelope-dock" data-envelope-dock="1" aria-hidden="true"><svg viewBox="0 0 80 64" width="60" height="48" class="dock-env"><rect x="8" y="14" width="64" height="42" rx="6" class="env-body"/><path d="M9 17 L40 39 L71 17" class="env-crease"/></svg></span>
+          <span>From SharePoint, to signed, to SharePoint.</span>
+        </h2>
+        <p class="lead">Follow one contract through Send &amp; Sign. Your staff never leave Microsoft 365, and your clients never need to join it.</p>
+        <button type="button" class="flight-toggle" id="flight-toggle" hidden>Pause the envelope animation</button>
+      </div>
+      <div class="journey-visual">
+        <article class="journey-frame" aria-label="The three parts of a signing round trip">
+          <div class="journey-frame-head"><span class="journey-frame-title">Three connected parts, one closed loop</span></div>
+          <ol class="loop-list">
+            <li><strong>1. Your team, in SharePoint &amp; Teams</strong><span>Brand the envelope, pick a PDF, Word file or interactive proposal, add up to 20 signers and send from your own Microsoft 365 mailbox.</span></li>
+            <li><strong>2. The encrypted signing bridge</strong><span>Holds no SharePoint or Microsoft Graph permissions. Documents are encrypted with AES-256-GCM while out for signature, then deleted on a fixed schedule.</span></li>
+            <li><strong>3. Your client, in any browser</strong><span>A single-use link and a 6-digit email code. The signed copy is filed back beside the original when your dashboard next syncs.</span></li>
+          </ol>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 1: BRANDING -->
+  <section class="section journey-step journey-color journey-berry" id="branding" aria-labelledby="branding-title">
+    <div class="container journey-grid">
+      <div class="journey-copy">
+        <p class="eyebrow">Step 1 · In SharePoint</p>
+        <h2 id="branding-title" class="display-md journey-heading">
+          <span class="envelope-dock" data-envelope-dock="2" aria-hidden="true"><svg viewBox="0 0 80 64" width="60" height="48" class="dock-env"><rect x="8" y="14" width="64" height="42" rx="6" class="env-body"/><rect x="8" y="14" width="64" height="9" rx="3" class="env-brand-stripe"/><path d="M9 17 L40 39 L71 17" class="env-crease"/></svg></span>
+          <span>Your brand on every envelope, from the Free plan up.</span>
+        </h2>
+        <p class="lead">Set it once in <strong>Branding &amp; settings</strong>, so clients always know the document came from you.</p>
+        <ul class="check-list journey-list">
+          <li>Your logo, colours, welcome message and an optional sender contact card</li>
+          <li>Brand profiles for each entity, team or trading name</li>
+          <li>DD/MM/YYYY dates in your Australian state time zone, and your own file-naming rules</li>
+        </ul>
+        <a class="arrow-link" href="/branding-and-settings">Branding &amp; settings in detail</a>
+      </div>
+      <div class="journey-visual">
+        <article class="journey-frame" aria-label="Brand colour demo">
+          <div class="journey-frame-head"><span class="journey-frame-title">Try it: stamp the envelope</span><span class="journey-pill" id="brand-active-label">Terracotta</span></div>
+          <div class="swatch-row" role="group" aria-label="Example brand colours">
+            <button type="button" class="swatch-btn is-selected" aria-pressed="true" data-brand-color="#D9774B" data-brand-name="Terracotta"><span style="background:#D9774B"></span>Terracotta</button>
+            <button type="button" class="swatch-btn" aria-pressed="false" data-brand-color="#038387" data-brand-name="Harbour teal"><span style="background:#038387"></span>Harbour teal</button>
+            <button type="button" class="swatch-btn" aria-pressed="false" data-brand-color="#1F2A44" data-brand-name="Deep navy"><span style="background:#1F2A44"></span>Deep navy</button>
+            <button type="button" class="swatch-btn" aria-pressed="false" data-brand-color="#3F6B4C" data-brand-name="Forest sage"><span style="background:#3F6B4C"></span>Forest sage</button>
+          </div>
+          <div class="brand-preview">
+            <div class="brand-bar"></div>
+            <div class="brand-preview-body">
+              <strong>Harbour &amp; Co Pty Ltd</strong>
+              <span>Please review our service agreement before Friday, 5:00 pm.</span>
+              <code>{OriginalName}_Signed.pdf</code>
+            </div>
+          </div>
+          <p class="journey-caption">Pick a colour: the envelope and the client portal in Step 4 change with it.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 2: PICK, ROUTE & SEND -->
+  <section class="section journey-step" id="send" aria-labelledby="send-title">
+    <div class="container journey-grid">
+      <div class="journey-copy">
+        <p class="eyebrow">Step 2 · In SharePoint or Teams</p>
+        <h2 id="send-title" class="display-md journey-heading">
+          <span class="envelope-dock" data-envelope-dock="3" aria-hidden="true"><svg viewBox="0 0 80 64" width="60" height="48" class="dock-env"><rect x="8" y="14" width="64" height="42" rx="6" class="env-body"/><rect x="8" y="14" width="64" height="9" rx="3" class="env-brand-stripe"/><rect x="18" y="6" width="44" height="24" rx="3" class="env-doc"/><path d="M9 17 L40 39 L71 17" class="env-crease"/></svg></span>
+          <span>Pick the file, add signers, send from your own mailbox.</span>
+        </h2>
+        <p class="lead">Open Send &amp; Sign in SharePoint, Microsoft Teams or the SharePoint Mobile App, browse any folder you can already reach, and send the invitation from your own Microsoft 365 Outlook address.</p>
+        <ul class="check-list journey-list">
+          <li>PDFs, Word (<code>.docx</code>) files converted to PDF beside the original, or interactive HTML proposals (Tier 3)</li>
+          <li>One signer, or up to 20 in parallel or in order (Tier 2 and up)</li>
+          <li>Four delegated permissions, no server-side code and no PowerShell</li>
+        </ul>
+      </div>
+      <div class="journey-visual">
+        <div class="mockup-frame has-shot card-ochre reveal">
+          <picture><source type="image/webp" srcset="assets/screens/env-multisign-640.webp 640w, assets/screens/env-multisign-1280.webp 1280w, assets/screens/env-multisign.webp 1917w" sizes="(max-width: 900px) 92vw, 540px"><img class="screenshot-shot" src="assets/screens/env-multisign.png" alt="New Envelope wizard with multiple signatures selected: signing order dropdown and six recipient rows with name, email and role." width="1917" height="877" loading="lazy"></picture>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3: SIGNING BRIDGE (dark band) -->
+  <section class="section journey-step journey-dark" id="bridge" aria-labelledby="bridge-title">
+    <div class="container journey-grid">
+      <div class="journey-copy">
+        <p class="eyebrow">Step 3 · In transit</p>
+        <h2 id="bridge-title" class="display-md journey-heading">
+          <span class="envelope-dock" data-envelope-dock="4" aria-hidden="true"><svg viewBox="0 0 80 64" width="60" height="48" class="dock-env"><rect x="8" y="14" width="64" height="42" rx="6" class="env-body"/><rect x="8" y="14" width="64" height="9" rx="3" class="env-brand-stripe"/><rect x="30" y="24" width="20" height="16" rx="3" class="env-lock-box"/><path d="M35 24 V20 A5 5 0 0 1 45 20 V24" class="env-lock-shackle"/></svg></span>
+          <span>Encrypted while out for signature, then gone.</span>
+        </h2>
+        <p class="lead">While a document is out for signature, a copy passes through our signing bridge, encrypted with AES-256-GCM. The bridge holds no SharePoint or Microsoft Graph permissions, and your permanent record lives in your SharePoint.</p>
+        <ul class="check-list journey-list">
+          <li>Single-use signing links, stored only as hashes</li>
+          <li>Word files converted in an isolated converter with no internet access</li>
+          <li>Interactive proposals stripped of active code, with totals recalculated on the server</li>
+        </ul>
+        <a class="arrow-link" href="/signing-bridge">What the bridge stores, and where</a>
+      </div>
+      <div class="journey-visual">
+        <article class="journey-frame journey-frame-dark" aria-label="Signing bridge deletion schedule">
+          <div class="journey-frame-head"><span class="journey-frame-title">How long the bridge keeps it</span><span class="journey-pill">AES-256-GCM</span></div>
+          <table class="retention-table">
+            <thead><tr><th scope="col">Item</th><th scope="col">Deleted</th></tr></thead>
+            <tbody>
+              <tr><td>Original document</td><td>Immediately once the signed copy is saved to SharePoint</td></tr>
+              <tr><td>Signed copy</td><td>7 days after signing, once saved, so download links keep working</td></tr>
+              <tr><td>Never saved</td><td>Kept up to 12 months, with reminders to the sender</td></tr>
+              <tr><td>Envelope details &amp; audit trail</td><td>90 days after the envelope closes</td></tr>
+            </tbody>
+          </table>
+          <p class="journey-caption">The signing bridge runs on a Hostinger server in Jakarta, Indonesia. Dedicated hosting in your own Australian Azure subscription is available as a <a href="/custom-implementation">Custom implementation</a>.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 4: SIGNER -->
+  <section class="section journey-step" id="signer" aria-labelledby="signer-title">
+    <div class="container journey-grid">
+      <div class="journey-copy">
+        <p class="eyebrow">Step 4 · With your client</p>
+        <h2 id="signer-title" class="display-md journey-heading">
+          <span class="envelope-dock" data-envelope-dock="5" aria-hidden="true"><svg viewBox="0 0 80 64" width="60" height="48" class="dock-env"><rect x="8" y="14" width="64" height="42" rx="6" class="env-body"/><rect x="8" y="14" width="64" height="9" rx="3" class="env-brand-stripe"/><path d="M22 38 C28 32, 33 43, 39 36 C44 31, 49 41, 56 35" class="env-signature env-signature-drawn"/></svg></span>
+          <span>No accounts. No passwords. Signed on any phone.</span>
+        </h2>
+        <p class="lead">Clients open your branded portal in any browser. The document stays locked until they enter the 6-digit code we email them, then they read, accept the electronic-signature consent (or ask for paper) and sign.</p>
+        <ul class="check-list journey-list">
+          <li>Five wrong codes lock the link; an optional access code and device passkeys add a second factor</li>
+          <li>Draw, type or upload a signature, or decline with a reason</li>
+          <li>Interactive proposals: clients tick options and totals with 10% GST update as they go</li>
+        </ul>
+        <a class="arrow-link" href="/signer-verification">Signer 2FA &amp; passkeys</a>
+      </div>
+      <div class="journey-visual">
+        <article class="journey-frame portal-sim" aria-label="Example interactive proposal">
+          <div class="brand-bar"></div>
+          <div class="journey-frame-head"><span class="journey-frame-title">Example interactive proposal</span><span class="journey-pill">Code verified</span></div>
+          <fieldset class="proposal-fieldset">
+            <legend>Optional extras (base agreement $2,400 + GST)</legend>
+            <label class="proposal-option"><input type="checkbox" class="proposal-check" data-cents="60000" checked> Staff onboarding workshop (+$600)</label>
+            <label class="proposal-option"><input type="checkbox" class="proposal-check" data-cents="45000"> 12-month priority support (+$450)</label>
+            <label class="proposal-option"><input type="checkbox" class="proposal-check" data-cents="30000"> Annual compliance review (+$300)</label>
+          </fieldset>
+          <div class="proposal-totals" aria-live="polite">
+            <div><span>Subtotal</span><strong id="calc-sub">$3,000.00</strong></div>
+            <div><span>GST (10%)</span><strong id="calc-gst">$300.00</strong></div>
+            <div class="total-grand"><span>Total incl. GST</span><strong id="calc-total">$3,300.00</strong></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 5: SEALED & SAVED BACK -->
+  <section class="section journey-step journey-color journey-cobalt" id="evidence" aria-labelledby="evidence-title">
+    <div class="container journey-grid">
+      <div class="journey-copy">
+        <p class="eyebrow">Step 5 · Signed</p>
+        <h2 id="evidence-title" class="display-md journey-heading">
+          <span class="envelope-dock" data-envelope-dock="6" aria-hidden="true"><svg viewBox="0 0 80 64" width="60" height="48" class="dock-env"><rect x="8" y="14" width="64" height="42" rx="6" class="env-body"/><rect x="8" y="14" width="64" height="9" rx="3" class="env-brand-stripe"/><circle cx="58" cy="44" r="11" class="env-seal-circle"/><path d="M53 44 L56.5 47.5 L63.5 40.5" class="env-seal-check"/></svg></span>
+          <span>Sealed with a certificate, filed beside the original.</span>
+        </h2>
+        <p class="lead">The signed document gets its multi-page certificate and SHA-256 fingerprint, every party receives a copy, and it is saved next to the untouched original when your dashboard next syncs.</p>
+        <ul class="check-list journey-list">
+          <li>A4 certificate with UTC and Australian state times, consent wording, IP address and browser details</li>
+          <li>A copy by email (up to 10 MB) or a 7-day download link for every party</li>
+          <li>Saved as <code>{OriginalName}_Signed.pdf</code>; existing files are never overwritten</li>
+        </ul>
+      </div>
+      <div class="journey-visual">
+        <div class="mockup-frame has-shot card-terracotta reveal">
+          <picture><source type="image/webp" srcset="assets/screens/audit-trail-v2-640.webp 640w, assets/screens/audit-trail-v2-1280.webp 1280w, assets/screens/audit-trail-v2.webp 1911w" sizes="(max-width: 900px) 92vw, 540px"><img class="screenshot-shot" src="assets/screens/audit-trail-v2.png" alt="Send &amp; Sign audit trail drawer in SharePoint showing the Signed status, origin folder, signed copy, Original and Signed SHA-256 fingerprints with Copy buttons, a Verify HTML Integrity button and a timestamped activity log." width="1911" height="867" loading="lazy"></picture>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 6: DASHBOARD -->
+  <section class="section journey-step" id="dashboard" aria-labelledby="dashboard-title">
+    <div class="container journey-grid">
+      <div class="journey-copy">
+        <p class="eyebrow">Step 6 · Ongoing</p>
+        <h2 id="dashboard-title" class="display-md journey-heading">
+          <span class="envelope-dock" data-envelope-dock="7" aria-hidden="true"><svg viewBox="0 0 80 64" width="60" height="48" class="dock-env"><path d="M12 14 H30 L35 19 H68 V54 H12 Z" class="env-folder-outline"/><circle cx="54" cy="40" r="9" class="env-seal-circle"/><path d="M50 40 L52.8 42.8 L58 37.5" class="env-seal-check"/></svg></span>
+          <span>Track, fix, re-issue and archive from one dashboard.</span>
+        </h2>
+        <p class="lead">One live dashboard across your SharePoint sites and Teams, with a quiet 30-second refresh. It works in Teams and the SharePoint Mobile App too.</p>
+        <ul class="check-list journey-list">
+          <li>Click a KPI card to filter; a <em>Needs attention</em> card appears if a seal or save ever fails</li>
+          <li>Fix a recipient who hasn&#39;t signed, resend one link, or re-issue a finished envelope</li>
+          <li>Remind or revoke in one click, and archive closed records into a tamper-evident ledger</li>
+        </ul>
+        <a class="arrow-link" href="/onthego">Send and track on the go</a>
+      </div>
+      <div class="journey-visual">
+        <div class="mockup-frame has-shot card-sage reveal">
+          <picture><source type="image/webp" srcset="assets/screens/hub-desktop-640.webp 640w, assets/screens/hub-desktop-1280.webp 1280w, assets/screens/hub-desktop.webp 1912w" sizes="(max-width: 900px) 92vw, 540px"><img class="screenshot-shot" src="assets/screens/hub-desktop.png" alt="Send &amp; Sign SharePoint hub dashboard showing KPI cards for awaiting signature, signed, reminder sent and declined/revoked envelopes, with active agreements and Open folder actions." width="1912" height="867" loading="lazy"></picture>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING (final dock) -->
+  <section class="section journey-step journey-alt" id="pricing-overview" aria-labelledby="pricing-title">
+    <div class="container">
+      <div class="journey-copy pricing-head">
+        <p class="eyebrow">One flat price</p>
+        <h2 id="pricing-title" class="display-md journey-heading">
+          <span class="envelope-dock" data-envelope-dock="8" aria-hidden="true"><svg viewBox="0 0 80 64" width="60" height="48" class="dock-env"><rect x="8" y="14" width="64" height="42" rx="6" class="env-body"/><rect x="8" y="14" width="64" height="9" rx="3" class="env-brand-stripe"/><circle cx="58" cy="44" r="11" class="env-seal-circle"/><path d="M53 44 L56.5 47.5 L63.5 40.5" class="env-seal-check"/></svg></span>
+          <span>One flat price for your whole organisation.</span>
+        </h2>
+        <p class="lead">Unlimited users, no seat fees and no per-envelope fees on paid plans. Prices in Australian dollars, plus GST. Try Tier 2 free for 14 days, no card needed.</p>
+        <div class="billing-toggle" role="group" aria-label="Billing period">
+          <button type="button" class="toggle-btn is-selected" aria-pressed="true" data-billing="monthly">Monthly</button>
+          <button type="button" class="toggle-btn" aria-pressed="false" data-billing="annual">Annual <span>Save 2 months</span></button>
+        </div>
+      </div>
+      <div class="tier-grid">
+        <article class="tier-card">
+          <h3>Free</h3>
+          <p class="tier-price">$0 <span>/ month</span></p>
+          <ul><li>50 envelopes a month</li><li>One signer per envelope</li><li>Branding, 2FA &amp; passkeys</li></ul>
+        </article>
+        <article class="tier-card">
+          <h3>Tier 1</h3>
+          <p class="tier-price" data-monthly="$30 &lt;span&gt;+ GST / month&lt;/span&gt;" data-annual="$300 &lt;span&gt;+ GST / year&lt;/span&gt;">$30 <span>+ GST / month</span></p>
+          <ul><li>No monthly envelope cap</li><li>Central hub across sites &amp; Teams</li><li>Audit ledger archiving</li></ul>
+        </article>
+        <article class="tier-card tier-featured">
+          <h3>Tier 2 <span class="journey-pill">14-day free trial</span></h3>
+          <p class="tier-price" data-monthly="$60 &lt;span&gt;+ GST / month&lt;/span&gt;" data-annual="$600 &lt;span&gt;+ GST / year&lt;/span&gt;">$60 <span>+ GST / month</span></p>
+          <ul><li>Everything in Tier 1</li><li>Up to 20 signers, parallel or in order</li></ul>
+        </article>
+        <article class="tier-card">
+          <h3>Tier 3</h3>
+          <p class="tier-price" data-monthly="$240 &lt;span&gt;+ GST / month&lt;/span&gt;" data-annual="$2,400 &lt;span&gt;+ GST / year&lt;/span&gt;">$240 <span>+ GST / month</span></p>
+          <ul><li>Everything in Tier 2</li><li>Interactive HTML proposals</li><li>100 Transform with Claude transforms a month</li></ul>
+        </article>
+        <article class="tier-card">
+          <h3>Custom</h3>
+          <p class="tier-price">Contact us</p>
+          <ul><li>Custom allowances</li><li>Hosting in your own Australian Azure</li></ul>
+        </article>
+      </div>
+      <p class="journey-caption">Fair use of 200 envelopes an hour per organisation (20 during the trial) and your Microsoft 365 sending limits apply.</p>
+      <div class="btn-row mt-md">
+        <a class="btn btn-primary" href="/pricing">See full pricing</a>
+        <a class="btn btn-secondary" href="/contact">Book a demo</a>
+      </div>
+    </div>
+  </section>
+
+  </div><!-- /journey-stack -->
+
+  <!-- COMPARISON -->
+  <section class="section" aria-labelledby="why-title">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow">How it works</p>
-        <h2 class="display-lg">From SharePoint, to signed, to SharePoint.</h2>
-        <p class="lead">Four steps. Your staff never leave Microsoft 365, and your clients never need to join it.</p>
+        <p class="eyebrow">Why teams switch</p>
+        <h2 id="why-title" class="display-lg">A Microsoft 365 e-signature workflow built for how teams actually work.</h2>
       </div>
-      <div class="grid grid-4 steps">
-        <article class="step-card reveal">
-          <span class="step-num">1</span>
-          <h3 class="title-md">Pick it in SharePoint or Teams</h3>
-          <p>Open Send &amp; Sign on desktop, SharePoint mobile or Microsoft Teams, browse any permitted site or folder, and choose a PDF or interactive HTML proposal.</p>
-          <div class="ui">
-            <div class="ui-sub">Contracts › 2026 › Clients</div>
-            <div class="file-row"><span class="ico">PDF</span><div><div class="name">Service_Agreement.pdf</div><div class="meta">218 KB · modified today</div></div></div>
-          </div>
-        </article>
-        <article class="step-card reveal">
-          <span class="step-num">2</span>
-          <h3 class="title-md">Add signers &amp; send</h3>
-          <p>Choose one signer or up to 20 in parallel or in order (1 → 2 → 3). Optionally attach supporting files and send your invitation from your own Microsoft 365 mailbox. Later turns in a sequence are emailed by our signing service.</p>
-          <div class="ui">
-            <div class="ui-sub">Sequential · 3 signers</div>
-            <div class="route mt-sm"><span class="node done">1</span><span class="link"></span><span class="node active">2</span><span class="link"></span><span class="node">3</span></div>
-          </div>
-        </article>
-        <article class="step-card reveal">
-          <span class="step-num">3</span>
-          <h3 class="title-md">Clients sign on any device</h3>
-          <p>Your client enters the 6-digit email code, reads the document, accepts the electronic-signature consent (or requests paper), places their signature and signs.</p>
-          <div class="ui">
-            <div class="ui-sub">Enter the code we emailed you</div>
-            <div class="otp-boxes"><span class="filled">4</span><span class="filled">8</span><span class="filled">1</span><span class="filled">9</span><span></span><span></span></div>
-          </div>
-        </article>
-        <article class="step-card reveal">
-          <span class="step-num">4</span>
-          <h3 class="title-md">Sealed with a certificate and filed</h3>
-          <p>The signed document gets its multi-page certificate and SHA-256 fingerprint, every party receives a copy by email (up to 10 MB) or a download link, and it is saved next to the untouched original when your dashboard next syncs.</p>
-          <div class="ui">
-            <div class="file-row"><span class="ico">PDF</span><div><div class="name">Service_Agreement.pdf</div><div class="meta">Original · untouched</div></div></div>
-            <div class="file-row"><span class="ico signed">PDF</span><div><div class="name">Service_Agreement_Signed.pdf</div><div class="meta">Signed · certificate attached</div></div></div>
-          </div>
-        </article>
+      <div class="compare">
+        <div class="compare-label"><span>Legacy e-sign tools</span><span>Send &amp; Sign</span></div>
+        <div class="compare-row reveal">
+          <div class="before"><h3>Staff leave SharePoint</h3><p>Contracts are uploaded to a separate e-signature portal, then downloaded and re-uploaded by hand.</p></div>
+          <div class="after"><h3>Staff stay in SharePoint</h3><p>Send from the folder you're already in, in SharePoint or Teams. When your dashboard next syncs, the signed copy is saved to that folder, next to the untouched original.</p></div>
+        </div>
+        <div class="compare-row reveal">
+          <div class="before"><h3>Priced per seat or per envelope</h3><p>Costs climb with every staff member who sends and every envelope that goes out, so access ends up rationed.</p></div>
+          <div class="after"><h3>One flat price</h3><p>One monthly fee for your whole organisation, with unlimited users and no per-envelope fees on paid plans. Every team can send.</p></div>
+        </div>
+        <div class="compare-row reveal">
+          <div class="before"><h3>Clients fight guest logins</h3><p>Microsoft B2B guest invitations and password resets create drop-off and support tickets.</p></div>
+          <div class="after"><h3>Clients just sign</h3><p>A single-use cryptographic link plus a 6-digit email code. No account, no install.</p></div>
+        </div>
+        <div class="compare-row reveal">
+          <div class="before"><h3>Multi-party sign-offs stall</h3><p>Approvals bounce around email threads and need desktop-only admin tools.</p></div>
+          <div class="after"><h3>Routing that runs itself</h3><p>Parallel or sequential routing for up to 20 signers — from desktop or the SharePoint Mobile App.</p></div>
+        </div>
+        <div class="compare-row reveal">
+          <div class="before"><h3>A stamp with no evidence</h3><p>Basic "stamp" tools leave no trail to rely on if a signature is ever questioned.</p></div>
+          <div class="after"><h3>Tamper-evident by default</h3><p>SHA-256 fingerprints, a hash-chained audit trail, an A4 certificate and an exportable JSON evidence pack.</p></div>
+        </div>
       </div>
     </div>
   </section>
@@ -303,178 +579,6 @@
     </div>
   </section>
 
-  <!-- VALUE CARDS -->
-  <section class="section" style="padding-top:0">
-    <div class="container">
-      <div class="grid grid-3">
-        <article class="feature-card card-terracotta reveal">
-          <p class="eyebrow" style="color:rgba(255,255,255,.85)">For your clients</p>
-          <h3 class="display-sm">Zero sign-in. Zero friction.</h3>
-          <p>No Microsoft account, no guest invitation, no app to install. A single-use link and a 6-digit code sent to their email are all it takes.</p>
-          <div class="ui">
-            <div class="ui-title">Verify your identity <span class="chip chip-ok">Secure link</span></div>
-            <div class="otp-boxes"><span class="filled">2</span><span class="filled">7</span><span class="filled">0</span><span class="filled">3</span><span class="filled">5</span><span class="filled">6</span></div>
-            <div class="ui-sub">Code sent to j•••@client.com.au</div>
-          </div>
-        </article>
-        <article class="feature-card card-teal reveal">
-          <p class="eyebrow" style="color:var(--on-dark-soft)">For your team</p>
-          <h3 class="display-sm">One workspace: SharePoint &amp; Teams.</h3>
-          <p>Send, track, remind and revoke from SharePoint, Microsoft Teams or the SharePoint Mobile App. For SharePoint users, the signing service holds no SharePoint or Graph permissions.</p>
-          <div class="ui">
-            <div class="ui-title">Signed copy saved <span class="chip chip-ok">Same folder</span></div>
-            <div class="ui-sub">/sites/Sales/Shared Documents/Clients/Acme</div>
-            <div class="file-row"><span class="ico signed">PDF</span><div><div class="name">NDA_Acme_Signed.pdf</div><div class="meta">Just now · Send &amp; Sign</div></div></div>
-          </div>
-        </article>
-        <article class="feature-card card-sage reveal">
-          <p class="eyebrow" style="color:var(--body-strong)">Interactive proposals</p>
-          <h3 class="display-sm">Turn static PDFs into interactive proposals.</h3>
-          <p>Clients tick options and pick pricing tiers while totals and 10% GST recalculate on our server. Use optional <strong>Transform with Claude</strong> to build proposals in minutes. Included in Tier 3.</p>
-          <div class="ui">
-            <div class="ui-title">Interactive proposal <span class="chip chip-ok">Server-verified total</span></div>
-            <div class="ui-sub">AUD totals &amp; GST locked into the signed copy</div>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- SHOWCASE -->
-  <section class="section" style="padding-top:0" aria-labelledby="showcase-title">
-    <div class="container">
-      <div class="showcase-head">
-        <div>
-          <p class="eyebrow">Product tour</p>
-          <h2 id="showcase-title" class="display-lg">Everything in one web part.</h2>
-        </div>
-        <div class="tabs" role="tablist" aria-label="Product tour">
-          <button class="tab" role="tab" id="tab-dashboard" aria-controls="panel-dashboard" aria-selected="true">Dashboard</button>
-          <button class="tab" role="tab" id="tab-routing" aria-controls="panel-routing" aria-selected="false" tabindex="-1">Send &amp; route</button>
-          <button class="tab" role="tab" id="tab-teams" aria-controls="panel-teams" aria-selected="false" tabindex="-1">Microsoft Teams</button>
-          <button class="tab" role="tab" id="tab-mobile" aria-controls="panel-mobile" aria-selected="false" tabindex="-1">Mobile</button>
-          <button class="tab" role="tab" id="tab-cert" aria-controls="panel-cert" aria-selected="false" tabindex="-1">Audit trail</button>
-        </div>
-      </div>
-
-      <div class="showcase-panel active" role="tabpanel" id="panel-dashboard" aria-labelledby="tab-dashboard">
-        <div class="copy">
-          <h3 class="display-sm">A live dashboard for every envelope.</h3>
-          <p class="mt-md">Click a KPI card to filter. Open any row for a plain-English audit timeline with one-click SHA-256 copy, send a nudge, or revoke an unused link.</p>
-          <ul>
-            <li>Quiet 30-second background refresh</li>
-            <li>Automatic red <em>Needs attention</em> card if a seal or save ever fails</li>
-            <li>Active and Archived views, with admin-only tamper-evident archiving</li>
-          </ul>
-        </div>
-        <div class="mockup-frame has-shot card-ochre">
-          <picture><source type="image/webp" srcset="assets/screens/hub-desktop-640.webp 640w, assets/screens/hub-desktop-1280.webp 1280w, assets/screens/hub-desktop.webp 1912w" sizes="(max-width: 1024px) 92vw, 610px"><img class="screenshot-shot" src="assets/screens/hub-desktop.png" alt="Send &amp; Sign SharePoint hub dashboard showing KPI cards for awaiting signature, signed, reminder sent and declined/revoked envelopes, with active agreements and Open folder actions." width="1912" height="867" loading="lazy"></picture>
-        </div>
-      </div>
-
-      <div class="showcase-panel" role="tabpanel" id="panel-routing" aria-labelledby="tab-routing" hidden>
-        <div class="copy">
-          <h3 class="display-sm">Parallel or sequential. You decide.</h3>
-          <p class="mt-md">Every recipient gets their own recipient-tethered link, their own 6-digit email code, and their own entry on the audit certificate.</p>
-          <ul>
-            <li><strong>Single or multi-signature:</strong> up to 20 recipients in parallel or sequential order</li>
-            <li><strong>Supporting attachments:</strong> upload from your computer or attach directly from SharePoint</li>
-            <li>Your invitation is sent from your own Microsoft 365 mailbox with your usual signature</li>
-          </ul>
-        </div>
-        <div class="mockup-frame has-shot card-ochre">
-          <picture><source type="image/webp" srcset="assets/screens/env-multisign-640.webp 640w, assets/screens/env-multisign-1280.webp 1280w, assets/screens/env-multisign.webp 1917w" sizes="(max-width: 1024px) 92vw, 610px"><img class="screenshot-shot" src="assets/screens/env-multisign.png" alt="New Envelope wizard with multiple signatures selected: signing order dropdown and six recipient rows with name, email and role." width="1917" height="877" loading="lazy"></picture>
-        </div>
-      </div>
-
-      <div class="showcase-panel" role="tabpanel" id="panel-teams" aria-labelledby="tab-teams" hidden>
-        <div class="copy">
-          <h3 class="display-sm">Pinned right inside Microsoft Teams.</h3>
-          <p class="mt-md">Your team can send envelopes, track live <em>Viewed by signer</em> updates, inspect audit trails and open SharePoint folders without leaving Teams.</p>
-          <ul>
-            <li>Runs natively as a Microsoft Teams personal app on desktop and mobile</li>
-            <li>Shares the exact same SharePoint hub, permissions and tracking lists</li>
-            <li>One-click <em>Remind</em>, <em>Audit trail</em> and <em>Open folder</em> actions</li>
-          </ul>
-        </div>
-        <div class="mockup-frame has-shot card-sage">
-          <picture><source type="image/webp" srcset="assets/screens/teams-desktop-v2-640.webp 640w, assets/screens/teams-desktop-v2-1280.webp 1280w, assets/screens/teams-desktop-v2.webp 1912w" sizes="(max-width: 1024px) 92vw, 610px"><img class="screenshot-shot" src="assets/screens/teams-desktop-v2.png" alt="Send &amp; Sign running as a personal app inside Microsoft Teams desktop with KPI tiles, signed envelopes and Open folder actions." width="1912" height="871" loading="lazy"></picture>
-        </div>
-      </div>
-
-      <div class="showcase-panel" role="tabpanel" id="panel-mobile" aria-labelledby="tab-mobile" hidden>
-        <div class="copy">
-          <h3 class="display-sm">Send from your pocket.</h3>
-          <p class="mt-md">The full web part runs inside the SharePoint Mobile App and Microsoft Teams on iOS and Android — no separate app to install. Clients get a touch-friendly portal with automatic dark mode.</p>
-          <ul>
-            <li>Browse libraries and launch the 2-step New Envelope wizard</li>
-            <li>Track status, read audit timelines, remind or revoke on the go</li>
-            <li>6-digit email OTP verification and high-DPI signature pad for signers</li>
-          </ul>
-          <a class="arrow-link mt-md" href="/onthego">Read the on-the-go story</a>
-        </div>
-        <div class="mockup-frame has-shot card-cream">
-          <div class="phone-pair">
-            <div class="phone-shot compact">
-              <picture><source type="image/webp" srcset="assets/screens/mobile-sp-hub-300.webp 300w, assets/screens/mobile-sp-hub-600.webp 600w, assets/screens/mobile-sp-hub.webp 1075w" sizes="(max-width: 600px) 56vw, 248px"><img src="assets/screens/mobile-sp-hub.png" alt="Send &amp; Sign dashboard inside the SharePoint Mobile App." width="1075" height="2393" loading="lazy"></picture>
-            </div>
-            <div class="phone-shot compact">
-              <picture><source type="image/webp" srcset="assets/screens/mobile-verify-300.webp 300w, assets/screens/mobile-verify-600.webp 600w, assets/screens/mobile-verify.webp 898w" sizes="(max-width: 600px) 56vw, 248px"><img src="assets/screens/mobile-verify.png" alt="Mobile signing portal in dark mode showing the 3-step progress bar, Send 6-Digit Code button, six code boxes and the APP 5 privacy notice." width="898" height="2000" loading="lazy"></picture>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="showcase-panel" role="tabpanel" id="panel-cert" aria-labelledby="tab-cert" hidden>
-        <div class="copy">
-          <h3 class="display-sm">Evidence that travels with the document.</h3>
-          <p class="mt-md">Every signed PDF carries an A4 Certificate of Electronic Signature &amp; Audit Trail, and you can inspect the full SHA-256 provenance right inside SharePoint.</p>
-          <ul>
-            <li>One-click copy for both Original SHA-256 and Signed SHA-256 fingerprints</li>
-            <li>Timestamped activity timeline from dispatch to open to completion</li>
-            <li>Signers can download an RFC 8785 hash-chained JSON evidence pack of their own signing events</li>
-          </ul>
-        </div>
-        <div class="mockup-frame has-shot card-terracotta">
-          <picture><source type="image/webp" srcset="assets/screens/audit-trail-v2-640.webp 640w, assets/screens/audit-trail-v2-1280.webp 1280w, assets/screens/audit-trail-v2.webp 1911w" sizes="(max-width: 1024px) 92vw, 610px"><img class="screenshot-shot" src="assets/screens/audit-trail-v2.png" alt="Send &amp; Sign audit trail drawer in SharePoint showing the Signed status, origin folder, signed copy, Original and Signed SHA-256 fingerprints with Copy buttons, a Verify HTML Integrity button and a timestamped activity log." width="1911" height="867" loading="lazy"></picture>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- COMPARISON -->
-  <section class="section" style="padding-top:0" aria-labelledby="why-title">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">Why teams switch</p>
-        <h2 id="why-title" class="display-lg">A Microsoft 365 e-signature workflow built for how teams actually work.</h2>
-      </div>
-      <div class="compare">
-        <div class="compare-label"><span>Legacy e-sign tools</span><span>Send &amp; Sign</span></div>
-        <div class="compare-row reveal">
-          <div class="before"><h3>Staff leave SharePoint</h3><p>Contracts are uploaded to a separate e-signature portal, then downloaded and re-uploaded by hand.</p></div>
-          <div class="after"><h3>Staff stay in SharePoint</h3><p>Send from the folder you're already in, in SharePoint or Teams. When your dashboard next syncs, the signed copy is saved to that folder, next to the untouched original.</p></div>
-        </div>
-        <div class="compare-row reveal">
-          <div class="before"><h3>Priced per seat or per envelope</h3><p>Costs climb with every staff member who sends and every envelope that goes out, so access ends up rationed.</p></div>
-          <div class="after"><h3>One flat price</h3><p>One monthly fee for your whole organisation, with unlimited users and no per-envelope fees on paid plans. Every team can send.</p></div>
-        </div>
-        <div class="compare-row reveal">
-          <div class="before"><h3>Clients fight guest logins</h3><p>Microsoft B2B guest invitations and password resets create drop-off and support tickets.</p></div>
-          <div class="after"><h3>Clients just sign</h3><p>A single-use cryptographic link plus a 6-digit email code. No account, no install.</p></div>
-        </div>
-        <div class="compare-row reveal">
-          <div class="before"><h3>Multi-party sign-offs stall</h3><p>Approvals bounce around email threads and need desktop-only admin tools.</p></div>
-          <div class="after"><h3>Routing that runs itself</h3><p>Parallel or sequential routing for up to 20 signers — from desktop or the SharePoint Mobile App.</p></div>
-        </div>
-        <div class="compare-row reveal">
-          <div class="before"><h3>A stamp with no evidence</h3><p>Basic "stamp" tools leave no trail to rely on if a signature is ever questioned.</p></div>
-          <div class="after"><h3>Tamper-evident by default</h3><p>SHA-256 fingerprints, a hash-chained audit trail, an A4 certificate and an exportable JSON evidence pack.</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- SOLUTIONS -->
   <section class="section" style="padding-top:0" aria-labelledby="solutions-title">
     <div class="container">
@@ -491,24 +595,6 @@
         <a class="content-card reveal" href="/electronic-signatures-for-construction" style="text-decoration:none"><h3 class="title-md">Construction &amp; architecture</h3><p>Client agreements, signed variations and SWMS sign-on.</p></a>
         <a class="content-card reveal" href="/electronic-signatures-for-ndis-providers" style="text-decoration:none"><h3 class="title-md">NDIS providers</h3><p>Service agreements and consents, with nominees and guardians.</p></a>
       </div>
-    </div>
-  </section>
-
-  <!-- SECURITY TEASER -->
-  <section class="section" style="padding-top:0">
-    <div class="container grid grid-2">
-      <article class="feature-card card-teal reveal">
-        <p class="eyebrow" style="color:var(--on-dark-soft)">Security</p>
-        <h3 class="display-sm">Encrypted, time-limited, then gone.</h3>
-        <p>While a document is out for signature, a copy passes through our signing bridge, encrypted with AES-256-GCM and deleted on a fixed schedule once it's saved back. The permanent record is filed in your SharePoint.</p>
-        <a class="arrow-link" href="/security">How the signing bridge works</a>
-      </article>
-      <article class="feature-card card-ochre reveal">
-        <p class="eyebrow" style="color:var(--body-strong)">For IT admins</p>
-        <h3 class="display-sm">Least privilege, $0 in API fees.</h3>
-        <p>Four delegated permissions, a read-only Graph site scope, no server-side code and no PowerShell. Rename the .sppkg to .zip and inspect every file yourself.</p>
-        <a class="arrow-link" href="/security#permissions">Review every permission</a>
-      </article>
     </div>
   </section>
 
@@ -552,32 +638,6 @@
           <summary>What happens if we uninstall it?</summary>
           <p>The web part stops running immediately, and every original, signed copy, tracking list and audit archive remains in your SharePoint sites.</p>
         </details>
-      </div>
-    </div>
-  </section>
-
-  <section class="container unmetered-section" aria-labelledby="unmetered-title">
-    <div class="unmetered-band reveal">
-      <div>
-        <span class="badge-pill badge-on-dark"><span class="dot"></span> Included on every plan</span>
-        <h2 id="unmetered-title" class="display-md">No per-envelope fees on paid plans.</h2>
-        <p>No per-envelope fees, no surprise overage bills, and no per-seat metering. There is no monthly envelope cap on paid plans. A fair-use limit of 200 envelopes an hour per organisation (20 during the trial) and your Microsoft 365 sending limits apply.</p>
-        <p class="unmetered-fine">On every paid plan. The Free plan allows 50 envelopes a month, and Tier 3 includes 100 Transform with Claude PDF-to-HTML proposal transforms a month (custom allowances available on Custom plans).</p>
-      </div>
-      <div class="unmetered-stat">
-        <div class="unmetered-stat-top">
-          <span class="unmetered-infinity" aria-hidden="true">&infin;</span>
-          <div class="unmetered-zero">
-            <strong>$0</strong>
-            <span>per envelope</span>
-          </div>
-        </div>
-        <div class="chip-row">
-          <span class="chip chip-ok">Flat org pricing</span>
-          <span class="chip chip-ok">No seat fees</span>
-          <span class="chip chip-ok">Every paid tier</span>
-        </div>
-        <a class="btn btn-primary" href="/pricing">See flat-rate pricing</a>
       </div>
     </div>
   </section>
@@ -673,5 +733,6 @@
 </footer>
 
 <script src="js/main.js?v=20261201a" defer></script>
+<script src="js/home-journey.js?v=20261203c" defer></script>
 </body>
 </html>
