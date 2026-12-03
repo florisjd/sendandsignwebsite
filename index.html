@@ -27,7 +27,7 @@
   <link rel="icon" href="assets/favicon-48.png" type="image/png" sizes="48x48">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="stylesheet" href="css/styles.min.css?v=20261203f">
+  <link rel="stylesheet" href="css/styles.min.css?v=20261203l">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -227,7 +227,7 @@
 
   <!-- ENVELOPE FLIGHT OVERLAY (decorative; js/home-journey.js drives it on wide screens) -->
   <div class="flight-stage" aria-hidden="true">
-    <svg class="flight-trail" width="100%" height="100%"><path id="flight-arc-path" class="flight-arc-path" d=""/></svg>
+    <svg class="flight-trail" width="100%" height="100%"><g id="flight-smoke" class="flight-smoke"></g></svg>
     <div id="flying-envelope" class="flying-envelope state-1">
       <svg viewBox="0 0 100 100" width="72" height="72" class="env-svg">
         <g id="env-group" class="env-group">
@@ -281,7 +281,7 @@
   </section>
 
   <!-- STEP 1: BRANDING -->
-  <section class="section journey-step journey-color journey-berry" id="branding" aria-labelledby="branding-title">
+  <section class="section journey-step journey-color journey-berry journey-flip" id="branding" aria-labelledby="branding-title">
     <div class="container journey-grid">
       <div class="journey-copy">
         <p class="eyebrow">Step 1 · In SharePoint</p>
@@ -337,15 +337,26 @@
         </ul>
       </div>
       <div class="journey-visual">
-        <div class="mockup-frame has-shot card-ochre reveal">
-          <picture><source type="image/webp" srcset="assets/screens/env-multisign-640.webp 640w, assets/screens/env-multisign-1280.webp 1280w, assets/screens/env-multisign.webp 1917w" sizes="(max-width: 900px) 92vw, 540px"><img class="screenshot-shot" src="assets/screens/env-multisign.png" alt="New Envelope wizard with multiple signatures selected: signing order dropdown and six recipient rows with name, email and role." width="1917" height="877" loading="lazy"></picture>
+        <div class="ui-stage card-ochre reveal">
+          <article class="mini-ui" aria-label="Illustration of the New Envelope wizard in SharePoint">
+            <div class="mini-bar"><span class="mini-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>New envelope · Contracts › Clients › Acme</span></div>
+            <p class="mini-label">Document</p>
+            <div class="file-row"><span class="ico">PDF</span><div><div class="name">Service_Agreement_Acme.pdf</div><div class="meta">218 KB · picked from SharePoint</div></div><span class="chip chip-ok tag">Selected</span></div>
+            <p class="mini-label">Recipients · signing in order</p>
+            <ol class="mini-signers">
+              <li><span class="mini-num">1</span><span class="mini-person"><b>Priya Shah</b><small>priya@acme.com.au</small></span><span class="mini-role">Signer</span></li>
+              <li><span class="mini-num">2</span><span class="mini-person"><b>Tom Nguyen</b><small>tom@acme.com.au</small></span><span class="mini-role">Approver</span></li>
+              <li><span class="mini-num">3</span><span class="mini-person"><b>You</b><small>signs last</small></span><span class="mini-role">Signer</span></li>
+            </ol>
+            <div class="mini-send"><span>Sent from <b>alex@yourcompany.com.au</b></span><span class="mini-btn" aria-hidden="true">Send</span></div>
+          </article>
         </div>
       </div>
     </div>
   </section>
 
   <!-- STEP 3: SIGNING BRIDGE (dark band) -->
-  <section class="section journey-step journey-dark" id="bridge" aria-labelledby="bridge-title">
+  <section class="section journey-step journey-dark journey-flip" id="bridge" aria-labelledby="bridge-title">
     <div class="container journey-grid">
       <div class="journey-copy">
         <p class="eyebrow">Step 3 · In transit</p>
@@ -417,7 +428,7 @@
   </section>
 
   <!-- STEP 5: SEALED & SAVED BACK -->
-  <section class="section journey-step journey-color journey-cobalt" id="evidence" aria-labelledby="evidence-title">
+  <section class="section journey-step journey-color journey-cobalt journey-flip" id="evidence" aria-labelledby="evidence-title">
     <div class="container journey-grid">
       <div class="journey-copy">
         <p class="eyebrow">Step 5 · Signed</p>
@@ -433,8 +444,21 @@
         </ul>
       </div>
       <div class="journey-visual">
-        <div class="mockup-frame has-shot card-terracotta reveal">
-          <picture><source type="image/webp" srcset="assets/screens/audit-trail-v2-640.webp 640w, assets/screens/audit-trail-v2-1280.webp 1280w, assets/screens/audit-trail-v2.webp 1911w" sizes="(max-width: 900px) 92vw, 540px"><img class="screenshot-shot" src="assets/screens/audit-trail-v2.png" alt="Send &amp; Sign audit trail drawer in SharePoint showing the Signed status, origin folder, signed copy, Original and Signed SHA-256 fingerprints with Copy buttons, a Verify HTML Integrity button and a timestamped activity log." width="1911" height="867" loading="lazy"></picture>
+        <div class="ui-stage card-terracotta reveal">
+          <article class="mini-ui" aria-label="Illustration of a signed document's certificate and its save-back to SharePoint">
+            <div class="mini-cert-head">
+              <div><small>Certificate of electronic signature</small><b>Service Agreement · Acme</b></div>
+              <svg class="mini-seal" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M15 24.5l6 6 12-12"/></svg>
+            </div>
+            <dl class="mini-dl">
+              <div><dt>Signed by</dt><dd>Priya Shah, 14/11/2026 10:42 AWST</dd></div>
+              <div><dt>Verified with</dt><dd>6-digit email code</dd></div>
+              <div><dt>SHA-256</dt><dd><code>9f2c 7a1e … 41ab</code></dd></div>
+            </dl>
+            <p class="mini-label">Saved to Contracts › Clients › Acme</p>
+            <div class="file-row"><span class="ico">PDF</span><div><div class="name">Service_Agreement_Acme.pdf</div><div class="meta">Original · untouched</div></div></div>
+            <div class="file-row mini-new"><span class="ico signed">PDF</span><div><div class="name">Service_Agreement_Acme_Signed.pdf</div><div class="meta">Signed · certificate attached</div></div><span class="chip chip-ok tag">Just saved</span></div>
+          </article>
         </div>
       </div>
     </div>
@@ -458,8 +482,21 @@
         <a class="arrow-link" href="/onthego">Send and track on the go</a>
       </div>
       <div class="journey-visual">
-        <div class="mockup-frame has-shot card-sage reveal">
-          <picture><source type="image/webp" srcset="assets/screens/hub-desktop-640.webp 640w, assets/screens/hub-desktop-1280.webp 1280w, assets/screens/hub-desktop.webp 1912w" sizes="(max-width: 900px) 92vw, 540px"><img class="screenshot-shot" src="assets/screens/hub-desktop.png" alt="Send &amp; Sign SharePoint hub dashboard showing KPI cards for awaiting signature, signed, reminder sent and declined/revoked envelopes, with active agreements and Open folder actions." width="1912" height="867" loading="lazy"></picture>
+        <div class="ui-stage card-sage reveal">
+          <article class="mini-ui" aria-label="Illustration of the Send &amp; Sign dashboard">
+            <div class="mini-bar"><span class="mini-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Send &amp; Sign · All sites &amp; Teams</span></div>
+            <div class="kpi-grid mini-kpis">
+              <div class="kpi"><b>6</b><span>Awaiting</span></div>
+              <div class="kpi"><b>41</b><span>Signed</span></div>
+              <div class="kpi"><b>3</b><span>Reminded</span></div>
+              <div class="kpi"><b>0</b><span>Need attention</span></div>
+            </div>
+            <ul class="mini-rows">
+              <li><span class="mini-person"><b>NDA_Harbour.pdf</b><small>Harbour &amp; Co</small></span><span class="chip chip-wait">Viewed</span><span class="mini-act">Remind</span></li>
+              <li><span class="mini-person"><b>Engagement_Letter.pdf</b><small>K. Patel · 2 of 3 signed</small></span><span class="chip chip-wait">Awaiting</span><span class="mini-act">Remind</span></li>
+              <li><span class="mini-person"><b>Lease_Renewal.pdf</b><small>Bayside Realty</small></span><span class="chip chip-ok">Signed</span><span class="mini-act">Open folder</span></li>
+            </ul>
+          </article>
         </div>
       </div>
     </div>
@@ -481,27 +518,27 @@
         </div>
       </div>
       <div class="tier-grid">
-        <article class="tier-card">
+        <article class="tier-card tier-free">
           <h3>Free</h3>
           <p class="tier-price">$0 <span>/ month</span></p>
           <ul><li>50 envelopes a month</li><li>One signer per envelope</li><li>Branding, 2FA &amp; passkeys</li></ul>
         </article>
-        <article class="tier-card">
+        <article class="tier-card tier-one">
           <h3>Tier 1</h3>
           <p class="tier-price" data-monthly="$30 &lt;span&gt;+ GST / month&lt;/span&gt;" data-annual="$300 &lt;span&gt;+ GST / year&lt;/span&gt;">$30 <span>+ GST / month</span></p>
           <ul><li>No monthly envelope cap</li><li>Central hub across sites &amp; Teams</li><li>Audit ledger archiving</li></ul>
         </article>
-        <article class="tier-card tier-featured">
+        <article class="tier-card tier-two tier-featured">
           <h3>Tier 2 <span class="journey-pill">14-day free trial</span></h3>
           <p class="tier-price" data-monthly="$60 &lt;span&gt;+ GST / month&lt;/span&gt;" data-annual="$600 &lt;span&gt;+ GST / year&lt;/span&gt;">$60 <span>+ GST / month</span></p>
           <ul><li>Everything in Tier 1</li><li>Up to 20 signers, parallel or in order</li></ul>
         </article>
-        <article class="tier-card">
+        <article class="tier-card tier-three">
           <h3>Tier 3</h3>
           <p class="tier-price" data-monthly="$240 &lt;span&gt;+ GST / month&lt;/span&gt;" data-annual="$2,400 &lt;span&gt;+ GST / year&lt;/span&gt;">$240 <span>+ GST / month</span></p>
           <ul><li>Everything in Tier 2</li><li>Interactive HTML proposals</li><li>100 Transform with Claude transforms a month</li></ul>
         </article>
-        <article class="tier-card">
+        <article class="tier-card tier-custom">
           <h3>Custom</h3>
           <p class="tier-price">Contact us</p>
           <ul><li>Custom allowances</li><li>Hosting in your own Australian Azure</li></ul>
@@ -733,6 +770,6 @@
 </footer>
 
 <script src="js/main.js?v=20261201a" defer></script>
-<script src="js/home-journey.js?v=20261203c" defer></script>
+<script src="js/home-journey.js?v=20261203g" defer></script>
 </body>
 </html>

@@ -7,7 +7,7 @@ import pathlib
 import re
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-CSS_V = "20261203f"
+CSS_V = "20261203l"
 JS_V = "20261201a"
 
 # (slug, nav label, short description, footer label)

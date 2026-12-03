@@ -1774,7 +1774,7 @@ mark.todo { background: #ffe58a; color: #5a3d00; padding: 0 4px; border-radius: 
    ========================================================= */
 :root { --demo-brand: #d9774b; }
 
-.journey-step { background: var(--canvas); border-top: 1px solid var(--hairline-soft); }
+.journey-step { position: relative; background: var(--canvas); border-top: 1px solid var(--hairline-soft); }
 .journey-alt { background: var(--surface-soft); }
 .journey-dark { background: var(--surface-dark); color: var(--on-dark-soft); border-top-color: transparent; }
 .journey-dark .display-md, .journey-dark .lead, .journey-dark .arrow-link { color: var(--on-dark); }
@@ -1872,19 +1872,41 @@ mark.todo { background: #ffe58a; color: #5a3d00; padding: 0 4px; border-radius: 
 .toggle-btn span { margin-left: 4px; padding: 2px 8px; border-radius: 10px; background: var(--sage-text); color: #fff; font-size: 11px; font-weight: 600; }
 .toggle-btn.is-selected { background: var(--teal); color: #fff; font-weight: 600; }
 .tier-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s-md); }
-.tier-card { display: flex; flex-direction: column; background: var(--canvas); border: 1px solid var(--hairline); border-radius: var(--r-lg); padding: 20px; }
-.tier-featured { border: 2px solid var(--teal); }
-.tier-card h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 8px; font-size: 17px; color: var(--ink); }
-.tier-price { margin: 0 0 14px; font-size: 26px; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); }
-.tier-price span { font-size: 13px; font-weight: 500; letter-spacing: 0; color: var(--muted); }
+/* Each plan card has its own colour scheme. --tier-bg / --tier-ink set the card;
+   --wave is its hover wave, picked to keep the card's text readable over it.
+   White text: on teal 11:1, cobalt 6.2:1, berry 5.6:1. Ink text: on cream and ochre. */
+.tier-card {
+  --tier-bg: var(--canvas); --tier-ink: var(--ink); --tier-soft: var(--muted);
+  display: flex; flex-direction: column; background: var(--tier-bg); color: var(--tier-ink);
+  border-radius: var(--r-lg); padding: 20px;
+  box-shadow: 0 18px 36px -26px rgba(10, 10, 10, 0.45);
+  transition: translate var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+.tier-free   { --tier-bg: var(--surface-card); --wave: var(--ochre); }
+.tier-one    { --tier-bg: var(--ochre); --tier-soft: rgba(26, 58, 58, 0.78); --wave: var(--terracotta); }
+.tier-two    { --tier-bg: var(--teal); --tier-ink: #fff; --tier-soft: rgba(255, 255, 255, 0.78); --wave: #b8336d; }
+.tier-three  { --tier-bg: #2f5fb3; --tier-ink: #fff; --tier-soft: rgba(255, 255, 255, 0.8); --wave: var(--terracotta-text); }
+.tier-custom { --tier-bg: #b8336d; --tier-ink: #fff; --tier-soft: rgba(255, 255, 255, 0.8); --wave: #2f5fb3; }
+.tier-featured { outline: 3px solid var(--terracotta); outline-offset: 3px; }
+.tier-card h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 8px; font-size: 17px; color: inherit; }
+.tier-price { margin: 0 0 14px; font-size: 26px; font-weight: 600; letter-spacing: -0.02em; color: inherit; }
+.tier-price span { font-size: 13px; font-weight: 500; letter-spacing: 0; color: var(--tier-soft); }
 .tier-card ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 14px; }
+.tier-two .journey-pill { background: var(--terracotta); color: var(--ink); }
+@media (hover: hover) and (pointer: fine) {
+  .tier-card:hover { translate: 0 -4px; box-shadow: 0 26px 44px -24px rgba(10, 10, 10, 0.5); }
+}
 
 /* flight overlay */
 .flight-stage { position: fixed; inset: 0; z-index: 40; pointer-events: none; display: none; }
 .flight-active .flight-stage { display: block; }
 .flight-trail { position: absolute; inset: 0; }
-.flight-arc-path { fill: none; stroke: rgba(176, 74, 36, 0.34); stroke-width: 2; stroke-dasharray: 6 6; opacity: 0; transition: opacity .2s ease; }
-.flight-airborne .flight-arc-path { opacity: 1; }
+/* smoke trail: puffs left behind the plane, in alternating brand colours */
+.flight-smoke { opacity: 0; transition: opacity .25s ease; }
+.flight-airborne .flight-smoke { opacity: 1; }
+.flight-smoke .puff-0 { fill: var(--terracotta); }
+.flight-smoke .puff-1 { fill: var(--ochre); }
+.flight-smoke .puff-2 { fill: var(--sage); }
 .flying-envelope {
   position: absolute; top: 0; left: 0; width: 72px; height: 72px; margin: -36px 0 0 -36px;
   will-change: transform; filter: drop-shadow(0 8px 14px rgba(10, 10, 10, 0.14));
@@ -1961,45 +1983,44 @@ mark.todo { background: #ffe58a; color: #5a3d00; padding: 0 4px; border-radius: 
 .journey-color .journey-frame { box-shadow: 0 26px 48px -28px rgba(10, 10, 10, 0.55); border-color: transparent; }
 .journey-color .mockup-frame { box-shadow: 0 26px 48px -28px rgba(10, 10, 10, 0.5); }
 
-/* ---- journey: wave reveal on every step (same waves as the coloured cards) ----
-   Hover-only, so nothing sticks on touch screens; waves stay low in the band,
-   inside its bottom padding (80px), so they never sit behind text. */
-#how-it-works { --wave: var(--terracotta); }
-#branding { --wave: var(--ochre); }
-#send { --wave: var(--ochre); }
-#bridge { --wave: var(--terracotta); }
-#signer { --wave: var(--sage); }
-#evidence { --wave: var(--ochre); }
-#dashboard { --wave: var(--terracotta); }
-#pricing-overview { --wave: var(--sage); }
+/* ---- journey: wave reveal on each step's visual box and the plan cards (same waves as the coloured cards) ----
+   The step bands stay clean; hovering a box sweeps two waves in from its
+   bottom-left corner, behind its content. Hover-only, so nothing sticks on touch. */
+#how-it-works .journey-frame { --wave: var(--terracotta); }
+#branding .journey-frame { --wave: var(--ochre); }
+#send .ui-stage { --wave: var(--terracotta); }
+#bridge .journey-frame { --wave: var(--terracotta); }
+#signer .journey-frame { --wave: var(--ochre); }
+#evidence .ui-stage { --wave: var(--ochre); }
+#dashboard .ui-stage { --wave: var(--terracotta); }
 
-.journey-step { position: relative; isolation: isolate; overflow: hidden; }
-:where(.journey-step) > * { position: relative; z-index: 1; }
-.journey-step::before,
-.journey-step::after {
+:is(.journey-visual .journey-frame, .journey-visual .ui-stage, .tier-grid .tier-card) { position: relative; isolation: isolate; overflow: hidden; }
+:where(.journey-visual .journey-frame, .journey-visual .ui-stage, .tier-grid .tier-card) > * { position: relative; z-index: 1; }
+:is(.journey-visual .journey-frame, .journey-visual .ui-stage, .tier-grid .tier-card)::before,
+:is(.journey-visual .journey-frame, .journey-visual .ui-stage, .tier-grid .tier-card)::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: 0; z-index: 0; pointer-events: none;
   background: var(--wave);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200' preserveAspectRatio='none'%3E%3Cpath d='M0 46 C60 6 120 6 180 38 S300 78 400 22 V200 H0Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
           mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200' preserveAspectRatio='none'%3E%3Cpath d='M0 46 C60 6 120 6 180 38 S300 78 400 22 V200 H0Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
   clip-path: circle(0% at 0% 100%);
-  transition: clip-path 1.1s cubic-bezier(.3, .7, .2, 1);
+  transition: clip-path .7s cubic-bezier(.3, .7, .2, 1);
 }
-/* back wave: taller and softer */
-.journey-step::before { height: 92px; opacity: .4; }
-/* front wave: shorter, solid, follows a beat later */
-.journey-step::after {
-  height: 52px;
+/* back wave: taller and softer; front wave: shorter, solid, a beat later */
+:is(.journey-visual .journey-frame, .journey-visual .ui-stage, .tier-grid .tier-card)::before { height: 46%; opacity: .4; }
+:is(.journey-visual .journey-frame, .journey-visual .ui-stage, .tier-grid .tier-card)::after {
+  height: 24%;
   -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200' preserveAspectRatio='none'%3E%3Cpath d='M0 30 C70 70 140 70 210 34 S330 0 400 40 V200 H0Z'/%3E%3C/svg%3E");
           mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200' preserveAspectRatio='none'%3E%3Cpath d='M0 30 C70 70 140 70 210 34 S330 0 400 40 V200 H0Z'/%3E%3C/svg%3E");
-  transition-delay: .1s;
+  transition-delay: .08s;
 }
-.journey-step:not(:hover)::after { transition-delay: 0s; }
+:is(.journey-visual .journey-frame, .journey-visual .ui-stage, .tier-grid .tier-card):not(:hover)::after { transition-delay: 0s; }
 @media (hover: hover) and (pointer: fine) {
-  .journey-step:hover::before, .journey-step:focus-within::before,
-  .journey-step:hover::after, .journey-step:focus-within::after { clip-path: circle(150% at 0% 100%); }
+  :is(.journey-visual .journey-frame, .journey-visual .ui-stage, .tier-grid .tier-card):is(:hover, :focus-within)::before,
+  :is(.journey-visual .journey-frame, .journey-visual .ui-stage, .tier-grid .tier-card):is(:hover, :focus-within)::after { clip-path: circle(150% at 0% 100%); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .journey-step::before, .journey-step::after { transition-duration: .01s; }
+  :is(.journey-visual .journey-frame, .journey-visual .ui-stage, .tier-grid .tier-card)::before,
+  :is(.journey-visual .journey-frame, .journey-visual .ui-stage, .tier-grid .tier-card)::after { transition-duration: .01s; }
 }
 
 /* ---- journey: stacking full-screen cards (wide screens) ----
@@ -2021,4 +2042,97 @@ mark.todo { background: #ffe58a; color: #5a3d00; padding: 0 4px; border-radius: 
 .journey-step > .stack-shade {
   position: absolute; inset: 0; z-index: 2; pointer-events: none;
   background: #0a0a0a; opacity: 0;
+}
+
+/* ---- journey: alternate sides ----
+   Steps marked .journey-flip put the copy on the right and the visual on the
+   left (wide screens only; on narrow screens copy always comes first). */
+@media (min-width: 901px) {
+  .journey-flip .journey-grid { grid-template-columns: minmax(0, 9fr) minmax(0, 11fr); }
+  .journey-flip .journey-copy { order: 2; }
+}
+
+/* ---- journey: built product cards (homepage, in place of screenshots) ----
+   A coloured stage holds a small, styled slice of the product. Real screenshots
+   live on the Features page. Rows animate in once the card is revealed. */
+.ui-stage { border-radius: var(--r-xl); padding: clamp(20px, 3vw, 36px); }
+.mini-ui {
+  background: var(--canvas); color: var(--ink); border-radius: var(--r-lg);
+  padding: 20px; font-size: 14px; line-height: 1.4;
+  box-shadow: 0 24px 44px -24px rgba(10, 10, 10, 0.45);
+}
+.mini-bar {
+  display: flex; align-items: center; gap: 10px; margin: -20px -20px 16px; padding: 10px 16px;
+  border-bottom: 1px solid var(--hairline-soft); border-radius: var(--r-lg) var(--r-lg) 0 0;
+  background: var(--surface-card); font-size: 12px; font-weight: 600; color: var(--body);
+}
+.mini-dots { display: inline-flex; gap: 5px; }
+.mini-dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--hairline); }
+.mini-dots i:first-child { background: var(--terracotta); }
+.mini-label { margin: 14px 0 6px; font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+.mini-bar + .mini-label { margin-top: 0; }
+.mini-ui .file-row { margin-top: 6px; }
+.mini-person { display: grid; min-width: 0; }
+.mini-person b { font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mini-person small { font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.mini-signers { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; position: relative; }
+.mini-signers li {
+  display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; align-items: center; gap: 10px;
+  padding: 8px 10px; background: #fff; border: 1px solid var(--hairline-soft); border-radius: var(--r-sm);
+}
+.mini-num { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--teal); color: #fff; font-weight: 700; font-size: 12px; }
+.mini-role { font-size: 11.5px; font-weight: 600; padding: 3px 9px; border-radius: var(--r-pill); background: var(--surface-card); }
+.mini-send {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px;
+  padding-top: 12px; border-top: 1px solid var(--hairline-soft); font-size: 12px; color: var(--body);
+}
+.mini-send b { color: var(--ink); }
+.mini-btn { padding: 8px 18px; border-radius: var(--r-sm); background: var(--teal); color: #fff; font-weight: 600; }
+
+.mini-cert-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--hairline-soft); }
+.mini-cert-head small { display: block; font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+.mini-cert-head b { font-size: 16px; }
+.mini-seal { width: 46px; height: 46px; flex: none; }
+.mini-seal circle { fill: var(--sage-text); }
+.mini-seal path { fill: none; stroke: #fff; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.mini-dl { margin: 12px 0 0; display: grid; gap: 6px; }
+.mini-dl > div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 10px; }
+.mini-dl dt { color: var(--muted); }
+.mini-dl dd { margin: 0; font-weight: 500; }
+.mini-dl code { font-size: 12px; }
+.mini-dl + .mini-label { padding-top: 12px; border-top: 1px solid var(--hairline-soft); }
+
+.mini-kpis .kpi b { font-size: 22px; }
+.mini-rows { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 6px; }
+.mini-rows li {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 10px;
+  padding: 8px 10px; background: #fff; border: 1px solid var(--hairline-soft); border-radius: var(--r-sm);
+}
+.mini-act { font-size: 12px; font-weight: 600; padding: 5px 10px; border: 1px solid var(--hairline); border-radius: var(--r-sm); white-space: nowrap; }
+
+/* entrance: rows slide in one after another; the seal stamps; the new file glows */
+@media (prefers-reduced-motion: no-preference) {
+  .ui-stage.reveal :is(.mini-signers li, .mini-rows li, .kpi, .file-row, .mini-dl > div) {
+    opacity: 0; translate: 0 8px; transition: opacity .45s ease, translate .45s ease;
+  }
+  .ui-stage.reveal.in :is(.mini-signers li, .mini-rows li, .kpi, .file-row, .mini-dl > div) { opacity: 1; translate: none; }
+  .ui-stage.reveal.in :is(.mini-signers li, .mini-rows li, .kpi, .mini-dl > div):nth-child(2) { transition-delay: .12s; }
+  .ui-stage.reveal.in :is(.mini-signers li, .mini-rows li, .kpi, .mini-dl > div):nth-child(3) { transition-delay: .24s; }
+  .ui-stage.reveal.in .kpi:nth-child(4) { transition-delay: .36s; }
+  .ui-stage.reveal.in .mini-new { transition-delay: .5s; }
+  .ui-stage.reveal .mini-seal { scale: 1.6; opacity: 0; transition: scale .45s cubic-bezier(.3, 1.6, .5, 1) .35s, opacity .2s ease .35s; }
+  .ui-stage.reveal.in .mini-seal { scale: 1; opacity: 1; }
+  .ui-stage.reveal.in .mini-new { animation: mini-glow 1.6s ease .9s 1; }
+}
+@keyframes mini-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(63, 107, 76, 0); }
+  40% { box-shadow: 0 0 0 4px rgba(63, 107, 76, .35); }
+}
+@media (max-width: 767px) {
+  .mini-ui { padding: 14px; }
+  .mini-bar { margin: -14px -14px 12px; }
+  .mini-rows li { grid-template-columns: minmax(0, 1fr) auto; }
+  .mini-rows .mini-act { display: none; }
+  .mini-kpis { grid-template-columns: repeat(2, 1fr); }
 }

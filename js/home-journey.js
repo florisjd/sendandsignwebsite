@@ -2,7 +2,8 @@
    1. Stacking steps: on screens wider than 900px each journey step is a
       full-screen sticky card, and the next step slides up over it.
    2. Envelope flight: one envelope folds into a paper plane and flies from each
-      step's heading dock to the next as that step slides in. Decorative only:
+      step's heading dock to the next as that step slides in, leaving a dotted
+      smoke trail. Decorative only:
       it skips prefers-reduced-motion and can be paused.
    3. The brand-colour, proposal and billing demos.
    Nothing here blocks or changes scrolling itself. */
@@ -15,7 +16,7 @@
   var flying = document.getElementById("flying-envelope");
   var envGroup = document.getElementById("env-group");
   var planeGroup = document.getElementById("plane-group");
-  var arcPath = document.getElementById("flight-arc-path");
+  var smoke = document.getElementById("flight-smoke");
   var toggle = document.getElementById("flight-toggle");
   var root = document.documentElement;
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -35,6 +36,20 @@
     sec.appendChild(el);
     return el;
   });
+
+  // Smoke trail: puffs sit at fixed steps along the flight path, so as the plane
+  // moves on they stay where they were left, shrink and fade. Each puff keeps
+  // its colour (terracotta, ochre, sage in turn).
+  var PUFF_STEP = 0.03, PUFF_COUNT = 18;
+  var puffs = [];
+  if (smoke) {
+    for (var pi = 0; pi < PUFF_COUNT; pi++) {
+      var c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      c.setAttribute("r", "0");
+      smoke.appendChild(c);
+      puffs.push(c);
+    }
+  }
 
   var navH = 64;
   var stackActive = false;
@@ -101,27 +116,66 @@
     };
   }
 
-  // A loop-the-loop out to the right of the copy column and back to the next dock.
+  // A loop-the-loop between two docks. Steps alternate sides, so when the docks
+  // sit on opposite sides the loop happens midway across, heading towards the
+  // next dock; when they line up, it swings out to the right and comes back.
   function buildLoop(p0, p2, vw) {
     var H = Math.max(180, p2.y - p0.y);
     var midY = (p0.y + p2.y) / 2;
-    var rightX = clamp(vw * 0.82, Math.min(vw - 48, p0.x + 260), vw - 48);
-    var loopX = p0.x + (rightX - p0.x) * 0.62;
-    var loopR = clamp(H * 0.18, 56, 98);
+    var loopR = clamp(H * 0.2, 80, 110);
+    var minX = 48, maxX = vw - 48;
+    var across = Math.abs(p2.x - p0.x) > 160;
+    var dir = across && p2.x < p0.x ? -1 : 1;
+    var loopX, outX;
+    if (across) {
+      loopX = (p0.x + p2.x) / 2;
+      outX = loopX + dir * loopR * 1.4;
+    } else {
+      outX = clamp(vw * 0.82, Math.min(maxX, p0.x + 260), maxX);
+      loopX = p0.x + (outX - p0.x) * 0.62;
+    }
     var apex = { x: loopX, y: midY - loopR };
-    var handle = Math.min(loopR * 1.9, Math.max(48, (vw - 36) - apex.x));
+    var room = dir > 0 ? (vw - 36) - apex.x : apex.x - 36;
+    var handle = Math.min(loopR * 1.9, Math.max(48, room));
     return {
       p0: p0,
-      c1a: { x: clamp(rightX, p0.x + 120, vw - 48), y: p0.y + H * 0.78 },
-      c1b: { x: apex.x + handle, y: apex.y },
+      c1a: { x: clamp(outX, minX, maxX), y: p0.y + H * 0.78 },
+      c1b: { x: clamp(apex.x + dir * handle, minX, maxX), y: apex.y },
       apex: apex,
-      c2a: { x: apex.x - handle, y: apex.y },
-      c2b: { x: clamp(apex.x + loopR * 0.7, p2.x + 40, vw - 48), y: p2.y - H * 0.08 },
+      c2a: { x: clamp(apex.x - dir * handle, minX, maxX), y: apex.y },
+      c2b: { x: clamp(across ? p2.x - dir * 40 : apex.x + loopR * 0.7, minX, maxX), y: p2.y - H * 0.08 },
       p2: p2
     };
   }
 
   function f(n) { return n.toFixed(1); }
+
+  function pointOnLoop(loop, u) {
+    return u <= 0.5 ? bezier(loop.p0, loop.c1a, loop.c1b, loop.apex, u * 2)
+                    : bezier(loop.apex, loop.c2a, loop.c2b, loop.p2, (u - 0.5) * 2);
+  }
+
+  // Puffs trail behind the direction of travel: earlier on the path when
+  // scrolling down, later on it when scrolling back up.
+  function drawSmoke(loop, t) {
+    var forward = scrollDir >= 0;
+    var head = forward ? Math.floor(t / PUFF_STEP) : Math.ceil(t / PUFF_STEP);
+    for (var k = 0; k < PUFF_COUNT; k++) {
+      var idx = forward ? head - k : head + k;
+      var u = idx * PUFF_STEP;
+      var puff = puffs[k];
+      // Keep clear of the plane itself and of the docks at either end.
+      var gap = Math.abs(t - u);
+      if (u < 0.04 || u > 0.96 || gap < PUFF_STEP * 0.8) { puff.setAttribute("r", "0"); continue; }
+      var age = k / PUFF_COUNT;
+      var pt = pointOnLoop(loop, u);
+      puff.setAttribute("cx", f(pt.x));
+      puff.setAttribute("cy", f(pt.y));
+      puff.setAttribute("r", (4.2 - 2.8 * age).toFixed(2));
+      puff.setAttribute("opacity", (0.95 * (1 - age)).toFixed(2));
+      puff.setAttribute("class", "puff-" + (((idx % 3) + 3) % 3));
+    }
+  }
 
   function centre(el) {
     var r = el.getBoundingClientRect();
@@ -164,10 +218,7 @@
     var p0 = centre(docks[seg]);
     var p2 = centre(docks[seg + 1]);
     var loop = buildLoop(p0, p2, vw);
-    var pos = airborne
-      ? (t <= 0.5 ? bezier(loop.p0, loop.c1a, loop.c1b, loop.apex, t * 2)
-                  : bezier(loop.apex, loop.c2a, loop.c2b, loop.p2, (t - 0.5) * 2))
-      : (t <= 0.5 ? p0 : p2);
+    var pos = airborne ? pointOnLoop(loop, t) : (t <= 0.5 ? p0 : p2);
 
     // 0 = envelope, 1 = paper plane.
     var fold = airborne ? Math.min(smoothstep(0.02, 0.22, t), 1 - smoothstep(0.78, 0.98, t)) : 0;
@@ -186,12 +237,7 @@
     if (state !== lastState) { flying.className = state; lastState = state; }
     root.classList.toggle("flight-airborne", airborne);
 
-    if (airborne) {
-      arcPath.setAttribute("d",
-        "M" + f(loop.p0.x) + " " + f(loop.p0.y) +
-        "C" + f(loop.c1a.x) + " " + f(loop.c1a.y) + "," + f(loop.c1b.x) + " " + f(loop.c1b.y) + "," + f(loop.apex.x) + " " + f(loop.apex.y) +
-        "C" + f(loop.c2a.x) + " " + f(loop.c2a.y) + "," + f(loop.c2b.x) + " " + f(loop.c2b.y) + "," + f(loop.p2.x) + " " + f(loop.p2.y));
-    }
+    if (airborne) drawSmoke(loop, t);
 
     var landed = airborne ? -1 : (t <= 0.5 ? seg : seg + 1);
     if (landed !== lastLanded) {
@@ -204,7 +250,7 @@
     if (!rafId) rafId = window.requestAnimationFrame(render);
   }
 
-  if (sections.length && sections.every(Boolean) && flying && envGroup && planeGroup && arcPath) {
+  if (sections.length && sections.every(Boolean) && flying && envGroup && planeGroup && smoke) {
     var relayout = function () { layoutStack(); scheduleRender(); };
     window.addEventListener("scroll", scheduleRender, { passive: true });
     window.addEventListener("resize", relayout, { passive: true });
