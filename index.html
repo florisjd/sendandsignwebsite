@@ -27,7 +27,7 @@
   <link rel="icon" href="assets/favicon-48.png" type="image/png" sizes="48x48">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="stylesheet" href="css/styles.min.css?v=20261203l">
+  <link rel="stylesheet" href="css/styles.min.css?v=20261203m">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -225,23 +225,11 @@
     </div>
   </section>
 
-  <!-- ENVELOPE FLIGHT OVERLAY (decorative; js/home-journey.js drives it on wide screens) -->
+  <!-- PLANE FLIGHT OVERLAY (decorative; js/home-journey.js drives it on wide screens) -->
   <div class="flight-stage" aria-hidden="true">
     <svg class="flight-trail" width="100%" height="100%"><g id="flight-smoke" class="flight-smoke"></g></svg>
     <div id="flying-envelope" class="flying-envelope state-1">
       <svg viewBox="0 0 100 100" width="72" height="72" class="env-svg">
-        <g id="env-group" class="env-group">
-          <g transform="translate(10 18)">
-            <rect x="8" y="14" width="64" height="42" rx="6" class="env-body"/>
-            <rect x="8" y="14" width="64" height="9" rx="3" class="env-brand-stripe"/>
-            <g class="env-doc-layer"><rect x="18" y="6" width="44" height="26" rx="3" class="env-doc"/><line x1="25" y1="13" x2="55" y2="13" class="env-doc-line"/><line x1="25" y1="19" x2="47" y2="19" class="env-doc-line"/></g>
-            <path d="M9 17 L40 39 L71 17" class="env-crease"/>
-            <g class="env-sig-layer"><path d="M22 38 C28 32, 33 43, 39 36 C44 31, 49 41, 56 35" class="env-signature"/></g>
-            <g class="env-lock-layer"><rect x="30" y="24" width="20" height="16" rx="3" class="env-lock-box"/><path d="M35 24 V20 A5 5 0 0 1 45 20 V24" class="env-lock-shackle"/></g>
-            <g class="env-folder-layer"><path d="M12 14 H30 L35 19 H68 V54 H12 Z" class="env-folder-outline"/></g>
-            <g class="env-seal-layer"><circle cx="58" cy="44" r="11" class="env-seal-circle"/><path d="M53 44 L56.5 47.5 L63.5 40.5" class="env-seal-check"/></g>
-          </g>
-        </g>
         <g id="plane-group" class="plane-group">
           <g transform="translate(50 50) scale(0.84) rotate(45) translate(-50 -50)">
             <path d="M46 60 L88 14 L56 84 Z" class="plane-fold" stroke-width="9" stroke-linejoin="round"/>
@@ -261,7 +249,7 @@
       <div class="journey-copy">
         <p class="eyebrow">How it works</p>
         <h2 id="how-title" class="display-lg journey-heading">
-          <span class="envelope-dock" data-envelope-dock="1" aria-hidden="true"><svg viewBox="0 0 80 64" width="60" height="48" class="dock-env"><rect x="8" y="14" width="64" height="42" rx="6" class="env-body"/><path d="M9 17 L40 39 L71 17" class="env-crease"/></svg></span>
+          <span class="envelope-dock" data-envelope-dock="1" aria-hidden="true"><svg viewBox="0 0 100 100" width="44" height="44" class="dock-env dock-plane"><path d="M46 60 L88 14 L56 84 Z" class="plane-fold" stroke-width="9" stroke-linejoin="round"/><path d="M10 46 L88 14 L56 84 L46 60 Z M46 60 L88 14" class="plane-stroke" fill="none" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/></svg></span>
           <span>From SharePoint, to signed, to SharePoint.</span>
         </h2>
         <p class="lead">Follow one contract through Send &amp; Sign. Your staff never leave Microsoft 365, and your clients never need to join it.</p>
@@ -286,7 +274,7 @@
       <div class="journey-copy">
         <p class="eyebrow">Step 1 · In SharePoint</p>
         <h2 id="branding-title" class="display-md journey-heading">
-          <span class="envelope-dock" data-envelope-dock="2" aria-hidden="true"><svg viewBox="0 0 80 64" width="60" height="48" class="dock-env"><rect x="8" y="14" width="64" height="42" rx="6" class="env-body"/><rect x="8" y="14" width="64" height="9" rx="3" class="env-brand-stripe"/><path d="M9 17 L40 39 L71 17" class="env-crease"/></svg></span>
+          <span class="envelope-dock" data-envelope-dock="2" aria-hidden="true"><svg viewBox="0 0 100 100" width="44" height="44" class="dock-env dock-plane"><path d="M46 60 L88 14 L56 84 Z" class="plane-fold" stroke-width="9" stroke-linejoin="round"/><path d="M10 46 L88 14 L56 84 L46 60 Z M46 60 L88 14" class="plane-stroke" fill="none" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/></svg></span>
           <span>Your brand on every envelope, from the Free plan up.</span>
         </h2>
         <p class="lead">Set it once in <strong>Branding &amp; settings</strong>, so clients always know the document came from you.</p>
@@ -326,7 +314,7 @@
       <div class="journey-copy">
         <p class="eyebrow">Step 2 · In SharePoint or Teams</p>
         <h2 id="send-title" class="display-md journey-heading">
-          <span class="envelope-dock" data-envelope-dock="3" aria-hidden="true"><svg viewBox="0 0 80 64" width="60" height="48" class="dock-env"><rect x="8" y="14" width="64" height="42" rx="6" class="env-body"/><rect x="8" y="14" width="64" height="9" rx="3" class="env-brand-stripe"/><rect x="18" y="6" width="44" height="24" rx="3" class="env-doc"/><path d="M9 17 L40 39 L71 17" class="env-crease"/></svg></span>
+          <span class="envelope-dock" data-envelope-dock="3" aria-hidden="true"><svg viewBox="0 0 100 100" width="44" height="44" class="dock-env dock-plane"><path d="M46 60 L88 14 L56 84 Z" class="plane-fold" stroke-width="9" stroke-linejoin="round"/><path d="M10 46 L88 14 L56 84 L46 60 Z M46 60 L88 14" class="plane-stroke" fill="none" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/></svg></span>
           <span>Pick the file, add signers, send from your own mailbox.</span>
         </h2>
         <p class="lead">Open Send &amp; Sign in SharePoint, Microsoft Teams or the SharePoint Mobile App, browse any folder you can already reach, and send the invitation from your own Microsoft 365 Outlook address.</p>
@@ -361,7 +349,7 @@
       <div class="journey-copy">
         <p class="eyebrow">Step 3 · In transit</p>
         <h2 id="bridge-title" class="display-md journey-heading">
-          <span class="envelope-dock" data-envelope-dock="4" aria-hidden="true"><svg viewBox="0 0 80 64" width="60" height="48" class="dock-env"><rect x="8" y="14" width="64" height="42" rx="6" class="env-body"/><rect x="8" y="14" width="64" height="9" rx="3" class="env-brand-stripe"/><rect x="30" y="24" width="20" height="16" rx="3" class="env-lock-box"/><path d="M35 24 V20 A5 5 0 0 1 45 20 V24" class="env-lock-shackle"/></svg></span>
+          <span class="envelope-dock" data-envelope-dock="4" aria-hidden="true"><svg viewBox="0 0 100 100" width="44" height="44" class="dock-env dock-plane"><path d="M46 60 L88 14 L56 84 Z" class="plane-fold" stroke-width="9" stroke-linejoin="round"/><path d="M10 46 L88 14 L56 84 L46 60 Z M46 60 L88 14" class="plane-stroke" fill="none" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/></svg></span>
           <span>Encrypted while out for signature, then gone.</span>
         </h2>
         <p class="lead">While a document is out for signature, a copy passes through our signing bridge, encrypted with AES-256-GCM. The bridge holds no SharePoint or Microsoft Graph permissions, and your permanent record lives in your SharePoint.</p>
@@ -396,7 +384,7 @@
       <div class="journey-copy">
         <p class="eyebrow">Step 4 · With your client</p>
         <h2 id="signer-title" class="display-md journey-heading">
-          <span class="envelope-dock" data-envelope-dock="5" aria-hidden="true"><svg viewBox="0 0 80 64" width="60" height="48" class="dock-env"><rect x="8" y="14" width="64" height="42" rx="6" class="env-body"/><rect x="8" y="14" width="64" height="9" rx="3" class="env-brand-stripe"/><path d="M22 38 C28 32, 33 43, 39 36 C44 31, 49 41, 56 35" class="env-signature env-signature-drawn"/></svg></span>
+          <span class="envelope-dock" data-envelope-dock="5" aria-hidden="true"><svg viewBox="0 0 100 100" width="44" height="44" class="dock-env dock-plane"><path d="M46 60 L88 14 L56 84 Z" class="plane-fold" stroke-width="9" stroke-linejoin="round"/><path d="M10 46 L88 14 L56 84 L46 60 Z M46 60 L88 14" class="plane-stroke" fill="none" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/></svg></span>
           <span>No accounts. No passwords. Signed on any phone.</span>
         </h2>
         <p class="lead">Clients open your branded portal in any browser. The document stays locked until they enter the 6-digit code we email them, then they read, accept the electronic-signature consent (or ask for paper) and sign.</p>
@@ -433,7 +421,7 @@
       <div class="journey-copy">
         <p class="eyebrow">Step 5 · Signed</p>
         <h2 id="evidence-title" class="display-md journey-heading">
-          <span class="envelope-dock" data-envelope-dock="6" aria-hidden="true"><svg viewBox="0 0 80 64" width="60" height="48" class="dock-env"><rect x="8" y="14" width="64" height="42" rx="6" class="env-body"/><rect x="8" y="14" width="64" height="9" rx="3" class="env-brand-stripe"/><circle cx="58" cy="44" r="11" class="env-seal-circle"/><path d="M53 44 L56.5 47.5 L63.5 40.5" class="env-seal-check"/></svg></span>
+          <span class="envelope-dock" data-envelope-dock="6" aria-hidden="true"><svg viewBox="0 0 100 100" width="44" height="44" class="dock-env dock-plane"><path d="M46 60 L88 14 L56 84 Z" class="plane-fold" stroke-width="9" stroke-linejoin="round"/><path d="M10 46 L88 14 L56 84 L46 60 Z M46 60 L88 14" class="plane-stroke" fill="none" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/></svg></span>
           <span>Sealed with a certificate, filed beside the original.</span>
         </h2>
         <p class="lead">The signed document gets its multi-page certificate and SHA-256 fingerprint, every party receives a copy, and it is saved next to the untouched original when your dashboard next syncs.</p>
@@ -470,7 +458,7 @@
       <div class="journey-copy">
         <p class="eyebrow">Step 6 · Ongoing</p>
         <h2 id="dashboard-title" class="display-md journey-heading">
-          <span class="envelope-dock" data-envelope-dock="7" aria-hidden="true"><svg viewBox="0 0 80 64" width="60" height="48" class="dock-env"><path d="M12 14 H30 L35 19 H68 V54 H12 Z" class="env-folder-outline"/><circle cx="54" cy="40" r="9" class="env-seal-circle"/><path d="M50 40 L52.8 42.8 L58 37.5" class="env-seal-check"/></svg></span>
+          <span class="envelope-dock" data-envelope-dock="7" aria-hidden="true"><svg viewBox="0 0 100 100" width="44" height="44" class="dock-env dock-plane"><path d="M46 60 L88 14 L56 84 Z" class="plane-fold" stroke-width="9" stroke-linejoin="round"/><path d="M10 46 L88 14 L56 84 L46 60 Z M46 60 L88 14" class="plane-stroke" fill="none" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/></svg></span>
           <span>Track, fix, re-issue and archive from one dashboard.</span>
         </h2>
         <p class="lead">One live dashboard across your SharePoint sites and Teams, with a quiet 30-second refresh. It works in Teams and the SharePoint Mobile App too.</p>
@@ -508,7 +496,7 @@
       <div class="journey-copy pricing-head">
         <p class="eyebrow">One flat price</p>
         <h2 id="pricing-title" class="display-md journey-heading">
-          <span class="envelope-dock" data-envelope-dock="8" aria-hidden="true"><svg viewBox="0 0 80 64" width="60" height="48" class="dock-env"><rect x="8" y="14" width="64" height="42" rx="6" class="env-body"/><rect x="8" y="14" width="64" height="9" rx="3" class="env-brand-stripe"/><circle cx="58" cy="44" r="11" class="env-seal-circle"/><path d="M53 44 L56.5 47.5 L63.5 40.5" class="env-seal-check"/></svg></span>
+          <span class="envelope-dock" data-envelope-dock="8" aria-hidden="true"><svg viewBox="0 0 100 100" width="44" height="44" class="dock-env dock-plane"><path d="M46 60 L88 14 L56 84 Z" class="plane-fold" stroke-width="9" stroke-linejoin="round"/><path d="M10 46 L88 14 L56 84 L46 60 Z M46 60 L88 14" class="plane-stroke" fill="none" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/></svg></span>
           <span>One flat price for your whole organisation.</span>
         </h2>
         <p class="lead">Unlimited users, no seat fees and no per-envelope fees on paid plans. Prices in Australian dollars, plus GST. Try Tier 2 free for 14 days, no card needed.</p>
@@ -770,6 +758,6 @@
 </footer>
 
 <script src="js/main.js?v=20261201a" defer></script>
-<script src="js/home-journey.js?v=20261203g" defer></script>
+<script src="js/home-journey.js?v=20261203h" defer></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 /* Homepage journey, loaded only on index.html:
    1. Stacking steps: on screens wider than 900px each journey step is a
       full-screen sticky card, and the next step slides up over it.
-   2. Envelope flight: one envelope folds into a paper plane and flies from each
+   2. Plane flight: the Send & Sign paper-plane mark flies from each
       step's heading dock to the next as that step slides in, leaving a dotted
       smoke trail. Decorative only:
       it skips prefers-reduced-motion and can be paused.
@@ -14,7 +14,6 @@
   var sections = docks.map(function (d) { return d.closest(".journey-step"); });
   var nav = document.querySelector(".top-nav");
   var flying = document.getElementById("flying-envelope");
-  var envGroup = document.getElementById("env-group");
   var planeGroup = document.getElementById("plane-group");
   var smoke = document.getElementById("flight-smoke");
   var toggle = document.getElementById("flight-toggle");
@@ -51,6 +50,7 @@
     }
   }
 
+  var PARKED_DEG = -45;
   var navH = 64;
   var stackActive = false;
   var rafId = 0;
@@ -220,18 +220,19 @@
     var loop = buildLoop(p0, p2, vw);
     var pos = airborne ? pointOnLoop(loop, t) : (t <= 0.5 ? p0 : p2);
 
-    // 0 = envelope, 1 = paper plane.
-    var fold = airborne ? Math.min(smoothstep(0.02, 0.22, t), 1 - smoothstep(0.78, 0.98, t)) : 0;
-    var heading = airborne ? Math.atan2((pos.dy || 1) * scrollDir, (pos.dx || 0) * scrollDir) * 180 / Math.PI : 0;
+    // Parked in a dock the mark sits at its logo angle (nose up and to the right,
+    // -45deg); in the air it turns to face along the path. `steer` blends the two
+    // at take-off and landing.
+    var steer = airborne ? Math.min(smoothstep(0.02, 0.22, t), 1 - smoothstep(0.78, 0.98, t)) : 0;
+    var tangent = airborne ? Math.atan2((pos.dy || 1) * scrollDir, (pos.dx || 0) * scrollDir) * 180 / Math.PI : PARKED_DEG;
+    var turn = ((tangent - PARKED_DEG + 540) % 360) - 180;
+    var heading = PARKED_DEG + turn * steer;
     var scale = airborne ? 1 + 0.1 * Math.sin(t * Math.PI) : 1;
 
     flying.style.transform = "translate3d(" + f(pos.x) + "px," + f(pos.y) + "px,0) scale(" + scale.toFixed(3) + ")";
-    envGroup.style.opacity = (1 - fold).toFixed(3);
-    envGroup.style.transform = "scale(" + (1 - 0.34 * fold).toFixed(3) + ") skewX(" + (-14 * fold).toFixed(2) + "deg) rotate(" + (-12 * fold).toFixed(2) + "deg)";
-    planeGroup.style.opacity = fold.toFixed(3);
-    planeGroup.style.transform = "rotate(" + heading.toFixed(2) + "deg) scale(" + (0.65 + 0.38 * fold).toFixed(3) + ")";
+    planeGroup.style.transform = "rotate(" + heading.toFixed(2) + "deg) scale(" + (0.75 + 0.2 * steer).toFixed(3) + ")";
 
-    // The envelope picks up the next stage's look at the midpoint of the flight.
+    // Halfway across, the plane takes on the arriving step (light outline on colour).
     var stage = t < 0.5 ? seg + 1 : seg + 2;
     var state = "flying-envelope state-" + stage + (onColor[stage - 1] ? " on-dark" : "");
     if (state !== lastState) { flying.className = state; lastState = state; }
@@ -250,7 +251,7 @@
     if (!rafId) rafId = window.requestAnimationFrame(render);
   }
 
-  if (sections.length && sections.every(Boolean) && flying && envGroup && planeGroup && smoke) {
+  if (sections.length && sections.every(Boolean) && flying && planeGroup && smoke) {
     var relayout = function () { layoutStack(); scheduleRender(); };
     window.addEventListener("scroll", scheduleRender, { passive: true });
     window.addEventListener("resize", relayout, { passive: true });

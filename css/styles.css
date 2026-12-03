@@ -1912,39 +1912,14 @@ mark.todo { background: #ffe58a; color: #5a3d00; padding: 0 4px; border-radius: 
   will-change: transform; filter: drop-shadow(0 8px 14px rgba(10, 10, 10, 0.14));
 }
 .env-svg { display: block; overflow: visible; }
-.env-group, .plane-group { transform-origin: 50px 50px; will-change: transform, opacity; }
-.plane-group { opacity: 0; }
+.plane-group { transform-origin: 50px 50px; will-change: transform; }
 .plane-fold { fill: var(--demo-brand); stroke: var(--demo-brand); }
 .state-1 .plane-fold { fill: var(--terracotta); stroke: var(--terracotta); }
 .plane-stroke { stroke: var(--ink); }
 .on-dark .plane-stroke { stroke: var(--cream); }
 
-/* envelope parts (shared by docks and the flying envelope) */
-.env-body { fill: #fff; stroke: var(--ink); stroke-width: 3; }
-.env-crease { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
-.env-brand-stripe { fill: var(--demo-brand); transition: fill .2s ease, opacity .25s ease; }
-.env-doc { fill: var(--cream); stroke: var(--ink); stroke-width: 2.4; }
-.env-doc-line { stroke: var(--terracotta); stroke-width: 2.4; stroke-linecap: round; }
-.env-signature { fill: none; stroke: var(--demo-brand); stroke-width: 3.2; stroke-linecap: round; stroke-dasharray: 64; stroke-dashoffset: 64; transition: stroke-dashoffset .35s ease; }
-.env-signature-drawn { stroke-dashoffset: 0; }
-.env-lock-box { fill: var(--teal); stroke: var(--cream); stroke-width: 2; }
-.env-lock-shackle { fill: none; stroke: var(--cream); stroke-width: 2.4; stroke-linecap: round; }
-.journey-dark .dock-env .env-lock-shackle { stroke: var(--on-dark); }
-.env-seal-circle { fill: var(--sage-text); stroke: #fff; stroke-width: 2; }
-.env-seal-check { fill: none; stroke: #fff; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
-.env-folder-outline { fill: var(--surface-card); stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; }
-
-/* the flying envelope's morph states: 1 plain, 2 branded, 3 document, 4 locked,
-   5 signed, 6 sealed, 7 filed in a folder, 8 sealed (pricing) */
-.flying-envelope .env-brand-stripe,
-.flying-envelope .env-doc-layer, .flying-envelope .env-sig-layer, .flying-envelope .env-lock-layer,
-.flying-envelope .env-seal-layer, .flying-envelope .env-folder-layer { opacity: 0; transition: opacity .25s ease; }
-.flying-envelope .env-body, .flying-envelope .env-crease { transition: opacity .25s ease; }
-.flying-envelope:not(.state-1):not(.state-7) .env-brand-stripe { opacity: 1; }
-.state-3 .env-doc-layer, .state-4 .env-lock-layer, .state-5 .env-sig-layer,
-.state-6 .env-seal-layer, .state-7 .env-seal-layer, .state-8 .env-seal-layer, .state-7 .env-folder-layer { opacity: 1; }
-.state-5 .env-signature { stroke-dashoffset: 0; }
-.state-7 .env-body, .state-7 .env-crease { opacity: 0; }
+/* static plane marks in the step headings (shown when the flight is off) */
+:is(.journey-dark, .journey-color) .dock-plane .plane-stroke { stroke: var(--cream); }
 
 @media (max-width: 1180px) {
   .tier-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -1956,7 +1931,7 @@ mark.todo { background: #ffe58a; color: #5a3d00; padding: 0 4px; border-radius: 
 @media (max-width: 767px) {
   .journey-heading { grid-template-columns: 48px minmax(0, 1fr); gap: 12px; }
   .envelope-dock { width: 48px; height: 40px; }
-  .dock-env { width: 46px; height: 37px; }
+  .dock-env { width: 36px; height: 36px; }
   .tier-grid { grid-template-columns: minmax(0, 1fr); }
   .journey-frame { padding: var(--s-md); }
   .portal-sim .brand-bar { margin: 0 calc(-1 * var(--s-md)) var(--s-md); }
