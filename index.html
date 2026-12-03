@@ -22,6 +22,29 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://sendandsign.online/#organization",
+        "name": "Send & Sign",
+        "url": "https://sendandsign.online/",
+        "logo": "https://sendandsign.online/assets/sendandsign-mark.png",
+        "areaServed": "AU"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://sendandsign.online/#website",
+        "url": "https://sendandsign.online/",
+        "name": "Send & Sign",
+        "inLanguage": "en-AU",
+        "publisher": { "@id": "https://sendandsign.online/#organization" }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "Send & Sign",
     "applicationCategory": "BusinessApplication",
@@ -36,6 +59,7 @@
     },
     "publisher": {
       "@type": "Organization",
+      "@id": "https://sendandsign.online/#organization",
       "name": "Send & Sign",
       "url": "https://sendandsign.online/",
       "logo": "https://sendandsign.online/assets/sendandsign-mark.png"
@@ -177,7 +201,7 @@
       <li><a href="/pricing">Pricing &amp; deployment</a></li>
       <li><a href="/compare">Compare</a></li>
       <li><a href="/install">Install guide</a></li>
-      <li><a href="/blog">Blog</a></li>
+      <li><a href="/blog/">Blog</a></li>
       <li><a href="/contact?intent=pilot">Start a pilot</a></li>
     </ul>
     <a class="btn btn-primary" href="/contact" style="width:100%">Book a demo</a>
@@ -741,7 +765,7 @@
       <div>
         <h2>Company</h2>
         <ul>
-          <li><a href="/blog">Blog</a></li>
+          <li><a href="/blog/">Blog</a></li>
           <li><a href="/blog/feed.xml">RSS feed</a></li>
           <li><a href="/contact">Book a demo</a></li>
           <li><a href="/contact?intent=pilot">Start a pilot</a></li>

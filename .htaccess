@@ -7,6 +7,10 @@
 
   # 0. Block direct web access to Git files
   RewriteRule ^\.git - [F,L]
+  # Block every other dotfile or dot-folder; /.well-known/ stays public
+  RewriteRule (^|/)\.(?!well-known(/|$)) - [F,L]
+  # Crawlers and assistants ask for the favicon at the root
+  RewriteRule ^favicon\.ico$ assets/favicon.ico [L]
   # Block internal working files (image prompts, page fragments, build scripts)
   RewriteRule ^docs(/|$) - [F,L]
 

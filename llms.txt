@@ -44,6 +44,7 @@ Key facts:
 
 ## Blog
 
+- [Microsoft 365 for NDIS providers](https://sendandsign.online/blog/microsoft-365-for-ndis-providers): five things NDIS providers miss about Microsoft 365
 - [Are electronic signatures legal in Australia?](https://sendandsign.online/blog/electronic-signature-laws-australia)
 - [SharePoint eSignature costs: five truths](https://sendandsign.online/blog/sharepoint-esignature-costs-truths)
 - [Microsoft 365 features businesses miss](https://sendandsign.online/blog/microsoft-365-features-businesses-miss)
