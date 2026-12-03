@@ -20,6 +20,12 @@
   # Merged into the compliance page
   RewriteRule ^compliance-eta(\.html)?/?$ /compliance [R=301,L]
 
+  # 1b. Strip trailing slashes from page URLs (e.g. /pricing/ -> /pricing).
+  #     Real directories such as /blog/ are left alone. Without this, relative
+  #     asset paths resolved under /pricing/css/... and the page loaded unstyled.
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^(.+)/$ /$1 [R=301,L]
+
   # 2. Automatically serve WebP if browser supports it and .webp file exists
   RewriteCond %{HTTP_ACCEPT} image/webp
   RewriteCond %{REQUEST_FILENAME} (.+)\.(jpe?g|png)$ [NC]
@@ -56,6 +62,7 @@ AddCharset utf-8 .txt .json .md
   # Basic security headers
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Strict-Transport-Security "max-age=31536000"
 </IfModule>
 
 # Agent discovery: point AI agents at the ARD manifest (also listed in robots.txt)
