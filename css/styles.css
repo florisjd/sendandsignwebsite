@@ -1946,6 +1946,7 @@ mark.todo { background: #ffe58a; color: #5a3d00; padding: 0 4px; border-radius: 
    White text on #b8336d is 5.6:1 and on #2f5fb3 is 6.2:1 (WCAG AA). */
 .journey-berry  { --band: #b8336d; --band-deep: #8a2050; --band-soft: #fbe4ee; }
 .journey-cobalt { --band: #2f5fb3; --band-deep: #1f4485; --band-soft: #e6edf9; }
+.journey-teal   { --band: #1a3a3a; --band-deep: #102626; --band-soft: #e3efec; }
 .journey-color { background: var(--band); color: #fff; border-top-color: transparent; }
 .journey-color .journey-copy,
 .journey-color .journey-copy :is(.display-md, .lead, .arrow-link, li, strong) { color: #fff; }
@@ -1968,6 +1969,15 @@ mark.todo { background: #ffe58a; color: #5a3d00; padding: 0 4px; border-radius: 
 #signer .journey-frame { --wave: var(--ochre); }
 #evidence .ui-stage { --wave: var(--ochre); }
 #dashboard .ui-stage { --wave: var(--terracotta); }
+#on-the-go .ui-stage { --wave: var(--ochre); }
+
+/* ---- journey: two phones on the On the go card ----
+   Each screenshot is cropped to its top part (header, send button, counts). */
+.go-phones { display: grid; grid-template-columns: repeat(2, minmax(0, 240px)); justify-content: center; gap: clamp(12px, 2vw, 24px); }
+.go-phone { margin: 0; text-align: center; }
+.go-phone picture { display: block; overflow: hidden; border: 6px solid var(--ink); border-radius: 26px; box-shadow: 0 24px 44px -24px rgba(10, 10, 10, 0.45); }
+.go-phone img { display: block; width: 100%; height: auto; aspect-ratio: 1075 / 1500; object-fit: cover; object-position: top; }
+.go-phone figcaption { margin-top: 10px; font-size: 13px; font-weight: 600; color: var(--teal); }
 
 :is(.journey-visual .journey-frame, .journey-visual .ui-stage, .tier-grid .tier-card) { position: relative; isolation: isolate; overflow: hidden; }
 :where(.journey-visual .journey-frame, .journey-visual .ui-stage, .tier-grid .tier-card) > * { position: relative; z-index: 1; }
