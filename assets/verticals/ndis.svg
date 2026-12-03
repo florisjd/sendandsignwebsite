@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 60 304 171" aria-hidden="true">
+<title>Clay heart cradled by two rounded hands with leaves</title>
+<defs><radialGradient id="ochre" cx=".34" cy=".28" r=".85"><stop offset="0" stop-color="#fff0c4"/><stop offset=".55" stop-color="#e8b94a"/><stop offset="1" stop-color="#a97c18"/></radialGradient><radialGradient id="sage" cx=".34" cy=".28" r=".85"><stop offset="0" stop-color="#cfe6d3"/><stop offset=".55" stop-color="#5e8c6a"/><stop offset="1" stop-color="#365a40"/></radialGradient><radialGradient id="berry" cx=".34" cy=".28" r=".85"><stop offset="0" stop-color="#f4b7d0"/><stop offset=".55" stop-color="#b8336d"/><stop offset="1" stop-color="#73163f"/></radialGradient><radialGradient id="terra" cx=".34" cy=".28" r=".85"><stop offset="0" stop-color="#ffd2b8"/><stop offset=".55" stop-color="#d9774b"/><stop offset="1" stop-color="#9c4521"/></radialGradient><radialGradient id="sh"><stop offset="0" stop-color="#1a3a3a" stop-opacity=".28"/><stop offset="1" stop-color="#1a3a3a" stop-opacity="0"/></radialGradient><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7dce8"/><stop offset="1" stop-color="#ecb8cf"/></linearGradient></defs>
+<style>
+.f1{animation:bob 7s ease-in-out infinite}
+.f2{animation:bob 9s ease-in-out -3s infinite}
+.f3{animation:bob 8s ease-in-out -5s infinite}
+.sw{animation:sway 10s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 0}
+.sp{animation:spin 14s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.tx{fill:none;stroke:#fff;stroke-opacity:.16;stroke-width:1.2;stroke-linecap:round}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes sway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+@keyframes spin{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<path d="M96 240 C112 176 200 146 320 150 V240 Z" fill="url(#gr)"/>
+<circle cx="292" cy="40" r="46" fill="#f7dce8" opacity=".7"/>
+<ellipse cx="216" cy="229" rx="66" ry="9" fill="url(#sh)"/><path d="M152 226 C150 196 176 184 206 200 L212 226 Z" fill="url(#ochre)"/><path d="M282 226 C284 196 258 184 228 200 L222 226 Z" fill="url(#sage)"/><path class="tx" d="M164 214 a12 12 0 0 1 24 0"/><path class="tx" d="M167 214 a9 9 0 0 1 18 0"/><path class="tx" d="M170 214 a6 6 0 0 1 12 0"/><g class="f1"><path d="M217 196 C186 174 170 150 184 132 C196 117 214 124 217 138 C220 124 238 117 250 132 C264 150 248 174 217 196 Z" fill="url(#berry)"/><path class="tx" d="M192 148 a12 12 0 0 1 24 0"/><path class="tx" d="M195 148 a9 9 0 0 1 18 0"/><path class="tx" d="M198 148 a6 6 0 0 1 12 0"/></g><g class="sw"><path d="M286 96 C300 96 308 108 304 124 C290 122 282 110 286 96 Z" fill="url(#sage)"/><path d="M288 102 L300 118" stroke="#cfe6d3" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/></g><g class="f3"><path d="M150 120 C164 114 176 122 176 136 C162 140 150 132 150 120 Z" fill="url(#terra)"/></g>
+</svg>

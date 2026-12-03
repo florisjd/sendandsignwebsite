@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 60 304 171" aria-hidden="true">
+<title>Stacked clay bricks under a hard hat and a beam</title>
+<defs><radialGradient id="terra" cx=".34" cy=".28" r=".85"><stop offset="0" stop-color="#ffd2b8"/><stop offset=".55" stop-color="#d9774b"/><stop offset="1" stop-color="#9c4521"/></radialGradient><radialGradient id="ochre" cx=".34" cy=".28" r=".85"><stop offset="0" stop-color="#fff0c4"/><stop offset=".55" stop-color="#e8b94a"/><stop offset="1" stop-color="#a97c18"/></radialGradient><radialGradient id="teal" cx=".34" cy=".28" r=".85"><stop offset="0" stop-color="#6b9894"/><stop offset=".55" stop-color="#1a3a3a"/><stop offset="1" stop-color="#0b1f1f"/></radialGradient><radialGradient id="sage" cx=".34" cy=".28" r=".85"><stop offset="0" stop-color="#cfe6d3"/><stop offset=".55" stop-color="#5e8c6a"/><stop offset="1" stop-color="#365a40"/></radialGradient><radialGradient id="sh"><stop offset="0" stop-color="#1a3a3a" stop-opacity=".28"/><stop offset="1" stop-color="#1a3a3a" stop-opacity="0"/></radialGradient><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe6c6"/><stop offset="1" stop-color="#efcc91"/></linearGradient></defs>
+<style>
+.f1{animation:bob 7s ease-in-out infinite}
+.f2{animation:bob 9s ease-in-out -3s infinite}
+.f3{animation:bob 8s ease-in-out -5s infinite}
+.sw{animation:sway 10s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 0}
+.sp{animation:spin 14s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.tx{fill:none;stroke:#fff;stroke-opacity:.16;stroke-width:1.2;stroke-linecap:round}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes sway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+@keyframes spin{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<path d="M96 240 C112 176 200 146 320 150 V240 Z" fill="url(#gr)"/>
+<circle cx="292" cy="40" r="46" fill="#fbe6c6" opacity=".7"/>
+<ellipse cx="210" cy="229" rx="66" ry="8" fill="url(#sh)"/><rect x="156" y="208" width="34" height="18" rx="6" fill="url(#terra)"/><rect x="192" y="208" width="34" height="18" rx="6" fill="url(#terra)"/><rect x="228" y="208" width="34" height="18" rx="6" fill="url(#terra)"/><rect x="174" y="188" width="34" height="18" rx="6" fill="url(#terra)"/><rect x="210" y="188" width="34" height="18" rx="6" fill="url(#terra)"/><rect x="192" y="168" width="34" height="18" rx="6" fill="url(#terra)"/><path class="tx" d="M199 178 a10 10 0 0 1 20 0"/><path class="tx" d="M202 178 a7 7 0 0 1 14 0"/><path class="tx" d="M205 178 a4 4 0 0 1 8 0"/><g class="f1"><path d="M178 150 C178 118 242 118 242 150 Z" fill="url(#ochre)"/><rect x="170" y="146" width="80" height="10" rx="5" fill="#c99a2c"/><rect x="205" y="122" width="10" height="26" rx="5" fill="#fff0c4" opacity=".7"/></g><g class="sp"><rect x="254" y="74" width="62" height="12" rx="5" fill="url(#teal)"/><rect x="254" y="100" width="62" height="12" rx="5" fill="url(#teal)"/><rect x="280" y="80" width="10" height="26" rx="4" fill="url(#teal)"/></g><ellipse cx="292" cy="230" rx="16" ry="4" fill="url(#sh)"/><g class="f2"><path d="M278 226 L292 198 L306 226 Z" fill="url(#sage)" stroke="#5e8c6a" stroke-width="6" stroke-linejoin="round"/></g>
+</svg>

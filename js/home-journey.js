@@ -325,3 +325,19 @@
     });
   });
 })();
+
+/* Why teams switch: flip every tile between the legacy pain and the Send & Sign answer */
+(function () {
+  var wrap = document.querySelector("[data-switch]");
+  if (!wrap) return;
+  var toggle = wrap.querySelector(".switch-toggle");
+  var btns = wrap.querySelectorAll("[data-switch-to]");
+  toggle.hidden = false;
+  btns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var to = b.getAttribute("data-switch-to");
+      wrap.setAttribute("data-switch", to);
+      btns.forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
+    });
+  });
+})();

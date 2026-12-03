@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 60 304 171" aria-hidden="true">
+<title>Clay figure with a lanyard badge</title>
+<defs><radialGradient id="sage" cx=".34" cy=".28" r=".85"><stop offset="0" stop-color="#cfe6d3"/><stop offset=".55" stop-color="#5e8c6a"/><stop offset="1" stop-color="#365a40"/></radialGradient><radialGradient id="terra" cx=".34" cy=".28" r=".85"><stop offset="0" stop-color="#ffd2b8"/><stop offset=".55" stop-color="#d9774b"/><stop offset="1" stop-color="#9c4521"/></radialGradient><radialGradient id="cream" cx=".34" cy=".28" r=".85"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f7efdc"/><stop offset="1" stop-color="#d8cba9"/></radialGradient><radialGradient id="ochre" cx=".34" cy=".28" r=".85"><stop offset="0" stop-color="#fff0c4"/><stop offset=".55" stop-color="#e8b94a"/><stop offset="1" stop-color="#a97c18"/></radialGradient><radialGradient id="teal" cx=".34" cy=".28" r=".85"><stop offset="0" stop-color="#6b9894"/><stop offset=".55" stop-color="#1a3a3a"/><stop offset="1" stop-color="#0b1f1f"/></radialGradient><radialGradient id="sh"><stop offset="0" stop-color="#1a3a3a" stop-opacity=".28"/><stop offset="1" stop-color="#1a3a3a" stop-opacity="0"/></radialGradient><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcebdc"/><stop offset="1" stop-color="#b9d4bd"/></linearGradient></defs>
+<style>
+.f1{animation:bob 7s ease-in-out infinite}
+.f2{animation:bob 9s ease-in-out -3s infinite}
+.f3{animation:bob 8s ease-in-out -5s infinite}
+.sw{animation:sway 10s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 0}
+.sp{animation:spin 14s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.tx{fill:none;stroke:#fff;stroke-opacity:.16;stroke-width:1.2;stroke-linecap:round}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes sway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+@keyframes spin{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<path d="M96 240 C112 176 200 146 320 150 V240 Z" fill="url(#gr)"/>
+<circle cx="292" cy="40" r="46" fill="#dcebdc" opacity=".7"/>
+<ellipse cx="214" cy="226" rx="62" ry="9" fill="url(#sh)"/><path d="M160 228 C160 176 268 176 268 228 Z" fill="url(#sage)"/><path class="tx" d="M188 208 a26 26 0 0 1 52 0"/><path class="tx" d="M191 208 a23 23 0 0 1 46 0"/><path class="tx" d="M194 208 a20 20 0 0 1 40 0"/><g class="f1"><circle cx="214" cy="146" r="30" fill="url(#terra)"/><path class="tx" d="M192 142 a18 18 0 0 1 36 0"/><path class="tx" d="M195 142 a15 15 0 0 1 30 0"/><path class="tx" d="M198 142 a12 12 0 0 1 24 0"/></g><g class="sw"><path d="M200 182 L214 204 L228 182" fill="none" stroke="#1a3a3a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="198" y="200" width="32" height="24" rx="6" fill="url(#cream)"/><rect x="198" y="200" width="32" height="7" rx="3" fill="#e8b94a"/><circle cx="208" cy="215" r="3.5" fill="#5e8c6a"/><rect x="214" y="212" width="11" height="3" rx="1.5" fill="#1a3a3a" opacity=".5"/><rect x="214" y="218" width="8" height="3" rx="1.5" fill="#1a3a3a" opacity=".35"/></g><ellipse cx="286" cy="229" rx="20" ry="5" fill="url(#sh)"/><g class="f2"><ellipse cx="286" cy="214" rx="18" ry="14" fill="url(#ochre)"/></g><ellipse cx="140" cy="231" rx="14" ry="4" fill="url(#sh)"/><g class="f3"><circle cx="140" cy="220" r="10" fill="url(#teal)"/></g>
+</svg>

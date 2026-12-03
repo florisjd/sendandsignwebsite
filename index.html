@@ -27,7 +27,7 @@
   <link rel="icon" href="assets/favicon-48.png" type="image/png" sizes="48x48">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="stylesheet" href="css/styles.min.css?v=20261203m">
+  <link rel="stylesheet" href="css/styles.min.css?v=20261203o">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -549,27 +549,38 @@
         <p class="eyebrow">Why teams switch</p>
         <h2 id="why-title" class="display-lg">A Microsoft 365 e-signature workflow built for how teams actually work.</h2>
       </div>
-      <div class="compare">
-        <div class="compare-label"><span>Legacy e-sign tools</span><span>Send &amp; Sign</span></div>
-        <div class="compare-row reveal">
-          <div class="before"><h3>Staff leave SharePoint</h3><p>Contracts are uploaded to a separate e-signature portal, then downloaded and re-uploaded by hand.</p></div>
-          <div class="after"><h3>Staff stay in SharePoint</h3><p>Send from the folder you're already in, in SharePoint or Teams. When your dashboard next syncs, the signed copy is saved to that folder, next to the untouched original.</p></div>
+      <div class="switch-wrap" data-switch="after">
+        <div class="switch-toggle" role="group" aria-label="Compare legacy e-sign tools with Send &amp; Sign" hidden>
+          <button type="button" data-switch-to="before" aria-pressed="false">Legacy e-sign tools</button>
+          <button type="button" data-switch-to="after" aria-pressed="true">With Send &amp; Sign</button>
+          <span class="switch-thumb" aria-hidden="true"></span>
         </div>
-        <div class="compare-row reveal">
-          <div class="before"><h3>Priced per seat or per envelope</h3><p>Costs climb with every staff member who sends and every envelope that goes out, so access ends up rationed.</p></div>
-          <div class="after"><h3>One flat price</h3><p>One monthly fee for your whole organisation, with unlimited users and no per-envelope fees on paid plans. Every team can send.</p></div>
-        </div>
-        <div class="compare-row reveal">
-          <div class="before"><h3>Clients fight guest logins</h3><p>Microsoft B2B guest invitations and password resets create drop-off and support tickets.</p></div>
-          <div class="after"><h3>Clients just sign</h3><p>A single-use cryptographic link plus a 6-digit email code. No account, no install.</p></div>
-        </div>
-        <div class="compare-row reveal">
-          <div class="before"><h3>Multi-party sign-offs stall</h3><p>Approvals bounce around email threads and need desktop-only admin tools.</p></div>
-          <div class="after"><h3>Routing that runs itself</h3><p>Parallel or sequential routing for up to 20 signers — from desktop or the SharePoint Mobile App.</p></div>
-        </div>
-        <div class="compare-row reveal">
-          <div class="before"><h3>A stamp with no evidence</h3><p>Basic "stamp" tools leave no trail to rely on if a signature is ever questioned.</p></div>
-          <div class="after"><h3>Tamper-evident by default</h3><p>SHA-256 fingerprints, a hash-chained audit trail, an A4 certificate and an exportable JSON evidence pack.</p></div>
+        <div class="switch-grid">
+          <article class="switch-tile sw-cobalt sw-wide reveal">
+            <span class="sw-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="m9 13 2 2 4-4"/></svg></span>
+            <div class="sw-face sw-after"><p class="sw-kicker">0 re-uploads</p><h3>Staff stay in SharePoint</h3><p>Send from the folder you're already in, in SharePoint or Teams. When your dashboard next syncs, the signed copy is saved to that folder, next to the untouched original.</p></div>
+            <div class="sw-face sw-before"><p class="sw-kicker"><s>Upload, download, re-upload</s></p><h3>Staff leave SharePoint</h3><p>Contracts go up to a separate e-signature portal, then come back down and get re-uploaded by hand.</p></div>
+          </article>
+          <article class="switch-tile sw-ochre sw-wide reveal">
+            <span class="sw-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6.5v1.5m0 8v1.5"/></svg></span>
+            <div class="sw-face sw-after"><p class="sw-kicker">1 flat price</p><h3>Every team can send</h3><p>One monthly fee for your whole organisation, with unlimited users and no per-envelope fees on paid plans.</p></div>
+            <div class="sw-face sw-before"><p class="sw-kicker"><s>Per seat + per envelope</s></p><h3>Costs climb with use</h3><p>Every staff member who sends and every envelope that goes out adds to the bill, so access ends up rationed.</p></div>
+          </article>
+          <article class="switch-tile sw-berry reveal">
+            <span class="sw-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M10 17h4"/><path d="m9.5 10 2 2 3.5-3.5"/></svg></span>
+            <div class="sw-face sw-after"><p class="sw-kicker">6-digit code</p><h3>Clients just sign</h3><p>A single-use cryptographic link plus a 6-digit email code. No account, no install.</p></div>
+            <div class="sw-face sw-before"><p class="sw-kicker"><s>Guest invite, password reset</s></p><h3>Clients fight guest logins</h3><p>Microsoft B2B guest invitations and password resets create drop-off and support tickets.</p></div>
+          </article>
+          <article class="switch-tile sw-teal reveal">
+            <span class="sw-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 12h4l6-6M11 12l6 6"/></svg></span>
+            <div class="sw-face sw-after"><p class="sw-kicker">Up to 20 signers</p><h3>Routing that runs itself</h3><p>Parallel or sequential routing, from desktop or the SharePoint Mobile App.</p></div>
+            <div class="sw-face sw-before"><p class="sw-kicker"><s>Email ping-pong</s></p><h3>Multi-party sign-offs stall</h3><p>Approvals bounce around email threads and need desktop-only admin tools.</p></div>
+          </article>
+          <article class="switch-tile sw-terra reveal">
+            <span class="sw-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
+            <div class="sw-face sw-after"><p class="sw-kicker">SHA-256 sealed</p><h3>Tamper-evident by default</h3><p>Fingerprinted documents, a hash-chained audit trail, an A4 certificate and an exportable JSON evidence pack.</p></div>
+            <div class="sw-face sw-before"><p class="sw-kicker"><s>Just a stamp</s></p><h3>No trail to rely on</h3><p>Basic "stamp" tools leave no evidence if a signature is ever questioned.</p></div>
+          </article>
         </div>
       </div>
     </div>
@@ -613,12 +624,12 @@
         <p class="lead">See how teams and industries like yours use Send &amp; Sign. <a class="text-link" href="/solutions">All solutions</a>.</p>
       </div>
       <div class="grid grid-3">
-        <a class="content-card reveal" href="/electronic-signatures-for-hr" style="text-decoration:none"><h3 class="title-md">HR &amp; people</h3><p>Offer letters, employment contracts and policy acknowledgements.</p></a>
-        <a class="content-card reveal" href="/electronic-signatures-for-sales" style="text-decoration:none"><h3 class="title-md">Sales &amp; proposals</h3><p>Quotes, proposals and service agreements, signed the day you send them.</p></a>
-        <a class="content-card reveal" href="/electronic-signatures-for-accountants" style="text-decoration:none"><h3 class="title-md">Accounting firms</h3><p>Engagement letters and ATO client declarations before you lodge.</p></a>
-        <a class="content-card reveal" href="/electronic-signatures-for-real-estate" style="text-decoration:none"><h3 class="title-md">Real estate</h3><p>Agency agreements, tenancy agreements and renewals.</p></a>
-        <a class="content-card reveal" href="/electronic-signatures-for-construction" style="text-decoration:none"><h3 class="title-md">Construction &amp; architecture</h3><p>Client agreements, signed variations and SWMS sign-on.</p></a>
-        <a class="content-card reveal" href="/electronic-signatures-for-ndis-providers" style="text-decoration:none"><h3 class="title-md">NDIS providers</h3><p>Service agreements and consents, with nominees and guardians.</p></a>
+        <a class="content-card vertical-card vc-hr reveal" href="/electronic-signatures-for-hr" style="text-decoration:none"><span class="vc-art"><img src="/assets/verticals/hr.svg" alt="" width="304" height="171" loading="lazy" decoding="async"></span><h3 class="title-md">HR &amp; people</h3><p>Offer letters, employment contracts and policy acknowledgements.</p></a>
+        <a class="content-card vertical-card vc-sales reveal" href="/electronic-signatures-for-sales" style="text-decoration:none"><span class="vc-art"><img src="/assets/verticals/sales.svg" alt="" width="304" height="171" loading="lazy" decoding="async"></span><h3 class="title-md">Sales &amp; proposals</h3><p>Quotes, proposals and service agreements, signed the day you send them.</p></a>
+        <a class="content-card vertical-card vc-accountants reveal" href="/electronic-signatures-for-accountants" style="text-decoration:none"><span class="vc-art"><img src="/assets/verticals/accountants.svg" alt="" width="304" height="171" loading="lazy" decoding="async"></span><h3 class="title-md">Accounting firms</h3><p>Engagement letters and ATO client declarations before you lodge.</p></a>
+        <a class="content-card vertical-card vc-real-estate reveal" href="/electronic-signatures-for-real-estate" style="text-decoration:none"><span class="vc-art"><img src="/assets/verticals/real-estate.svg" alt="" width="304" height="171" loading="lazy" decoding="async"></span><h3 class="title-md">Real estate</h3><p>Agency agreements, tenancy agreements and renewals.</p></a>
+        <a class="content-card vertical-card vc-construction reveal" href="/electronic-signatures-for-construction" style="text-decoration:none"><span class="vc-art"><img src="/assets/verticals/construction.svg" alt="" width="304" height="171" loading="lazy" decoding="async"></span><h3 class="title-md">Construction &amp; architecture</h3><p>Client agreements, signed variations and SWMS sign-on.</p></a>
+        <a class="content-card vertical-card vc-ndis reveal" href="/electronic-signatures-for-ndis-providers" style="text-decoration:none"><span class="vc-art"><img src="/assets/verticals/ndis.svg" alt="" width="304" height="171" loading="lazy" decoding="async"></span><h3 class="title-md">NDIS providers</h3><p>Service agreements and consents, with nominees and guardians.</p></a>
       </div>
     </div>
   </section>
@@ -758,6 +769,6 @@
 </footer>
 
 <script src="js/main.js?v=20261201a" defer></script>
-<script src="js/home-journey.js?v=20261203h" defer></script>
+<script src="js/home-journey.js?v=20261203i" defer></script>
 </body>
 </html>
