@@ -6,7 +6,21 @@
     <atom:link href="https://sendandsign.online/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Practical guides on SharePoint e-signatures and Australian compliance for Microsoft 365 teams.</description>
     <language>en-au</language>
-    <lastBuildDate>Tue, 01 Dec 2026 01:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 01:00:00 GMT</lastBuildDate>
+    <item>
+      <title>How to Choose E-Signature Software: 6 Counter-Intuitive Business Takeaways</title>
+      <link>https://sendandsign.online/blog/how-to-choose-e-signature-software</link>
+      <guid isPermaLink="true">https://sendandsign.online/blog/how-to-choose-e-signature-software</guid>
+      <pubDate>Sat, 05 Dec 2026 01:00:00 GMT</pubDate>
+      <category>Guides</category>
+      <category>E-signature software</category>
+      <category>Pricing</category>
+      <category>Phishing</category>
+      <category>Electronic signatures</category>
+      <category>Workflow</category>
+
+      <description>The usual debate is price per seat. The bigger risks are stalled documents, wrong data, billing terms you didn&#x27;t read and requests your clients don&#x27;t trust.</description>
+    </item>
     <item>
       <title>Microsoft 365 for NDIS Providers: 5 Counter-Intuitive Truths</title>
       <link>https://sendandsign.online/blog/microsoft-365-for-ndis-providers</link>
