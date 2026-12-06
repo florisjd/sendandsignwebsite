@@ -42,7 +42,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
 
 // Only accept posts from our own pages
 $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
-if ($origin !== '' && !preg_match('#^https://(www\.)?sendandsign\.(com\.au|online)$#', $origin)) {
+if ($origin !== '' && !preg_match('#^https://(www\.)?sendandsign\.com\.au$#', $origin)) {
     respond(false, 'Invalid origin.', 403);
 }
 
