@@ -15,6 +15,10 @@
   RewriteRule ^docs/(tools|verticals)(/|$) - [F,L]
   RewriteRule ^docs/[^/]+\.md$ - [F,L]
 
+  # 0. Retired domain: send every old-domain URL to the same path on the new domain (301)
+  RewriteCond %{HTTP_HOST} ^(www\.)?sendandsign\.online$ [NC]
+  RewriteRule ^(.*)$ https://sendandsign.com.au/$1 [R=301,L]
+
   # 1. Force HTTPS and non-www (canonical domain)
   RewriteCond %{HTTPS} !=on [OR]
   RewriteCond %{HTTP_HOST} ^www\.sendandsign\.com\.au$ [NC]
