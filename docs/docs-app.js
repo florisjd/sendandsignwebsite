@@ -62,7 +62,7 @@
   }
 
   function updateHeadMeta(page) {
-    document.title = page.title + ' — Send & Sign Docs';
+    document.title = page.title + ' — Send and Sign Docs';
     var canon = document.querySelector('link[rel="canonical"]');
     if (canon) canon.setAttribute('href', 'https://sendandsign.com.au' + page.slug);
     var desc = document.querySelector('meta[name="description"]');

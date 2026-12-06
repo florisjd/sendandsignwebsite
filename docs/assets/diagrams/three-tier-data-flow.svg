@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 450" role="img" aria-labelledby="t1-title t1-desc">
-  <title id="t1-title">Send &amp; Sign Three-Tier SharePoint-Native Data and Permission Flow</title>
+  <title id="t1-title">Send and Sign Three-Tier SharePoint-Native Data and Permission Flow</title>
   <desc id="t1-desc">Shows documents starting in your Microsoft 365 SharePoint tenant, passing temporarily through the AES-256-GCM encrypted Signing Bridge (zero SharePoint permissions), signed by external recipients at sign.sendandsign.com.au, and saved back into the same SharePoint folder when the dashboard syncs.</desc>
   <defs>
     <style>

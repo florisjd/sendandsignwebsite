@@ -1,4 +1,4 @@
-// Send & Sign blog — reading progress, TOC scroll-spy, copy link, index filtering.
+// Send and Sign blog — reading progress, TOC scroll-spy, copy link, index filtering.
 (function () {
   "use strict";
 

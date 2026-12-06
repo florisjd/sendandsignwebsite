@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Send &amp; Sign Blog</title>
+    <title>Send and Sign Blog</title>
     <link>https://sendandsign.com.au/blog/</link>
     <atom:link href="https://sendandsign.com.au/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Practical guides on SharePoint e-signatures and Australian compliance for Microsoft 365 teams.</description>

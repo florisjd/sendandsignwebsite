@@ -1,4 +1,4 @@
-// Send & Sign marketing site — small progressive enhancements only.
+// Send and Sign marketing site — small progressive enhancements only.
 (function () {
   "use strict";
 
@@ -259,7 +259,7 @@
         .then(function (data) {
           if (data && data.ok) {
             showSuccess();
-            reply("Demo request sent. The Send & Sign team will email the address given to arrange a time.");
+            reply("Demo request sent. The Send and Sign team will email the address given to arrange a time.");
             return;
           }
           var msg = (data && data.error) || "Sorry, your request could not be sent. Please email floris@sendandsign.com.au directly.";

@@ -1,6 +1,6 @@
-# Send & Sign
+# Send and Sign
 
-> Send & Sign is an electronic signature app for Australian organisations that runs inside Microsoft 365. Staff send documents for signature from SharePoint, Microsoft Teams and the SharePoint Mobile App, the invitation comes from their own Outlook mailbox, and the signed copy is filed back in SharePoint next to the original. It costs one flat monthly price per organisation in AUD, with no per-user or per-envelope fees on paid plans.
+> Send and Sign is an electronic signature app for Australian organisations that runs inside Microsoft 365. Staff send documents for signature from SharePoint, Microsoft Teams and the SharePoint Mobile App, the invitation comes from their own Outlook mailbox, and the signed copy is filed back in SharePoint next to the original. It costs one flat monthly price per organisation in AUD, with no per-user or per-envelope fees on paid plans.
 
 Key facts:
 
@@ -16,7 +16,7 @@ Key facts:
 - [Home](https://sendandsign.com.au/): overview of sending for signature from SharePoint, Teams and Outlook
 - [Features](https://sendandsign.com.au/features): two-step sending, routing up to 20 signers, 2FA, passkeys and the tracking dashboard
 - [Pricing](https://sendandsign.com.au/pricing): plans, envelope limits, trial and annual pricing
-- [Compare](https://sendandsign.com.au/compare): Send & Sign against Microsoft 365 eSignature, FuseSign, Annature and DocuSign for SharePoint
+- [Compare](https://sendandsign.com.au/compare): Send and Sign against Microsoft 365 eSignature, FuseSign, Annature and DocuSign for SharePoint
 - [Install](https://sendandsign.com.au/install): connect Microsoft 365, upload the package, approve permissions, add the web part
 - [Signer verification](https://sendandsign.com.au/signer-verification): access codes and Face ID, Touch ID or Windows Hello passkeys
 - [Branding and settings](https://sendandsign.com.au/branding-and-settings): logo, colours, branded emails and certificates
@@ -38,7 +38,7 @@ Key facts:
 ## Trust and compliance
 
 - [Security](https://sendandsign.com.au/security): encrypted signing bridge, delegated permissions, no SharePoint access for signers
-- [Compliance](https://sendandsign.com.au/compliance): how Send & Sign meets ETA 1999 s 9, s 10 and s 12
+- [Compliance](https://sendandsign.com.au/compliance): how Send and Sign meets ETA 1999 s 9, s 10 and s 12
 - [Signing bridge](https://sendandsign.com.au/signing-bridge): what is processed, where, and how long it is kept
 - [Data processing summary](https://sendandsign.com.au/dpa): retention, security measures and sub-processors
 

@@ -1,9 +1,9 @@
-<!-- URL: https://sendandsign.com.au/docs | Title: Send & Sign Documentation | Verified: 2026-12-06 -->
+<!-- URL: https://sendandsign.com.au/docs | Title: Send and Sign Documentation | Verified: 2026-12-06 -->
 
-# Send & Sign Documentation
+# Send and Sign Documentation
 
 **Send, track and file signatures without leaving SharePoint.**  
-Send & Sign is a SharePoint-native electronic signature application built for Australian simple commercial contracts under s 10 of the *Electronic Transactions Act 1999 (Cth)*. Your Microsoft 365 team works inside SharePoint or Microsoft Teams, while external clients sign on any browser with zero Microsoft accounts or passwords.
+Send and Sign is a SharePoint-native electronic signature application built for Australian simple commercial contracts under s 10 of the *Electronic Transactions Act 1999 (Cth)*. Your Microsoft 365 team works inside SharePoint or Microsoft Teams, while external clients sign on any browser with zero Microsoft accounts or passwords.
 
 > [!NOTE]
 > **Current SharePoint Package (`spfx-send-and-sign.sppkg`):** **`v2.2.6.0`** (`6` bundled web parts, `4` delegated scopes). Always verify live release metadata and SHA-256 checksums against `https://sign.sendandsign.com.au/downloads/sppkg-manifest.json`.
@@ -19,18 +19,18 @@ Choose the path that matches what you are doing today:
 | **Microsoft 365 & SharePoint Admins** | Global Admins, SharePoint Admins, and Site Owners installing `.sppkg`, approving permissions, or provisioning pages. | [5-Minute Admin Quick-Start](/docs/getting-started/quick-start-for-admins) · [Entra Consent & 4 Permissions](/docs/admin/entra-consent-and-permissions) |
 | **Senders (Staff & Teams Users)** | Sales, HR, legal ops, and operations staff preparing and tracking agreements inside SharePoint or Teams. | [Send Your First Document](/docs/getting-started/send-your-first-document) · [Supported Documents & Scope](/docs/getting-started/what-send-and-sign-is-not-for) |
 | **External Signers (Clients)** | Counterparties who received a signing link and want to know what to expect before opening it. | [How Signing Works (No Login Needed)](/docs/signing/signer-overview) · [Email Codes, Access Codes & Passkeys](/docs/signing/identity-verification-otp-passkeys) |
-| **IT Security, Privacy & Compliance** | Security reviewers, CISOs, and privacy officers assessing permissions, encryption, hosting, and deletion clocks. | [How Send & Sign Works](/docs/getting-started/how-send-and-sign-works) · [Data Retention & Deletion Schedule](/docs/security-and-compliance/data-retention-and-deletion-schedule) |
+| **IT Security, Privacy & Compliance** | Security reviewers, CISOs, and privacy officers assessing permissions, encryption, hosting, and deletion clocks. | [How Send and Sign Works](/docs/getting-started/how-send-and-sign-works) · [Data Retention & Deletion Schedule](/docs/security-and-compliance/data-retention-and-deletion-schedule) |
 
 ---
 
 ## Top 8 Tasks
 
-1. **[Install Send & Sign in 5 minutes](/docs/getting-started/quick-start-for-admins)** — Grant Entra admin consent, upload `spfx-send-and-sign.sppkg` (`v2.2.6.0`), and complete the 60-second test contract.
+1. **[Install Send and Sign in 5 minutes](/docs/getting-started/quick-start-for-admins)** — Grant Entra admin consent, upload `spfx-send-and-sign.sppkg` (`v2.2.6.0`), and complete the 60-second test contract.
 2. **[Understand the 4 delegated permissions](/docs/admin/entra-consent-and-permissions)** — Inspect `User.Read`, `Mail.Send`, `Sites.Read.All`, and `esign-api / Envelope.ReadWrite`.
 3. **[Deploy `.sppkg` via GUI or `PnP.PowerShell`](/docs/admin/deploy-sppkg-app-catalog)** — Verify the package SHA-256 hash and roll out tenant-wide or to a pilot site.
 4. **[Provision the 5 dedicated SharePoint pages](/docs/admin/web-parts-and-site-pages)** — Use one-click **Create & link 5 pages on this site** or place the all-in-one Teams web part.
 5. **[Send your first contract from SharePoint](/docs/getting-started/send-your-first-document)** — Pick a PDF or Word `.docx`, add recipients, and check `_Signed.pdf` in your folder.
-6. **[Check what Send & Sign is—and is not—for](/docs/getting-started/what-send-and-sign-is-not-for)** — Review Australian simple-contract rules and supported file formats.
+6. **[Check what Send and Sign is—and is not—for](/docs/getting-started/what-send-and-sign-is-not-for)** — Review Australian simple-contract rules and supported file formats.
 7. **[Review our retention & deletion schedule](/docs/security-and-compliance/data-retention-and-deletion-schedule)** — See exact `0h`, `1h`, `7-day`, `90-day`, and `12-month` purge clocks.
 8. **[Fix an error code or blocked setup](/docs/reference/error-codes-and-troubleshooting)** — Resolve `AADSTS65001`, `TENANT_NOT_ONBOARDED`, `423 Locked`, `SealFailed`, or `WritebackFailed`.
 
@@ -40,7 +40,7 @@ Choose the path that matches what you are doing today:
 
 | Section | Coverage |
 |---|---|
-| **1. Getting Started** | [How Send & Sign Works](/docs/getting-started/how-send-and-sign-works) · [5-Minute Admin Quick-Start](/docs/getting-started/quick-start-for-admins) · [Send Your First Document](/docs/getting-started/send-your-first-document) · [Supported Documents & Scope](/docs/getting-started/what-send-and-sign-is-not-for) · [Plans, 14-Day Trial & Fair Use](/docs/getting-started/plans-trial-and-billing) |
+| **1. Getting Started** | [How Send and Sign Works](/docs/getting-started/how-send-and-sign-works) · [5-Minute Admin Quick-Start](/docs/getting-started/quick-start-for-admins) · [Send Your First Document](/docs/getting-started/send-your-first-document) · [Supported Documents & Scope](/docs/getting-started/what-send-and-sign-is-not-for) · [Plans, 14-Day Trial & Fair Use](/docs/getting-started/plans-trial-and-billing) |
 | **2. SharePoint & M365 Admin** | [Entra Consent & Permissions](/docs/admin/entra-consent-and-permissions) · [Deploy `.sppkg`](/docs/admin/deploy-sppkg-app-catalog) · [Web Parts & Site Pages](/docs/admin/web-parts-and-site-pages) · [Central Hub & Teams](/docs/admin/central-hub-and-teams) · [Audit Archiving & Confidentiality](/docs/admin/audit-archiving-and-permissions) · [Licensing & Stripe Billing](/docs/admin/licensing-keys-and-stripe-billing) · [Updating & Uninstalling](/docs/admin/updating-and-uninstalling) |
 | **3. Sending & Tracking** | [Picking Documents & Word Conversion](/docs/user-guide/picking-documents-and-word-conversion) · [Recipients, Routing & Sender Signs Too](/docs/user-guide/recipients-routing-and-sender-signs) · [Access Codes, Reminders & Timezones](/docs/user-guide/access-codes-reminders-and-expiry) · [Dashboard Sync & Save-Back](/docs/user-guide/dashboard-sync-and-writeback) · [Edit & 90-Day Re-Issue](/docs/user-guide/edit-envelope-and-reissue) · [Audit Trails & HTML Verification](/docs/user-guide/audit-trail-and-html-verification) · [Teams & SharePoint Mobile](/docs/user-guide/sharepoint-mobile-and-teams) |
 | **4. Branding & Proposals** | [Organisation Branding & Profiles](/docs/branding-and-proposals/organisation-branding-and-profiles) · [Custom Return Filenames](/docs/branding-and-proposals/custom-return-filenames) · [Interactive HTML Proposals](/docs/branding-and-proposals/interactive-html-proposals) · [Transform with Claude Studio](/docs/branding-and-proposals/transform-with-claude-studio) |
@@ -56,11 +56,11 @@ If you are not a Global Administrator or SharePoint Administrator, open **[https
 
 ---
 
-<!-- URL: https://sendandsign.com.au/docs/getting-started/how-send-and-sign-works | Title: How Send & Sign Works | Verified: 2026-12-06 -->
+<!-- URL: https://sendandsign.com.au/docs/getting-started/how-send-and-sign-works | Title: How Send and Sign Works | Verified: 2026-12-06 -->
 
-# How Send & Sign Works
+# How Send and Sign Works
 
-**Send & Sign** is designed so your staff **send, track, and file signatures without leaving SharePoint or Microsoft Teams**, while external clients sign in any web browser without creating Microsoft guest accounts or passwords.
+**Send and Sign** is designed so your staff **send, track, and file signatures without leaving SharePoint or Microsoft Teams**, while external clients sign in any web browser without creating Microsoft guest accounts or passwords.
 
 > [!IMPORTANT]
 > **Plain-language boundary:** Staff never leave SharePoint, and your SharePoint library remains your permanent system of record—**however, documents do leave SharePoint temporarily during signing**. While an envelope is active, a temporary **AES-256-GCM encrypted** copy is held by the external Signing Bridge and deleted on a strict schedule once signing finishes.
@@ -73,7 +73,7 @@ SharePoint Online does not allow anonymous external clients to verify their iden
 1. Creating Microsoft Entra B2B guest accounts for every client; or
 2. Opening anonymous editable sharing links into your SharePoint folders.
 
-Send & Sign avoids both risks using a **two-tier architecture**:
+Send and Sign avoids both risks using a **two-tier architecture**:
 
 1. **Inside Your Microsoft 365 Tenant (SharePoint Framework `spfx-send-and-sign`):** Runs entirely in your signed-in staff member's browser under Microsoft Entra ID SSO. It reads only sites and files that person can already access, sends first invitations from their own Outlook mailbox (`/me/sendMail`), and writes completed signed copies back to SharePoint when the dashboard syncs.
 2. **Outside Your Tenant (Signing Bridge + Zero-Sign-In Signing Portal):** Acts as a short-lived, encrypted courier. It holds zero SharePoint or Microsoft Graph permissions and zero access to your tenant. External clients authenticate against single-use 256-bit links, 6-digit email OTPs, optional Access Codes, and optional WebAuthn Passkeys on `https://sign.sendandsign.com.au`.
@@ -101,12 +101,12 @@ Send & Sign avoids both risks using a **two-tier architecture**:
 
 | Location | What Lives Here | Access Control |
 |---|---|---|
-| **Your SharePoint Online Tenant** | Original contracts, `_Signed.pdf` / `_Signed.html` copies, `SendAndSignTracking` list (status, SHA-256 hashes, RFC 8785 audit trail, `BridgeEnvelopeId`, hashed token pointers), `SendAndSignSettings` (branding/hub config), and admin-exported archive ledgers. | Controlled strictly by your Microsoft 365 Entra ID and SharePoint permissions. Send & Sign's bridge has **zero** access. |
+| **Your SharePoint Online Tenant** | Original contracts, `_Signed.pdf` / `_Signed.html` copies, `SendAndSignTracking` list (status, SHA-256 hashes, RFC 8785 audit trail, `BridgeEnvelopeId`, hashed token pointers), `SendAndSignSettings` (branding/hub config), and admin-exported archive ledgers. | Controlled strictly by your Microsoft 365 Entra ID and SharePoint permissions. Send and Sign's bridge has **zero** access. |
 | **Signing Bridge (`bridge.sendandsign.com.au`)** | Temporary AES-256-GCM encrypted envelope copy during signing (`0h` original purge after save-back; `7d` signed copy; `90d` metadata; `12m` safeguard for unsaved signed copies). Currently hosted on a **Hostinger VPS in Jakarta, Indonesia** (custom dedicated Australian Azure hosting is available on Custom plans). | Isolated per Entra Tenant ID (`tid`); every API call requires a verified RS256 Microsoft Entra JWT. |
 
 ---
 
-## What Send & Sign Does Not Do Today (Plain Boundaries)
+## What Send and Sign Does Not Do Today (Plain Boundaries)
 
 To keep evaluations transparent, note these boundaries of the live product:
 
@@ -185,7 +185,7 @@ You never need to manually create an Azure App Registration or copy your Tenant 
 2. Create or edit a modern SharePoint page (**+ New → Page → Blank**), click **`+`**, search for **`Send and Sign`** (under **Advanced**), and add **`Send and Sign — Home`** (or **`SendAndSign`** if configuring a single all-in-one / Teams page).
 3. Click **Publish**.
 
-The first time a **Site Administrator / Site Owner** views the published page, Send & Sign automatically creates three native assets inside that site—no PowerShell required:
+The first time a **Site Administrator / Site Owner** views the published page, Send and Sign automatically creates three native assets inside that site—no PowerShell required:
 - **`SendAndSignTracking`** (SharePoint List) — workflow state, recipients, SHA-256 document hashes, origin pointers, and RFC 8785 audit trails.
 - **`SendAndSignSettings`** (SharePoint List) — branding profiles, filenames, timezone defaults, and page navigation links.
 - **`SendAndSign_Archive`** (Document Library Folder) — default destination for admin audit archive ledgers.
@@ -199,7 +199,7 @@ The first time a **Site Administrator / Site Owner** views the published page, S
 Confirm Microsoft Graph email dispatch, external OTP verification, sealing, and same-folder SharePoint save-back in under a minute:
 
 1. On **Send and Sign — Home** (or the empty Dashboard), click **Send 60-second test contract to myself** (or **Send 60-Second Test Contract to Myself**).
-   - Send & Sign creates a 1-page `SendAndSign_Test_Contract.pdf` inside your site's default Documents library and emails a single-use signing link to your own Microsoft 365 address.
+   - Send and Sign creates a 1-page `SendAndSign_Test_Contract.pdf` inside your site's default Documents library and emails a single-use signing link to your own Microsoft 365 address.
 2. Open the email in Outlook, click the link to open `https://sign.sendandsign.com.au`, request and enter the **6-digit Email OTP**, read the document, accept consent, draw or type a signature, and click **Sign and Complete Document**.
 3. Return to your SharePoint **Dashboard** and wait up to 30 seconds (or click **Refresh**):
    - The envelope status flips to **Signed**.
@@ -238,7 +238,7 @@ This tutorial walks through sending your first contract from SharePoint—from p
 2. In **Step 1 (Choose document)**, browse your SharePoint **Site**, **Document Library**, and **Folder** using the breadcrumb picker.
    - You only see sites and folders you already have SharePoint permission to access.
 3. Select a **`.pdf`** file (up to ~18 MB) or a **`.docx`** Word file:
-   - **If you pick a `.docx` file:** Click **Convert to PDF**. Send & Sign converts it in an isolated container and saves the new `.pdf` beside your `.docx` without overwriting anything—review and select that `.pdf` to continue.
+   - **If you pick a `.docx` file:** Click **Convert to PDF**. Send and Sign converts it in an isolated container and saves the new `.pdf` beside your `.docx` without overwriting anything—review and select that `.pdf` to continue.
 4. Click **Next**.
 
 > [!NOTE]
@@ -263,8 +263,8 @@ This tutorial walks through sending your first contract from SharePoint—from p
 
 1. Review the **Envelope Summary** on the right-hand panel.
 2. Click **Send for Signature**.
-3. Send & Sign registers the encrypted envelope on the Signing Bridge and sends the invitation email directly from **your own Microsoft 365 Outlook mailbox** (so your client sees an email from a colleague they know, complete with your Outlook signature).
-   - *(In Sequential routing, only the first signer is emailed now; Send & Sign emails later signers automatically when their turn starts.)*
+3. Send and Sign registers the encrypted envelope on the Signing Bridge and sends the invitation email directly from **your own Microsoft 365 Outlook mailbox** (so your client sees an email from a colleague they know, complete with your Outlook signature).
+   - *(In Sequential routing, only the first signer is emailed now; Send and Sign emails later signers automatically when their turn starts.)*
 
 **Expected result:** You see a dispatch confirmation card with a shortcut straight to the **Dashboard**.
 
@@ -276,11 +276,11 @@ This tutorial walks through sending your first contract from SharePoint—from p
 2. Watch your envelope move from **Awaiting signature** → **Signed** (you can also click any row to inspect the **Audit Trail**, send a manual **Reminder**, **Edit** an unsigned recipient, or **Revoke** the link).
 3. Once all signers complete signing:
    - You and every signer receive a completion email with the signed PDF attached (when ≤ 10 MiB; larger PDFs and HTML proposals provide a 7-day download link).
-   - When your SharePoint Dashboard next syncs, Send & Sign verifies the file's `SignedSha256` fingerprint and saves **`{OriginalName}_Signed.pdf`** into the **exact same SharePoint folder** next to your untouched original.
+   - When your SharePoint Dashboard next syncs, Send and Sign verifies the file's `SignedSha256` fingerprint and saves **`{OriginalName}_Signed.pdf`** into the **exact same SharePoint folder** next to your untouched original.
    - Click **Open folder** on the Dashboard row to jump straight to both files in SharePoint.
 
 > [!TIP]
-> **Already signed this document before?** Send & Sign never overwrites earlier signed copies—a second execution of the same contract is automatically saved as `{OriginalName}_Signed (2).pdf`.
+> **Already signed this document before?** Send and Sign never overwrites earlier signed copies—a second execution of the same contract is automatically saved as `{OriginalName}_Signed (2).pdf`.
 
 ---
 
@@ -295,7 +295,7 @@ This tutorial walks through sending your first contract from SharePoint—from p
 
 # Supported Documents & Scope Boundaries
 
-Send & Sign is built exclusively for **everyday simple commercial contracts under Australian law** (*Electronic Transactions Act 1999 (Cth)* s 10 and matching state/territory Electronic Transactions Acts across `Cth`, `NSW`, `VIC`, `QLD`, `SA`, `WA`, `TAS`, `ACT`, and `NT`).
+Send and Sign is built exclusively for **everyday simple commercial contracts under Australian law** (*Electronic Transactions Act 1999 (Cth)* s 10 and matching state/territory Electronic Transactions Acts across `Cth`, `NSW`, `VIC`, `QLD`, `SA`, `WA`, `TAS`, `ACT`, and `NT`).
 
 > [!NOTE]
 > *General information only, not legal advice.* Always confirm with qualified Australian legal counsel before adopting electronic execution for regulated, high-value, or statutorily prescribed instruments.
@@ -304,7 +304,7 @@ Send & Sign is built exclusively for **everyday simple commercial contracts unde
 
 ## 1. Legal & Document Scope (Australian Simple Contracts Only)
 
-| Suitable for Send & Sign | **NOT** Supported in Send & Sign (Do Not Send) |
+| Suitable for Send and Sign | **NOT** Supported in Send and Sign (Do Not Send) |
 |---|---|
 | Commercial quotes, proposals, and statements of work (SOWs) | **Deeds** (including company deeds under *Corporations Act 2001* s 127 or state deed execution rules) |
 | Master Service Agreements (MSAs) & client engagement letters | **Witnessed documents** (any instrument requiring an attesting witness) |
@@ -315,18 +315,18 @@ Send & Sign is built exclusively for **everyday simple commercial contracts unde
 
 ### How the Pre-Send Compliance Scanner Helps
 
-Before you dispatch an envelope, Send & Sign scans the **file name, document title, and interactive HTML proposal fields** (never sending your document to an external AI for scanning):
+Before you dispatch an envelope, Send and Sign scans the **file name, document title, and interactive HTML proposal fields** (never sending your document to an external AI for scanning):
 - If words such as **`deed`**, **`statutory declaration`**, **`affidavit`**, **`power of attorney`**, or **`witness`** are detected, the wizard pauses and asks you to confirm that the document is an Australian simple contract and does not legally require deed execution or witnessing.
-- If **`personal guarantee`** or **`guarantor`** is detected, Send & Sign recommends enabling an **`$0` Out-of-Band Access Code** for stronger identity assurance.
+- If **`personal guarantee`** or **`guarantor`** is detected, Send and Sign recommends enabling an **`$0` Out-of-Band Access Code** for stronger identity assurance.
 
 > [!WARNING]
-> **Guarantees & high-risk commercial agreements:** While simple guarantees may be executed electronically depending on structure, never send an instrument structured as a **Deed** or requiring a physical/audio-visual witness through Send & Sign.
+> **Guarantees & high-risk commercial agreements:** While simple guarantees may be executed electronically depending on structure, never send an instrument structured as a **Deed** or requiring a physical/audio-visual witness through Send and Sign.
 
 ---
 
 ## 2. Supported File Formats
 
-| Format | Status | How Send & Sign Handles It | Plan Availability |
+| Format | Status | How Send and Sign Handles It | Plan Availability |
 |---|---|---|---|
 | **PDF (`.pdf`)** | **Supported natively** | Verified via `%PDF-` magic-header check and fingerprinted (`OriginalSha256`) before leaving your browser. Up to **~18 MB** raw PDF (`25 MiB` JSON limit). Already-signed/certified PDFs are refused to prevent broken signatures. | **All plans** (Free through Custom) |
 | **Word (`.docx`)** | **Supported via built-in conversion** | Converted to PDF inside an isolated, air-gapped LibreOffice container (blocks VBA macros, password-protected files, external links, and zip bombs). The converted `.pdf` is saved beside your `.docx` in SharePoint (`overwrite=false`) for your preview before sending. | **All plans** (Free through Custom) |
@@ -348,7 +348,7 @@ Alongside your primary document for signature, senders can attach read-only refe
 
 - **Send a compliant contract:** [Send Your First Document](/docs/getting-started/send-your-first-document)
 - **Understand the legal framework:** Read [Australian Electronic Signature Law (ETA 1999 s 10)](/docs/security-and-compliance/australian-eta-1999-compliance)
-- **Install Send & Sign in SharePoint:** [5-Minute Admin Quick-Start](/docs/getting-started/quick-start-for-admins)
+- **Install Send and Sign in SharePoint:** [5-Minute Admin Quick-Start](/docs/getting-started/quick-start-for-admins)
 
 ---
 
@@ -356,7 +356,7 @@ Alongside your primary document for signature, senders can attach read-only refe
 
 # Plans, 14-Day Trial & Fair Use
 
-Send & Sign uses **flat per-organisation pricing per Microsoft Entra tenant** with **unlimited Microsoft 365 users**. Every paid plan removes per-envelope fees (`$0` per envelope), and **Custom Branding, 6-digit Email OTP, `$0` Out-of-Band Access Codes, and WebAuthn Passkeys are included on every plan—including Free**.
+Send and Sign uses **flat per-organisation pricing per Microsoft Entra tenant** with **unlimited Microsoft 365 users**. Every paid plan removes per-envelope fees (`$0` per envelope), and **Custom Branding, 6-digit Email OTP, `$0` Out-of-Band Access Codes, and WebAuthn Passkeys are included on every plan—including Free**.
 
 > [!NOTE]
 > All prices below are in **Australian Dollars (AUD)** and include **10% AU GST**. Annual billing gives **2 months free** (10 months' price for 12 months).
@@ -402,7 +402,7 @@ To protect transactional email deliverability and service stability across tenan
 
 ## 4. Grace Periods & Read-Only Protection
 
-Send & Sign never cuts off signed or in-flight contracts abruptly:
+Send and Sign never cuts off signed or in-flight contracts abruptly:
 
 | Billing State | Duration | What Staff Can Do | What External Signers Can Do |
 |---|---|---|---|
@@ -423,7 +423,7 @@ Send & Sign never cuts off signed or in-flight contracts abruptly:
 
 # Entra Admin Consent & the 4 Delegated Permissions
 
-Send & Sign connects to your Microsoft 365 tenant using **Microsoft Entra ID admin consent** and **4 user-delegated scopes**. There is no custom Azure app registration to build, and our external Signing Bridge receives **zero SharePoint or Microsoft Graph permissions**.
+Send and Sign connects to your Microsoft 365 tenant using **Microsoft Entra ID admin consent** and **4 user-delegated scopes**. There is no custom Azure app registration to build, and our external Signing Bridge receives **zero SharePoint or Microsoft Graph permissions**.
 
 > [!IMPORTANT]
 > **Order matters:** Complete **Entra Admin Consent** (Global Administrator) **before** approving API access in the SharePoint Admin Center. Otherwise SharePoint displays *"The requested permission isn't valid"* on `esign-api / Envelope.ReadWrite`.
@@ -449,7 +449,7 @@ Send & Sign connects to your Microsoft 365 tenant using **Microsoft Entra ID adm
 
 When you deploy `spfx-send-and-sign.sppkg` (`v2.2.6.0`) to your App Catalog, SharePoint surfaces the exact **4 delegated permissions** declared in `package-solution.json`:
 
-| API & Scope | Type | Why Send & Sign Needs It | What It Allows | What It CANNOT Do |
+| API & Scope | Type | Why Send and Sign Needs It | What It Allows | What It CANNOT Do |
 |---|---|---|---|---|
 | **Microsoft Graph — `User.Read`** | Delegated | Identifies the signed-in sender (`displayName`, `jobTitle`, `mail`, `businessPhones`) for audit records and native Outlook signatures. | Reads the signed-in user's own M365 profile. | Cannot read other users' profiles, mailboxes, passwords, or directory objects. |
 | **Microsoft Graph — `Mail.Send`** | Delegated | Dispatches initial signing invitations and manual reminder emails from the sender's own M365 mailbox (`/me/sendMail`). | Sends emails as the signed-in user (visible in their **Sent Items**). | Cannot read the user's inbox, read other people's email, or send background email without user action. |
@@ -463,7 +463,7 @@ When you deploy `spfx-send-and-sign.sppkg` (`v2.2.6.0`) to your App Catalog, Sha
 
 ## How We Mitigate the SPFx "Shared Principal" Risk
 
-In SharePoint Online, all approved SPFx API permissions are granted to Microsoft's tenant-wide *SharePoint Online Client Extensibility Web Application Principal*, meaning another SPFx package in the same tenant could call scopes approved for that principal. Send & Sign minimises this exposure by design:
+In SharePoint Online, all approved SPFx API permissions are granted to Microsoft's tenant-wide *SharePoint Online Client Extensibility Web Application Principal*, meaning another SPFx package in the same tenant could call scopes approved for that principal. Send and Sign minimises this exposure by design:
 
 1. **Zero Broad Graph Write Scopes:** We never request `Sites.ReadWrite.All`, `Files.ReadWrite.All`, `Mail.Read`, or `Directory.Read.All`.
 2. **Strict Tenant Isolation on `esign-api`:** The Signing Bridge verifies every JWT's `aud`, `iss`↔`tid` match, delegated `scp=Envelope.ReadWrite` (rejecting app-only tokens), and tenant allow-status. Another web part in your tenant can never reach another organisation's envelopes—or reach into your SharePoint.
@@ -491,7 +491,7 @@ In SharePoint Online, all approved SPFx API permissions are granted to Microsoft
 
 # Deploy `spfx-send-and-sign.sppkg` to Your App Catalog
 
-Send & Sign ships as a single standard SharePoint Framework (`SPFx 1.24.1`) solution package containing **all 6 web parts**. Everything runs client-side inside the browser with `includeClientSideAssets: true`—zero server-side `.dll`s, zero external script CDNs, and zero farm impact.
+Send and Sign ships as a single standard SharePoint Framework (`SPFx 1.24.1`) solution package containing **all 6 web parts**. Everything runs client-side inside the browser with `includeClientSideAssets: true`—zero server-side `.dll`s, zero external script CDNs, and zero farm impact.
 
 ---
 
@@ -563,7 +563,7 @@ Invoke-WebRequest -Uri "https://sign.sendandsign.com.au/downloads/spfx-send-and-
 # Uploads, publishes, and makes available tenant-wide (matches GUI "Enable and add to all sites")
 Add-PnPApp -Path $pkgPath -Scope Tenant -Publish -SkipFeatureDeployment -Overwrite
 
-# Approves the 4 documented Send & Sign delegated scopes only
+# Approves the 4 documented Send and Sign delegated scopes only
 $pending = Get-PnPTenantServicePrincipalPermissionRequests
 $wanted = @("User.Read", "Mail.Send", "Sites.Read.All", "Envelope.ReadWrite")
 foreach ($req in $pending) {
@@ -668,17 +668,17 @@ The first time a **Site Administrator / Site Owner** opens any Send and Sign web
 
 # Central Hub Site & Microsoft Teams Integration
 
-Organisations frequently work across multiple SharePoint sites (Sales, HR, Operations) as well as **Microsoft Teams**. Without a shared tracking hub, Teams personal apps default to the tenant root site while individual department sites look at separate lists. Send & Sign solves this with **one Central Hub master tracking list**.
+Organisations frequently work across multiple SharePoint sites (Sales, HR, Operations) as well as **Microsoft Teams**. Without a shared tracking hub, Teams personal apps default to the tenant root site while individual department sites look at separate lists. Send and Sign solves this with **one Central Hub master tracking list**.
 
 ---
 
 ## 1. How Tracking Site Resolution Works
 
-Every Send & Sign web part automatically resolves which SharePoint site holds your master **`SendAndSignTracking`** list in this priority order:
+Every Send and Sign web part automatically resolves which SharePoint site holds your master **`SendAndSignTracking`** list in this priority order:
 
 1. **Web Part Property Pane (`Central Tracking Site URL`):** Explicit per-web-part override—useful only when you intentionally want to isolate a specific department or confidential site.
-2. **Tenant Central Hub pinned on the Signing Bridge (and tenant storage entity):** Set automatically when the first Site Administrator provisions Send & Sign, or updated manually by an Admin via **Set current site as Central Hub**.
-3. **SharePoint Search Auto-Discovery:** If you add Send & Sign to a second or third site (or open it inside Microsoft Teams) without a local `SendAndSignTracking` list, it searches your tenant for the existing master `SendAndSignTracking` list and links to it automatically instead of creating duplicates.
+2. **Tenant Central Hub pinned on the Signing Bridge (and tenant storage entity):** Set automatically when the first Site Administrator provisions Send and Sign, or updated manually by an Admin via **Set current site as Central Hub**.
+3. **SharePoint Search Auto-Discovery:** If you add Send and Sign to a second or third site (or open it inside Microsoft Teams) without a local `SendAndSignTracking` list, it searches your tenant for the existing master `SendAndSignTracking` list and links to it automatically instead of creating duplicates.
 4. **Current SharePoint Site:** Used only when no Central Hub exists anywhere in the tenant yet.
 
 ---
@@ -695,7 +695,7 @@ Every Send & Sign web part automatically resolves which SharePoint site holds yo
 
 ---
 
-## 3. Add Send & Sign to Microsoft Teams
+## 3. Add Send and Sign to Microsoft Teams
 
 Because **`spfx-send-and-sign.sppkg`** includes the all-in-one **`SendAndSign`** web part configured for `TeamsPersonalApp` and `TeamsTab`, staff can track and send envelopes right inside Teams:
 
@@ -725,7 +725,7 @@ If Legal or Executive HR needs a completely separate tracking list that does not
 ## Next Steps
 
 - **Lock down row visibility & archive closed envelopes:** [Admin Audit Archiving & Item-Level Confidentiality](/docs/admin/audit-archiving-and-permissions)
-- **Use Send & Sign on iOS, Android & Teams:** [Using Send & Sign in Microsoft Teams & SharePoint Mobile](/docs/user-guide/sharepoint-mobile-and-teams)
+- **Use Send and Sign on iOS, Android & Teams:** [Using Send and Sign in Microsoft Teams & SharePoint Mobile](/docs/user-guide/sharepoint-mobile-and-teams)
 
 ---
 
@@ -769,7 +769,7 @@ Over time, completed and closed rows (`Signed`, `Declined`, `Revoked`, `Expired`
 
 ### What Happens When You Archive
 
-- Send & Sign packages the selected records—including document hashes (`OriginalSha256`, `SignedSha256`), recipient records, timestamps, and full `AuditLogJson` chains—into a JSON ledger sealed with a full-manifest SHA-256 digest:  
+- Send and Sign packages the selected records—including document hashes (`OriginalSha256`, `SignedSha256`), recipient records, timestamps, and full `AuditLogJson` chains—into a JSON ledger sealed with a full-manifest SHA-256 digest:  
   `SendAndSign_AuditArchive_YYYY-MM-DD_<hash8>.json`
 - The JSON ledger is uploaded directly into your chosen **Central SharePoint Archive Folder** (never downloaded to an employee's local browser).
 - The archived list items move from the active Dashboard view into the **Archived** filter tab so active lists stay fast and clean.
@@ -839,7 +839,7 @@ If you see **`ADMIN_ROLE_REQUIRED`** when clicking **Activate key** or opening S
 
 1. **Confirm your Microsoft 365 role:** You must hold **Global Administrator** (`62e90394-69f5-4237-9190-012177145e10`) or **SharePoint Administrator** (`f28a1f50-f6e7-4571-818b-6a12f2af6b6c`). Standard Site Owners who are not tenant-level SharePoint/Global Admins cannot activate tenant licences.
 2. **Refresh your Entra session:** If your role was assigned *after* you signed in to SharePoint, sign completely out of Microsoft 365 and sign back in so your browser fetches an updated access token containing your `DirectoryRole` (`wids`) claim.
-3. **Check `DirectoryRole` claims on `esign-api`:** If you manage your own Entra enterprise app token configuration, confirm `groupMembershipClaims` includes `DirectoryRole` (configured automatically on Send & Sign's multi-tenant `esign-api` registration).
+3. **Check `DirectoryRole` claims on `esign-api`:** If you manage your own Entra enterprise app token configuration, confirm `groupMembershipClaims` includes `DirectoryRole` (configured automatically on Send and Sign's multi-tenant `esign-api` registration).
 
 ---
 
@@ -854,7 +854,7 @@ If you see **`ADMIN_ROLE_REQUIRED`** when clicking **Activate key** or opening S
 
 # Updating & Cleanly Uninstalling
 
-Send & Sign upgrades and uninstalls cleanly through your standard SharePoint App Catalog. Every solution ID and web part GUID stays constant across releases, so upgrading never breaks existing pages or tracking lists.
+Send and Sign upgrades and uninstalls cleanly through your standard SharePoint App Catalog. Every solution ID and web part GUID stays constant across releases, so upgrading never breaks existing pages or tracking lists.
 
 ---
 
@@ -885,9 +885,9 @@ Send & Sign upgrades and uninstalls cleanly through your standard SharePoint App
 
 ---
 
-## 3. Cleanly Uninstall Send & Sign
+## 3. Cleanly Uninstall Send and Sign
 
-If your organisation ever decides to remove Send & Sign:
+If your organisation ever decides to remove Send and Sign:
 
 1. Open **SharePoint Admin Center → More features → Apps → Open → Manage apps**.
 2. Select **`spfx-send-and-sign-client-side-solution`**.
@@ -915,7 +915,7 @@ Removing the `.sppkg` package halts the client-side web parts immediately, while
 
 # Selecting Documents, Word Conversion & Attachments
 
-Send & Sign uses a dedicated 2-step **New Document** workspace (`Send-and-Sign-New-Envelope.aspx`, or the **+ New envelope** wizard) so staff never have to download files to their computer before sending.
+Send and Sign uses a dedicated 2-step **New Document** workspace (`Send-and-Sign-New-Envelope.aspx`, or the **+ New envelope** wizard) so staff never have to download files to their computer before sending.
 
 ---
 
@@ -933,9 +933,9 @@ Send & Sign uses a dedicated 2-step **New Document** workspace (`Send-and-Sign-N
 
 | Selected File | What Happens in Step 1 |
 |---|---|
-| **PDF (`.pdf`)** | Send & Sign checks the `%PDF-` magic header, rejects already-signed PDFs (so prior signatures aren't corrupted), computes `OriginalSha256` in your browser, and enables **Next**. Maximum raw PDF size: **~18 MB** (`25 MiB` bridge JSON payload cap). |
-| **Interactive HTML (`.html`, `.htm`)** | Available on **Tier 1+**. Send & Sign strips any active scripts, checks interactive `data-ss-*` option fields, and prepares the proposal for sandboxed signing. *(Free tier shows a lock badge prompting upgrade.)* |
-| **Word (`.docx`)** | Click **Convert to PDF**. Send & Sign sends the `.docx` to our **isolated, air-gapped LibreOffice converter** (`document-converter/`), blocks VBA macros, password-protected files, external relationships, and zip bombs, and saves the new `.pdf` **right beside your `.docx` in SharePoint without overwriting** (`overwrite=false`). Review the converted PDF, then continue to Step 2. |
+| **PDF (`.pdf`)** | Send and Sign checks the `%PDF-` magic header, rejects already-signed PDFs (so prior signatures aren't corrupted), computes `OriginalSha256` in your browser, and enables **Next**. Maximum raw PDF size: **~18 MB** (`25 MiB` bridge JSON payload cap). |
+| **Interactive HTML (`.html`, `.htm`)** | Available on **Tier 1+**. Send and Sign strips any active scripts, checks interactive `data-ss-*` option fields, and prepares the proposal for sandboxed signing. *(Free tier shows a lock badge prompting upgrade.)* |
+| **Word (`.docx`)** | Click **Convert to PDF**. Send and Sign sends the `.docx` to our **isolated, air-gapped LibreOffice converter** (`document-converter/`), blocks VBA macros, password-protected files, external relationships, and zip bombs, and saves the new `.pdf` **right beside your `.docx` in SharePoint without overwriting** (`overwrite=false`). Review the converted PDF, then continue to Step 2. |
 | **Excel, PowerPoint, or macro files (`.xlsx`, `.pptx`, `.docm`, `.xlsm`, `.doc`)** | Blocked from direct signing with a clear **"Save as PDF first"** prompt. Export to `.pdf` inside Office or SharePoint, then select the `.pdf`. |
 
 > [!TIP]
@@ -945,9 +945,9 @@ Send & Sign uses a dedicated 2-step **New Document** workspace (`Send-and-Sign-N
 
 ## 3. Pre-Send Australian Compliance Scanner
 
-Before leaving Step 1, Send & Sign automatically inspects the **file name, document title, and interactive HTML proposal fields** (never sending binary PDF content to an AI):
-- If terms such as **`deed`**, **`statutory declaration`**, **`affidavit`**, **`power of attorney`**, or **`witness`** appear, an inline notice reminds you that Send & Sign supports **Australian simple contracts only** and requires your acknowledgement before proceeding.
-- If **`personal guarantee`** or **`guarantor`** is detected, Send & Sign recommends turning on an **`$0` Out-of-Band Access Code** in Step 2.
+Before leaving Step 1, Send and Sign automatically inspects the **file name, document title, and interactive HTML proposal fields** (never sending binary PDF content to an AI):
+- If terms such as **`deed`**, **`statutory declaration`**, **`affidavit`**, **`power of attorney`**, or **`witness`** appear, an inline notice reminds you that Send and Sign supports **Australian simple contracts only** and requires your acknowledgement before proceeding.
+- If **`personal guarantee`** or **`guarantor`** is detected, Send and Sign recommends turning on an **`$0` Out-of-Band Access Code** in Step 2.
 
 ---
 
@@ -1049,11 +1049,11 @@ Every plan—including **Free**—includes an optional **Out-of-Band Access Code
 
 1. In Step 2, turn on **Require Out-of-Band Access Code**.
 2. Type your own code or click **Generate** to create a random code.
-   - Send & Sign checks any optional **hint** you enter to warn you if the code itself accidentally appears inside the hint.
+   - Send and Sign checks any optional **hint** you enter to warn you if the code itself accidentally appears inside the hint.
 3. Click **Copy message** to copy a ready-to-send template for **Microsoft Teams**, **SMS**, or **WhatsApp**.
 
 > [!WARNING]
-> **Never email the Access Code in the same thread:** Always send the Access Code through a separate channel (SMS, phone call, WhatsApp, or Teams). Send & Sign stores only a `scrypt` hash of the code—and even if a returning signer uses a **Passkey**, they are **never** allowed to skip a required Access Code.
+> **Never email the Access Code in the same thread:** Always send the Access Code through a separate channel (SMS, phone call, WhatsApp, or Teams). Send and Sign stores only a `scrypt` hash of the code—and even if a returning signer uses a **Passkey**, they are **never** allowed to skip a required Access Code.
 
 ---
 
@@ -1075,7 +1075,7 @@ How automated reminders behave:
 
 Need to nudge someone right now?
 1. Open **Envelope Dashboard**, open the envelope's **`...` (Actions)** menu, and click **Send Reminder**.
-2. Send & Sign asks the Signing Bridge to rotate fresh per-recipient links for active pending signers, then dispatches updated invitation emails straight from your Microsoft 365 Outlook mailbox (`/me/sendMail`).
+2. Send and Sign asks the Signing Bridge to rotate fresh per-recipient links for active pending signers, then dispatches updated invitation emails straight from your Microsoft 365 Outlook mailbox (`/me/sendMail`).
 
 ---
 
@@ -1090,7 +1090,7 @@ In Step 2, select when uncompleted signing links expire—between **`7` and `90`
 
 ## 4. Choosing an Australian State/Territory Timezone
 
-To avoid international `MM/DD/YYYY` confusion, Send & Sign formats every human-readable date as **`DD/MM/YYYY`** (`day/month/year`) and labels every signature stamp, reminder deadline, and certificate timestamp in your chosen Australian zone alongside **UTC**.
+To avoid international `MM/DD/YYYY` confusion, Send and Sign formats every human-readable date as **`DD/MM/YYYY`** (`day/month/year`) and labels every signature stamp, reminder deadline, and certificate timestamp in your chosen Australian zone alongside **UTC**.
 
 Supported allow-listed timezones (`Admin / Branding default` or per-envelope override in Step 2):
 
@@ -1136,7 +1136,7 @@ Below the KPI cards, use the **Active / Archived** pivot tabs, status filters, a
 
 ## 2. How Dashboard Sync & Same-Folder Save-Back Work
 
-Because Send & Sign grants **zero SharePoint permissions** to the external Signing Bridge, **your signed-in SharePoint web part performs the save-back when the Dashboard syncs**:
+Because Send and Sign grants **zero SharePoint permissions** to the external Signing Bridge, **your signed-in SharePoint web part performs the save-back when the Dashboard syncs**:
 
 1. **Quiet `30-second` Polling:** While the Dashboard is open (with **Auto-refresh** on), it quietly checks the Signing Bridge every 30 seconds (or immediately when you click **Refresh**).
 2. **Full-History Pagination (`v2.9.5+`):** The Dashboard loads tracking rows across SharePoint pages (`$top=200` up to `2,000` rows) and merges any older unfinished rows (`Sent`, `Viewed`, `ReminderSent`, `SealFailed`, `WritebackFailed`), so older contracts never get stuck behind newer activity.
@@ -1146,7 +1146,7 @@ Because Send & Sign grants **zero SharePoint permissions** to the external Signi
    - Strict origin-site containment (`assertSafeWriteBackTarget` blocks cross-host URLs or path traversal).
 4. **Non-Overwriting Upload (`overwrite=false`):**
    - Saves `{OriginalName}_Signed.pdf` or `{OriginalName}_Signed.html` *(or your configured custom filename pattern)* directly into the **exact same SharePoint folder** as the original file, leaving the original untouched.
-   - **Never overwrites an earlier signed record:** If a different signed file with that name already exists in the folder, Send & Sign numbers the new copy (`_Signed (2).pdf`, `_Signed (3).pdf`). If an identical byte-for-byte file is already there (for instance, after a retry), it reuses that copy cleanly.
+   - **Never overwrites an earlier signed record:** If a different signed file with that name already exists in the folder, Send and Sign numbers the new copy (`_Signed (2).pdf`, `_Signed (3).pdf`). If an identical byte-for-byte file is already there (for instance, after a retry), it reuses that copy cleanly.
 5. **Confirmed Original Deletion:** Once SharePoint save-back succeeds, the web part notifies the Signing Bridge (`POST /api/envelopes/:id/written-back`), triggering **immediate deletion of the original file** from the bridge.
 
 > [!NOTE]
@@ -1179,7 +1179,7 @@ If an envelope appears under **Needs attention**:
 
 # Edit In-Flight Envelopes & 90-Day Revise & Re-Issue
 
-Spotted a typo in a client's email address after hitting send, or need to update a clause after a client declined? Send & Sign gives you four clean actions from the Dashboard's **`...` (Actions)** menu—without breaking audit integrity.
+Spotted a typo in a client's email address after hitting send, or need to update a clause after a client declined? Send and Sign gives you four clean actions from the Dashboard's **`...` (Actions)** menu—without breaking audit integrity.
 
 ---
 
@@ -1201,10 +1201,10 @@ Use **Edit Envelope** when nobody has signed the changed recipient/document yet:
 1. Open **Envelope Dashboard**, click **`...`** on an active row, and choose **Edit Envelope**.
 2. **To fix or replace an unsigned recipient:**
    - Update their **Name** or **Email** (or reissue a clean single link).
-   - Send & Sign supersedes their old link and resets identity verification checks (while keeping any required Out-of-Band Access Code), appending a masked `RecipientChanged` audit event.
+   - Send and Sign supersedes their old link and resets identity verification checks (while keeping any required Out-of-Band Access Code), appending a masked `RecipientChanged` audit event.
 3. **To replace the PDF/HTML document:**
    - Available only while **zero recipients have signed**.
-   - Upload the updated PDF/HTML; Send & Sign records `DocumentReplaced` in the audit trail.
+   - Upload the updated PDF/HTML; Send and Sign records `DocumentReplaced` in the audit trail.
 
 ---
 
@@ -1213,7 +1213,7 @@ Use **Edit Envelope** when nobody has signed the changed recipient/document yet:
 Once an envelope is **Signed**, **Declined**, **Revoked**, or **Expired**, its sealed history and audit chain are immutable. To send a revised version without re-typing 10 recipients:
 
 1. Open **Envelope Dashboard**, click **`...`** on any envelope, and choose **Revise & re-issue**.
-2. Send & Sign opens **New Document** (`Send-and-Sign-New-Envelope.aspx?reissueEnvelopeId=...`) automatically pre-filled with:
+2. Send and Sign opens **New Document** (`Send-and-Sign-New-Envelope.aspx?reissueEnvelopeId=...`) automatically pre-filled with:
    - Recipients, roles (`Signer` / `Approver` / `CC`), and routing order (`Parallel` / `Sequential`);
    - Access Code flag, reminder cadence, expiry days, and Australian timezone; and
    - Signature placement coordinates (where applicable).
@@ -1263,14 +1263,14 @@ Every envelope tracked inside your **`SendAndSignTracking`** list carries an imm
 For interactive HTML proposals (`Tier 1+`), the sealed `{OriginalName}_Signed.html` file saved back to SharePoint embeds both the locked contract body (`#sendandsign-sealed-body`) and the full evidence chain (`#sendandsign-evidence-pack`). You can verify that nobody has altered even a single character or dollar figure after signing:
 
 1. In the Dashboard row (or inside the **Audit Trail** drawer) for a signed HTML proposal, click **Verify HTML Integrity**.
-2. Send & Sign reads the `_Signed.html` file directly from your SharePoint folder, recomputes the SHA-256 hash over `#sendandsign-sealed-body`, and validates the embedded **RFC 8785 Evidence Pack** hash chain.
+2. Send and Sign reads the `_Signed.html` file directly from your SharePoint folder, recomputes the SHA-256 hash over `#sendandsign-sealed-body`, and validates the embedded **RFC 8785 Evidence Pack** hash chain.
 3. A **Verified** badge confirms the document matches its original sealed state byte for byte *(or alerts you immediately if the file was modified after sealing)*.
 
 ---
 
 ## 3. Handling "Unsaved Signed Copy" Reminder Emails
 
-Because Send & Sign never holds SharePoint write permissions on the external Signing Bridge, `_Signed.pdf` / `_Signed.html` saves back when a staff member with Edit/Contribute folder access opens or refreshes the Dashboard.
+Because Send and Sign never holds SharePoint write permissions on the external Signing Bridge, `_Signed.pdf` / `_Signed.html` saves back when a staff member with Edit/Contribute folder access opens or refreshes the Dashboard.
 
 If a contract is signed while nobody opens the Dashboard for several days:
 - The Signing Bridge keeps the unsaved signed copy safe for **up to 12 months** (exempt from the normal 90-day purge).
@@ -1286,15 +1286,15 @@ If a contract is signed while nobody opens the Dashboard for several days:
 
 ---
 
-<!-- URL: https://sendandsign.com.au/docs/user-guide/sharepoint-mobile-and-teams | Title: Using Send & Sign in Microsoft Teams & SharePoint Mobile | Verified: 2026-12-06 -->
+<!-- URL: https://sendandsign.com.au/docs/user-guide/sharepoint-mobile-and-teams | Title: Using Send and Sign in Microsoft Teams & SharePoint Mobile | Verified: 2026-12-06 -->
 
-# Using Send & Sign in Microsoft Teams & SharePoint Mobile
+# Using Send and Sign in Microsoft Teams & SharePoint Mobile
 
 Your team does not have to be at a desktop browser in SharePoint to send a contract or chase a signature. The same **`spfx-send-and-sign.sppkg`** package works natively in **Microsoft Teams** and the **SharePoint Mobile App (`iOS` and `Android`)** with zero extra downloads.
 
 ---
 
-## 1. Using Send & Sign Inside Microsoft Teams
+## 1. Using Send and Sign Inside Microsoft Teams
 
 Once your SharePoint Administrator has clicked **Sync to Teams** in the SharePoint App Catalog (see [Central Hub Site & Microsoft Teams Integration](/docs/admin/central-hub-and-teams)):
 
@@ -1310,9 +1310,9 @@ Once your SharePoint Administrator has clicked **Sync to Teams** in the SharePoi
 
 ---
 
-## 2. Using Send & Sign in the SharePoint Mobile App (`iOS` & `Android`)
+## 2. Using Send and Sign in the SharePoint Mobile App (`iOS` & `Android`)
 
-Send & Sign adapts automatically to narrow screens and mobile SharePoint pages using responsive container layouts:
+Send and Sign adapts automatically to narrow screens and mobile SharePoint pages using responsive container layouts:
 
 1. Open the **SharePoint** mobile app on iPhone, iPad, or Android and sign in with your normal Microsoft 365 account.
 2. Navigate to your team's SharePoint site and open your Send and Sign page (`Send-and-Sign-Home.aspx` or `Send-and-Sign-Dashboard.aspx`).
@@ -1341,7 +1341,7 @@ If you included **Sender signs too**, tapping **Sign my copy** opens `https://si
 
 # Organisation Branding, Profiles & Client Experience
 
-**Custom & Premium Branding is included on every Send & Sign plan—including Free.**  
+**Custom & Premium Branding is included on every Send and Sign plan—including Free.**  
 Make every email, verification screen, signing page, and A4 Certificate reflect your own organisation's identity using **Send and Sign — Branding** (`Send-and-Sign-Branding.aspx`).
 
 > [!NOTE]
@@ -1382,7 +1382,7 @@ Tailor what external signers see before, during, and after signing:
 
 Before saving changes for your team:
 1. Inspect the sticky right-hand **5-Surface Live Preview** across:
-   - **Email** (inline logo + `"via Send & Sign"` sender header);
+   - **Email** (inline logo + `"via Send and Sign"` sender header);
    - **Verification** (OTP / Access Code screen);
    - **Signing** (document + Welcome Card);
    - **Finished** (Thank-you + Next-Step button); and
@@ -1403,7 +1403,7 @@ Before saving changes for your team:
 
 # Custom SharePoint Return Filename Patterns
 
-By default, Send & Sign saves completed documents back into your originating SharePoint folder as **`{OriginalName}_Signed.pdf`** (or **`{OriginalName}_Signed.html`** for interactive proposals), leaving the original file untouched. SharePoint Administrators can customise this pattern in **Send and Sign — Branding**.
+By default, Send and Sign saves completed documents back into your originating SharePoint folder as **`{OriginalName}_Signed.pdf`** (or **`{OriginalName}_Signed.html`** for interactive proposals), leaving the original file untouched. SharePoint Administrators can customise this pattern in **Send and Sign — Branding**.
 
 ---
 
@@ -1431,8 +1431,8 @@ Assuming an original file named `Service_Agreement.pdf` signed by `Alex Morgan` 
 ## 2. Safety & Non-Overwriting Guarantees
 
 1. **SharePoint Character Sanitisation:** Any illegal path characters (`\`, `/`, `:`, `*`, `?`, `"`, `<`, `>`, `|`, `#`, `%`), `..` segments, or control characters in resolved patterns are stripped/replaced cleanly before upload.
-2. **Never Overwrites Earlier Signed Copies (`overwrite=false`):** If a second envelope is executed for the same file on the same day—or another signed file already uses the resolved filename—Send & Sign appends **` (2)`**, **` (3)`**, and so on (for example, `Service_Agreement_Signed (2).pdf`).
-3. **Retry Deduplication:** If a retry sync encounters an identical byte-for-byte file already in the folder, Send & Sign reuses it cleanly instead of creating duplicates.
+2. **Never Overwrites Earlier Signed Copies (`overwrite=false`):** If a second envelope is executed for the same file on the same day—or another signed file already uses the resolved filename—Send and Sign appends **` (2)`**, **` (3)`**, and so on (for example, `Service_Agreement_Signed (2).pdf`).
+3. **Retry Deduplication:** If a retry sync encounters an identical byte-for-byte file already in the folder, Send and Sign reuses it cleanly instead of creating duplicates.
 
 ---
 
@@ -1447,7 +1447,7 @@ Assuming an original file named `Service_Agreement.pdf` signed by `Alex Morgan` 
 
 # Interactive HTML Proposals & Deterministic Pricing
 
-Static PDF quotes force buyers to sign fixed text—or go back and forth over email whenever they want to add an optional module or pick between Bronze, Silver, and Gold packages. On **Tier 1, Tier 2 *(including the 14-day Free Trial)*, Tier 3, and Custom** plans, Send & Sign supports **Interactive HTML Proposals** (`.html` / `.htm`).
+Static PDF quotes force buyers to sign fixed text—or go back and forth over email whenever they want to add an optional module or pick between Bronze, Silver, and Gold packages. On **Tier 1, Tier 2 *(including the 14-day Free Trial)*, Tier 3, and Custom** plans, Send and Sign supports **Interactive HTML Proposals** (`.html` / `.htm`).
 
 > [!NOTE]
 > **Plan availability:** Interactive HTML proposals require **Tier 1 or above** (the Free tier supports PDFs and `.docx` → PDF only).
@@ -1456,7 +1456,7 @@ Static PDF quotes force buyers to sign fixed text—or go back and forth over em
 
 ## 1. What Makes an Interactive Proposal Safe & Verifiable
 
-Normal web pages contain JavaScript that can rewrite totals, phone home, or run malicious code inside a browser. Send & Sign enforces strict deterministic controls at every step:
+Normal web pages contain JavaScript that can rewrite totals, phone home, or run malicious code inside a browser. Send and Sign enforces strict deterministic controls at every step:
 
 1. **Zero-Script Sanitization (`htmlSanitizer.ts`):** When you pick an `.html` file in SharePoint (or generate one via Transform with Claude), the Signing Bridge strips **100% of `<script>` tags, inline event handlers (`onclick`, `onload`), `<foreignObject>`, `<animate>`, and `javascript:` URLs** using a strict allow-list and per-call 128-bit style sentinel.
 2. **Sandboxed Rendering (`<iframe sandbox="">`):** On `https://sign.sendandsign.com.au`, the proposal renders inside an isolated `<iframe sandbox="">`—zero scripts execute inside the client's browser.
@@ -1490,7 +1490,7 @@ Once all signers complete the proposal:
 
 # Transform with Claude Document Studio
 
-**Transform with Claude** is an optional Document Studio built into Send & Sign for **Tier 3** (`100` transforms + `500` refinements/month) and **Custom** plans. It turns an existing static `.pdf` quote or commercial proposal into a responsive, interactive HTML5 proposal with selectable options and deterministic AUD + 10% GST pricing.
+**Transform with Claude** is an optional Document Studio built into Send and Sign for **Tier 3** (`100` transforms + `500` refinements/month) and **Custom** plans. It turns an existing static `.pdf` quote or commercial proposal into a responsive, interactive HTML5 proposal with selectable options and deterministic AUD + 10% GST pricing.
 
 > [!IMPORTANT]
 > **Plan & trial availability:** Transform with Claude is available **only on paid Tier 3 and Custom plans**. It is **excluded from Free, Tier 1, Tier 2, and the 14-day Tier 2 free trial**. Standard PDF and HTML signing **never** uses AI.
@@ -1499,12 +1499,12 @@ Once all signers complete the proposal:
 
 ## 1. Privacy & Data Sent to Anthropic (United States)
 
-Before generating a draft, Send & Sign displays an explicit on-screen processing notice explaining what happens when you click **Transform**:
+Before generating a draft, Send and Sign displays an explicit on-screen processing notice explaining what happens when you click **Transform**:
 
-- **Processor:** Calls **Anthropic, PBC (United States)** via TLS (`claude-sonnet-4-6`) using Send & Sign's own commercial Anthropic API key.
+- **Processor:** Calls **Anthropic, PBC (United States)** via TLS (`claude-sonnet-4-6`) using Send and Sign's own commercial Anthropic API key.
 - **What is sent:** Only the selected PDF/extracted text, file name, chosen layout preset, your configured organisation name, and your layout/refinement instructions.
 - **What is NEVER sent:** Microsoft Entra ID tokens, SharePoint site URLs, OTP codes, Access Codes, signing links, or external signers' personal details and audit evidence are **never** sent to Anthropic.
-- **Zero model training & RAM-only preview:** Anthropic processes API calls under commercial zero-training terms (standard abuse-monitoring retention up to 30 days). Send & Sign stores **zero** Studio inputs or drafts on disk—previews live in server RAM only for **30 minutes** until you approve and send them.
+- **Zero model training & RAM-only preview:** Anthropic processes API calls under commercial zero-training terms (standard abuse-monitoring retention up to 30 days). Send and Sign stores **zero** Studio inputs or drafts on disk—previews live in server RAM only for **30 minutes** until you approve and send them.
 
 ---
 
@@ -1513,7 +1513,7 @@ Before generating a draft, Send & Sign displays an explicit on-screen processing
 1. Open **New Document** (`Send-and-Sign-New-Envelope.aspx`), pick a `.pdf` in Step 1, and click **Transform with Claude**.
 2. Review the on-screen **Anthropic (US) processing disclosure**, pick a layout preset (plus optional styling instructions), and click **Generate interactive draft**.
 3. **Inspect the Sandbox Preview & Text Fidelity Diff Gate:**
-   - Send & Sign renders the draft in a secure, zero-script `<iframe sandbox="">` preview (`GET /api/studio/preview/:previewId`).
+   - Send and Sign renders the draft in a secure, zero-script `<iframe sandbox="">` preview (`GET /api/studio/preview/:previewId`).
    - Simultaneously, the **Text Fidelity Diff Gate** compares text extracted from your source PDF against the generated HTML and flags any missing or altered clauses or dollar figures so nothing slips through unchecked.
 4. *(Optional)* **Refine in plain English:** Type follow-up adjustments (up to `5` refinements per transform budget—`500` total refinements/month on Tier 3), then click **Use this interactive proposal** to proceed to Step 2 and send for signature.
 
@@ -1531,7 +1531,7 @@ Before generating a draft, Send & Sign displays an explicit on-screen processing
 
 # How Signing Works (No Microsoft Account Needed)
 
-Received an email asking you to sign a document with **Send & Sign**? You do **not** need a Microsoft 365 account, a password, or any app download. Everything works directly in Chrome, Edge, or Safari on your phone, tablet, or computer.
+Received an email asking you to sign a document with **Send and Sign**? You do **not** need a Microsoft 365 account, a password, or any app download. Everything works directly in Chrome, Edge, or Safari on your phone, tablet, or computer.
 
 ---
 
@@ -1544,7 +1544,7 @@ Received an email asking you to sign a document with **Send & Sign**? You do **n
 
 ## What Happens Step by Step
 
-When you click the signing link in your email, it opens **`https://sign.sendandsign.com.au`** displaying the sending organisation's logo and colours alongside a **"Secured by Send & Sign"** badge. You will see a simple **3-step progress bar**:
+When you click the signing link in your email, it opens **`https://sign.sendandsign.com.au`** displaying the sending organisation's logo and colours alongside a **"Secured by Send and Sign"** badge. You will see a simple **3-step progress bar**:
 
 ### Step 1 — Verify Your Identity
 
@@ -1595,7 +1595,7 @@ Once verified, the document opens on your screen:
 
 # Email Codes, Access Codes & Passkeys
 
-Every document sent through Send & Sign is protected before you see a single page. Depending on how the sender configured the envelope, you will complete **one, two, or three** quick verification checks on `https://sign.sendandsign.com.au`.
+Every document sent through Send and Sign is protected before you see a single page. Depending on how the sender configured the envelope, you will complete **one, two, or three** quick verification checks on `https://sign.sendandsign.com.au`.
 
 > [!NOTE]
 > **Why verification belongs to your current browser visit:** Even if you forward a signing link to another device—or open a second browser after verifying—that new visit must verify again before the document is shown.
@@ -1606,10 +1606,10 @@ Every document sent through Send & Sign is protected before you see a single pag
 
 ## Layer 1: Mandatory 6-Digit Email Code (OTP)
 
-Every Send & Sign envelope requires email verification before releasing the document:
+Every Send and Sign envelope requires email verification before releasing the document:
 
 1. Click **Send verification code** on the signing page.
-2. Check your inbox (and junk/spam folder if it does not arrive within 30 seconds) for an email from **`Send & Sign`** carrying a **6-digit single-use code**.
+2. Check your inbox (and junk/spam folder if it does not arrive within 30 seconds) for an email from **`Send and Sign`** carrying a **6-digit single-use code**.
 3. Type or paste all 6 digits—the form verifies automatically as soon as the 6th digit is entered.
 
 ### Email Code Rules & Limits
@@ -1625,8 +1625,8 @@ Every Send & Sign envelope requires email verification before releasing the docu
 
 Some contracts (for example, guarantees or sensitive commercial agreements) require a second **Access Code** chosen by the sender.
 
-- **Where to get it:** The sender shares this code **outside email**—by SMS, phone call, WhatsApp, or Microsoft Teams. Send & Sign never puts the Access Code inside the invitation email.
-- **If you don't have it:** Contact the sender directly; Send & Sign support cannot view or reset your Access Code because it is stored as an irreversible cryptographic hash.
+- **Where to get it:** The sender shares this code **outside email**—by SMS, phone call, WhatsApp, or Microsoft Teams. Send and Sign never puts the Access Code inside the invitation email.
+- **If you don't have it:** Contact the sender directly; Send and Sign support cannot view or reset your Access Code because it is stored as an irreversible cryptographic hash.
 - **5-attempt lockout:** Just like the email code, 5 wrong Access Code guesses lock that link (`423 Locked`) until the sender issues a fresh link via Reminder.
 
 ---
@@ -1695,7 +1695,7 @@ If you received an **Interactive HTML Proposal** instead of a static PDF:
 2. Read the **Australian Electronic Signature Consent** notice (`AU-ETA-2026-v2`) and tick the consent box confirming you agree to sign electronically *(remembering you always have the right to ask the sender for paper signing instead)*.
 3. Click **Sign and Complete Document**.
 
-**Expected result:** Send & Sign stamps your signature, attaches the multi-page Certificate (or seals your interactive HTML proposal), and displays your confirmation screen with immediate download buttons for both the signed document and your **JSON Evidence Pack**.
+**Expected result:** Send and Sign stamps your signature, attaches the multi-page Certificate (or seals your interactive HTML proposal), and displays your confirmation screen with immediate download buttons for both the signed document and your **JSON Evidence Pack**.
 
 ---
 
@@ -1710,7 +1710,7 @@ If you received an **Interactive HTML Proposal** instead of a static PDF:
 
 # Declining, Requesting Paper Signing & Evidence Packs
 
-You are always in control when reviewing an agreement in Send & Sign—whether you want to decline, switch to paper, or keep independent proof of what you signed.
+You are always in control when reviewing an agreement in Send and Sign—whether you want to decline, switch to paper, or keep independent proof of what you signed.
 
 ---
 
@@ -1734,7 +1734,7 @@ Australian electronic signature law (*ETA 1999 (Cth)*) requires consent to sign 
 ## 3. Keeping Your Completed Copy
 
 - **Single-party or final signer:** Download your signed PDF or signed HTML proposal immediately from the completion screen.
-- **All-party completion email:** Once every signer finishes, Send & Sign emails **every party** (sender, every signer, and any CC recipients):
+- **All-party completion email:** Once every signer finishes, Send and Sign emails **every party** (sender, every signer, and any CC recipients):
   - **Signed PDFs `<= 10 MiB`:** Attached directly to the completion email so you keep your own permanent PDF copy.
   - **Larger PDFs (`> 10 MiB`) & Signed HTML proposals:** Include a **7-day single-purpose download link** so you can save your file locally.
 
@@ -1781,8 +1781,8 @@ This page gives Microsoft 365 Global Administrators, SharePoint Administrators, 
 
 | Security Question | Verified Answer |
 |---|---|
-| **Does Send & Sign cost extra per Microsoft Graph or SharePoint API call?** | **No (`$0.00` per API call).** All SharePoint REST and Microsoft Graph calls run under your standard Microsoft 365 licences. No metered APIs (Syntex, Graph Data Connect, or pay-as-you-go Power Automate) are used. |
-| **Can Send & Sign read files a user isn't permitted to see?** | **No.** All 4 scopes are strictly **user-delegated**. Staff can browse and send only documents they already have SharePoint permission to access. |
+| **Does Send and Sign cost extra per Microsoft Graph or SharePoint API call?** | **No (`$0.00` per API call).** All SharePoint REST and Microsoft Graph calls run under your standard Microsoft 365 licences. No metered APIs (Syntex, Graph Data Connect, or pay-as-you-go Power Automate) are used. |
+| **Can Send and Sign read files a user isn't permitted to see?** | **No.** All 4 scopes are strictly **user-delegated**. Staff can browse and send only documents they already have SharePoint permission to access. |
 | **Can the Signing Bridge connect to our SharePoint tenant?** | **No.** The external Signing Bridge (`bridge.sendandsign.com.au`) holds **zero** SharePoint or Microsoft Graph permissions and **zero** shared customer API keys. |
 | **Can the app overwrite or corrupt original contracts?** | **No.** Original files are never modified. Completed copies save as `{OriginalName}_Signed.pdf` or `_Signed.html` with `overwrite=false`, numbering duplicates (`_Signed (2)`) rather than replacing earlier signed copies. |
 | **Can external signers reach SharePoint?** | **No.** External signers interact only with `https://sign.sendandsign.com.au` using single-use 256-bit links and 6-digit email OTPs. They receive **zero Microsoft accounts, zero SharePoint cookies, and zero tenant URLs**. |
@@ -1809,7 +1809,7 @@ This page gives Microsoft 365 Global Administrators, SharePoint Administrators, 
 
 ## 3. Why the SPFx "Shared Principal" Risk Is Minimised
 
-In SharePoint Online, all approved SPFx delegated permissions sit on Microsoft's tenant-wide *SharePoint Online Client Extensibility Web Application Principal*, meaning any other SPFx package in your tenant could call scopes approved for that principal. Send & Sign limits this blast radius:
+In SharePoint Online, all approved SPFx delegated permissions sit on Microsoft's tenant-wide *SharePoint Online Client Extensibility Web Application Principal*, meaning any other SPFx package in your tenant could call scopes approved for that principal. Send and Sign limits this blast radius:
 
 1. **No Graph Write Scopes:** We never request `Sites.ReadWrite.All` or `Files.ReadWrite.All`. Graph SharePoint access is strictly read-only (`Sites.Read.All`). Same-folder write-back runs in the browser via `SPHttpClient` under the signed-in user's own SharePoint ACLs.
 2. **RS256 Tenant-Bound Bridge Scope:** Every call to `bridge.sendandsign.com.au` carries an `AadHttpClient` token for `api://esign` (`Envelope.ReadWrite`). The bridge verifies the token's RS256 signature against live Microsoft Entra JWKS, checks `aud`, checks `iss`↔`tid` match, rejects app-only tokens, and enforces strict tenant isolation (foreign envelope IDs return `HTTP 404`).
@@ -1894,7 +1894,7 @@ To keep security assessments completely factual:
 
 # Data Retention & Automatic Deletion Schedule
 
-Send & Sign treats the external Signing Bridge (`https://bridge.sendandsign.com.au`) as a **short-lived encrypted courier**, never a permanent document repository. **Your Microsoft 365 SharePoint Online tenant is always your permanent system of record.**
+Send and Sign treats the external Signing Bridge (`https://bridge.sendandsign.com.au`) as a **short-lived encrypted courier**, never a permanent document repository. **Your Microsoft 365 SharePoint Online tenant is always your permanent system of record.**
 
 > [!NOTE]
 > **Hosting disclosure:** The shared Signing Bridge currently runs on a **Hostinger VPS in Jakarta, Indonesia** (dedicated single-tenant Australian Azure hosting is available on Custom plans). Full hosting and sub-processor details are documented in our Privacy & Trust disclosures.
@@ -1943,7 +1943,7 @@ Both your SharePoint `SendAndSignTracking` list and the Signing Bridge **never**
 
 ---
 
-## 4. What Happens When You Uninstall Send & Sign
+## 4. What Happens When You Uninstall Send and Sign
 
 Removing `spfx-send-and-sign.sppkg` from your SharePoint App Catalog immediately removes the web part from your tenant. **100% of your original contracts, `_Signed.pdf` / `_Signed.html` files, `SendAndSignTracking` rows, and admin-exported JSON archive ledgers remain intact inside your SharePoint Online tenant.**
 
@@ -1951,7 +1951,7 @@ Removing `spfx-send-and-sign.sppkg` from your SharePoint App Catalog immediately
 
 ## Next Steps
 
-- **Understand the architecture:** [How Send & Sign Works](/docs/getting-started/how-send-and-sign-works)
+- **Understand the architecture:** [How Send and Sign Works](/docs/getting-started/how-send-and-sign-works)
 - **Inspect permissions:** [Entra Admin Consent & the 4 Delegated Permissions](/docs/admin/entra-consent-and-permissions)
 - **Check if a signed copy hasn't saved back yet:** [Error Codes & Troubleshooting Guide](/docs/reference/error-codes-and-troubleshooting)
 
@@ -1961,7 +1961,7 @@ Removing `spfx-send-and-sign.sppkg` from your SharePoint App Catalog immediately
 
 # Hosting Location & Sub-Processors
 
-Send & Sign discloses its exact hosting locations and sub-processors plainly so Australian privacy officers and IT security reviewers can evaluate **Australian Privacy Principle 8 (APP 8)** and **APP 1.7–1.9** obligations accurately.
+Send and Sign discloses its exact hosting locations and sub-processors plainly so Australian privacy officers and IT security reviewers can evaluate **Australian Privacy Principle 8 (APP 8)** and **APP 1.7–1.9** obligations accurately.
 
 ---
 
@@ -1974,7 +1974,7 @@ Send & Sign discloses its exact hosting locations and sub-processors plainly so 
 | **Dedicated Australian Azure Hosting** *(Custom Plan Option)* | **Customer-chosen Australian Azure region** *(available on request for Custom plans)* | Dedicated single-tenant bridge + converter deployment inside your Azure subscription or dedicated Australian environment. |
 
 > [!IMPORTANT]
-> **No misleading residency claims:** While Australian-only hosting is not required for everyday simple contracts under the *Electronic Transactions Act 1999 (Cth)*, Send & Sign **does not** claim "100% Australian hosted" for the shared multi-tenant service. Shared bridge traffic routes through **Jakarta, Indonesia**.
+> **No misleading residency claims:** While Australian-only hosting is not required for everyday simple contracts under the *Electronic Transactions Act 1999 (Cth)*, Send and Sign **does not** claim "100% Australian hosted" for the shared multi-tenant service. Shared bridge traffic routes through **Jakarta, Indonesia**.
 
 ---
 
@@ -1986,7 +1986,7 @@ Send & Sign discloses its exact hosting locations and sub-processors plainly so 
 | **Hostinger** *(VPS Infrastructure)* | Hosts the shared Signing Bridge, isolated Word converter, Signing Portal, and 14-day encrypted backups. | **Jakarta, Indonesia** | AES-256-GCM encrypted envelope store & backups on the VPS. |
 | **Hostinger Mail** *(Transactional SMTP)* | Delivers 6-digit email OTPs, automated/manual bridge reminders, sequential turn invitations, and completion emails. | **Outside Australia** | Recipient email addresses and email bodies (including held sequential attachments and completion PDFs `<= 10 MiB`). |
 | **Let's Encrypt** | Automated TLS certificate issuance (`HTTPS`). | Global CA | Domain verification only; **zero customer contract data**. |
-| **Stripe, Inc.** | Subscription checkout, recurring AUD + 10% GST billing, ABN collection, and Customer Portal. | **United States & Global** | Admin billing name, email, billing address, ABN, payment card details *(never stored by Send & Sign)*. |
+| **Stripe, Inc.** | Subscription checkout, recurring AUD + 10% GST billing, ABN collection, and Customer Portal. | **United States & Global** | Admin billing name, email, billing address, ABN, payment card details *(never stored by Send and Sign)*. |
 | **Anthropic, PBC** *(Optional — Tier 3 & Custom only)* | Powers **Transform with Claude Document Studio** (`claude-sonnet-4-6`). **Never used during standard PDF/HTML signing or Free/Tier 1/Tier 2/Trial plans.** | **United States** | Only when an authorised user triggers Studio after viewing the on-screen notice: sends the chosen PDF/text, filename, layout preset, org name, and prompt. **Signer details and signing evidence are never sent.** |
 
 ---
@@ -2009,16 +2009,16 @@ Send & Sign discloses its exact hosting locations and sub-processors plainly so 
 
 # Australian Electronic Signature Law (ETA 1999 s 10)
 
-Send & Sign is engineered specifically for **Australian simple commercial contracts** under **s 10 of the *Electronic Transactions Act 1999 (Cth)*** and its matching state and territory Acts (`NSW`, `VIC`, `QLD`, `SA`, `WA`, `TAS`, `ACT`, and `NT`).
+Send and Sign is engineered specifically for **Australian simple commercial contracts** under **s 10 of the *Electronic Transactions Act 1999 (Cth)*** and its matching state and territory Acts (`NSW`, `VIC`, `QLD`, `SA`, `WA`, `TAS`, `ACT`, and `NT`).
 
 > [!NOTE]
-> *General information only, not legal advice.* Send & Sign is built to meet the statutory elements of ETA 1999 s 10 for simple commercial contracts; no software guarantees legal enforceability in every fact pattern. Obtain qualified Australian legal counsel sign-off for high-value or regulated agreements.
+> *General information only, not legal advice.* Send and Sign is built to meet the statutory elements of ETA 1999 s 10 for simple commercial contracts; no software guarantees legal enforceability in every fact pattern. Obtain qualified Australian legal counsel sign-off for high-value or regulated agreements.
 
 ---
 
-## 1. How Send & Sign Meets the Four Statutory Elements
+## 1. How Send and Sign Meets the Four Statutory Elements
 
-| ETA 1999 s 10 Requirement | How Send & Sign Implements It |
+| ETA 1999 s 10 Requirement | How Send and Sign Implements It |
 |---|---|
 | **1. Identity** *(identify the signer)* | Each recipient receives a unique 256-bit single-use link (SHA-256 hashed at rest), completes mandatory **6-digit Email OTP** verification (or org-scoped Passkey) plus an optional **`$0` Out-of-Band Access Code**, and is bound on the Certificate to their token-verified recipient record. *(Any different typed signature name is recorded separately as `AdoptedName`, never replacing their verified identity.)* |
 | **2. Intention** *(indicate intention to be bound)* | Consent and signing stay locked until the document opens on the signer's device (*Read-before-sign* gate). Signers place/apply their signature, tick explicit consent, and press **Sign and Complete Document**. |
@@ -2027,7 +2027,7 @@ Send & Sign is engineered specifically for **Australian simple commercial contra
 
 ### Addressing Shared-Login Risks (*Williams v Crocker*)
 
-In *Williams Group Australia Pty Ltd v Crocker* [2016] NSWCA 265, electronic signature attribution failed where a shared system login allowed someone else to apply a director's stored signature without clear per-person verification. Send & Sign avoids shared-account attribution by issuing **per-recipient, single-use links**, scoping verification to the **active browser visit**, locking links after 5 wrong code guesses (`423 Locked`), and offering an **Out-of-Band Access Code** so even shared email access cannot authorise a signature alone.
+In *Williams Group Australia Pty Ltd v Crocker* [2016] NSWCA 265, electronic signature attribution failed where a shared system login allowed someone else to apply a director's stored signature without clear per-person verification. Send and Sign avoids shared-account attribution by issuing **per-recipient, single-use links**, scoping verification to the **active browser visit**, locking links after 5 wrong code guesses (`423 Locked`), and offering an **Out-of-Band Access Code** so even shared email access cannot authorise a signature alone.
 
 ---
 
@@ -2047,10 +2047,10 @@ Every completed PDF receives an appended multi-page **A4 Certificate of Electron
 
 ---
 
-## 3. Plain Boundaries: What Send & Sign Does Not Do
+## 3. Plain Boundaries: What Send and Sign Does Not Do
 
 - **No PAdES / HSM digital seal yet:** Signed PDFs do not currently carry an Adobe-certified PAdES `/ByteRange` CMS signature or RFC 3161 trusted timestamp (planned on the enterprise roadmap). Integrity is proven via SHA-256 document fingerprints, the multi-page Certificate, and the RFC 8785 hash-chained audit trail.
-- **Simple contracts only:** Send & Sign is **not** intended for Deeds, *Corporations Act 2001* s 127 executions, wills, powers of attorney, statutory declarations, affidavits, witnessed instruments, or land-registry dealings. See [Supported Documents & Scope Boundaries](/docs/getting-started/what-send-and-sign-is-not-for).
+- **Simple contracts only:** Send and Sign is **not** intended for Deeds, *Corporations Act 2001* s 127 executions, wills, powers of attorney, statutory declarations, affidavits, witnessed instruments, or land-registry dealings. See [Supported Documents & Scope Boundaries](/docs/getting-started/what-send-and-sign-is-not-for).
 
 ---
 
@@ -2076,7 +2076,7 @@ Use this reference to diagnose setup messages, quota blocks, signer lockouts, an
 | **`"The requested permission isn't valid"`** in SharePoint API access | You uploaded `.sppkg` and opened **API access** before a Global Administrator completed Microsoft Entra admin consent for **`esign-api`**. | Have a Global Admin complete **`https://sign.sendandsign.com.au/api/auth/consent`** (or Step 1 on `/setup`), return to **SharePoint Admin Center → Advanced → API access**, press **`F5`**, and click **Approve**. You do **not** need to re-upload `.sppkg`. |
 | **`TENANT_NOT_ONBOARDED`** or **Setup Doctor** prompt | Your Microsoft 365 Tenant ID (`tid`) has not completed Entra consent on the Signing Bridge yet. | Click **Connect Microsoft 365** inside the **Setup Doctor** card (or visit `https://sign.sendandsign.com.au/setup`) signed in as a Global Administrator. |
 | **`AADSTS65001`**, **`AADSTS500011`**, **`AADSTS50020`**, or **`AADSTS700016`** | One or more of the **4 delegated scopes** (`User.Read`, `Mail.Send`, `Sites.Read.All`, `Envelope.ReadWrite`) are still pending approval in SharePoint Admin Center, or `esign-api` consent is missing. | Follow the direct **API access** link in Setup Doctor (`https://<tenant>-admin.sharepoint.com/_layouts/15/online/AdminHome.aspx#/webApiPermissionManagement`), approve all 4 scopes, wait ~1–2 minutes, and refresh the SharePoint page. |
-| **`TENANT_SUSPENDED`** | Your organisation's bridge tenant record has been suspended. | Contact Send & Sign support to check billing or tenant status before reactivating. |
+| **`TENANT_SUSPENDED`** | Your organisation's bridge tenant record has been suspended. | Contact Send and Sign support to check billing or tenant status before reactivating. |
 | **`ADMIN_ROLE_REQUIRED`** when entering an activation key | Signed-in user is not a Global Administrator or SharePoint Administrator, **or** their current browser token predates their admin role assignment / `DirectoryRole` claim setup. | Have a Global or SharePoint Administrator sign out and sign back in to SharePoint, then enter the `SS-` key under **Send and Sign — Admin → Licence & billing**. |
 | **`LICENCE_READ_ONLY`** or **`LICENCE_EXPIRED`** | Your 14-day Tier 2 trial ended or your subscription passed its 7-day `past_due` grace window (now in 30-day read-only completion mode). | Open **Admin → Licence & billing** to choose a paid plan (or Free) via Stripe Checkout, or enter a valid activation key. In-flight envelopes still finish and save back to SharePoint during the 30-day read-only window. |
 
@@ -2099,10 +2099,10 @@ Use this reference to diagnose setup messages, quota blocks, signer lockouts, an
 
 | Symptom / Error Code | Cause | Exact Fix |
 |---|---|---|
-| **`HTTP 410 Gone`** (*"We couldn't open this signing link"*) | The link has **already been used**, **superseded by a newer reminder link**, **revoked by the sender**, or **expired** past its `7–90` day window. | Check your inbox for a newer **Reminder** email from Send & Sign, or ask the sender to click **Send Reminder** (or **Revise & re-issue** if expired) to issue a fresh link. |
+| **`HTTP 410 Gone`** (*"We couldn't open this signing link"*) | The link has **already been used**, **superseded by a newer reminder link**, **revoked by the sender**, or **expired** past its `7–90` day window. | Check your inbox for a newer **Reminder** email from Send and Sign, or ask the sender to click **Send Reminder** (or **Revise & re-issue** if expired) to issue a fresh link. |
 | **`HTTP 423 Locked`** during verification | **5 incorrect 6-digit Email OTP guesses** or **5 incorrect Access Code guesses** locked that specific link to prevent guessing. | Ask the sender to click **Send Reminder** on their Dashboard—this issues a brand-new link and resets verification attempts. *(You can still click **Decline** while locked out.)* |
 | **Document is hidden / cannot click Sign** | Identity verification hasn't completed in the **current browser visit**, or the PDF/HTML hasn't finished rendering yet (*Read-before-sign* rule). | Complete your 6-digit Email OTP (+ Access Code if set) in the open tab, then wait for the document pages to appear before ticking consent. |
-| **Sequential turn message (*"Waiting for an earlier signer"*)** | Envelope uses **Sequential** routing (`Tier 2+`) and a prior signer hasn't finished yet. | No action needed now—Send & Sign automatically emails you a fresh link as soon as your turn begins. |
+| **Sequential turn message (*"Waiting for an earlier signer"*)** | Envelope uses **Sequential** routing (`Tier 2+`) and a prior signer hasn't finished yet. | No action needed now—Send and Sign automatically emails you a fresh link as soon as your turn begins. |
 | **6-digit Email OTP not arriving** | Corporate spam filter, `30s` resend cooldown, or typo in recipient address. | Wait 30 seconds and click **Resend code**, check Junk/Quarantine, or ask the sender to correct your email using **Edit Envelope** on the Dashboard. |
 
 ---
@@ -2111,9 +2111,9 @@ Use this reference to diagnose setup messages, quota blocks, signer lockouts, an
 
 | Status / Symptom | Cause | Exact Fix |
 |---|---|---|
-| **Status is `Signed`, but `_Signed.pdf` is not in the SharePoint folder yet** | Save-back runs under the **signed-in staff member's SharePoint permissions** when the Dashboard syncs—nobody with Write/Contribute permission on that folder has loaded/refreshed the Dashboard yet. | Have the sender (or someone with Edit permission on that folder) open **Envelope Dashboard** and click **Refresh** (or wait up to `30` seconds). Send & Sign preserves unsaved signed copies on the bridge for up to **12 months** and emails sender reminders starting on day `3`. |
+| **Status is `Signed`, but `_Signed.pdf` is not in the SharePoint folder yet** | Save-back runs under the **signed-in staff member's SharePoint permissions** when the Dashboard syncs—nobody with Write/Contribute permission on that folder has loaded/refreshed the Dashboard yet. | Have the sender (or someone with Edit permission on that folder) open **Envelope Dashboard** and click **Refresh** (or wait up to `30` seconds). Send and Sign preserves unsaved signed copies on the bridge for up to **12 months** and emails sender reminders starting on day `3`. |
 | **`WritebackFailed` (*Needs attention* KPI)** | The Dashboard tried saving `_Signed.pdf` / `_Signed.html` back, but SharePoint rejected the upload (for example, lacking folder Write permission, locked file, or hash/origin validation mismatch). | Ensure the user opening the Dashboard has **Contribute / Edit** permission on the destination SharePoint folder and click **Refresh**—`WritebackFailed` rows retry automatically on every sync. |
-| **`SealFailed` (*Needs attention* KPI)** | Applying the signature stamp or generating the A4 Certificate failed unexpectedly. Send & Sign failed closed: nothing was marked signed and the signer's link remains active. | Ask the signer to refresh and click **Sign and Complete Document** again (or click **Send Reminder** if needed). |
+| **`SealFailed` (*Needs attention* KPI)** | Applying the signature stamp or generating the A4 Certificate failed unexpectedly. Send and Sign failed closed: nothing was marked signed and the signer's link remains active. | Ask the signer to refresh and click **Sign and Complete Document** again (or click **Send Reminder** if needed). |
 
 ---
 
@@ -2128,7 +2128,7 @@ Use this reference to diagnose setup messages, quota blocks, signer lockouts, an
 
 # System Limits, Supported Formats & Timezones
 
-This page consolidates every hard limit, timeout, and supported standard in **Send & Sign** (`sppkg v2.2.6.0` / Signing Bridge `v2.9.5`).
+This page consolidates every hard limit, timeout, and supported standard in **Send and Sign** (`sppkg v2.2.6.0` / Signing Bridge `v2.9.5`).
 
 ---
 

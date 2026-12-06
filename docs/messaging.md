@@ -1,4 +1,4 @@
-# Send & Sign messaging (Australia)
+# Send and Sign messaging (Australia)
 
 Two competitive advantages lead every page. Say both, early, in plain words.
 

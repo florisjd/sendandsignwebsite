@@ -2,72 +2,72 @@
   "entries": [
     {
       "identifier": "urn:air:sendandsign:website:overview",
-      "displayName": "Send & Sign site summary for agents",
-      "description": "Markdown summary of Send & Sign, electronic signatures inside Microsoft 365 for Australian organisations, with links to every key page.",
+      "displayName": "Send and Sign site summary for agents",
+      "description": "Markdown summary of Send and Sign, electronic signatures inside Microsoft 365 for Australian organisations, with links to every key page.",
       "type": "text/markdown",
       "url": "https://sendandsign.com.au/llms.txt",
       "representativeQueries": [
-        "What is Send & Sign?",
+        "What is Send and Sign?",
         "Electronic signatures inside SharePoint and Microsoft Teams",
         "Australian e-signature app for Microsoft 365"
       ]
     },
     {
       "identifier": "urn:air:sendandsign:website:pricing",
-      "displayName": "Send & Sign pricing",
+      "displayName": "Send and Sign pricing",
       "description": "One flat monthly price per organisation in AUD plus GST: a Free plan, then $30, $60 or $240 a month, with no per-user or per-envelope fees on paid plans and a 14-day free trial.",
       "type": "text/html",
       "url": "https://sendandsign.com.au/pricing",
       "representativeQueries": [
-        "How much does Send & Sign cost?",
+        "How much does Send and Sign cost?",
         "SharePoint e-signature pricing without per-user fees",
-        "Does Send & Sign have a free trial?"
+        "Does Send and Sign have a free trial?"
       ]
     },
     {
       "identifier": "urn:air:sendandsign:website:book-demo",
-      "displayName": "Book a Send & Sign demo",
+      "displayName": "Book a Send and Sign demo",
       "description": "Demo and 14-day pilot request form. The page exposes a WebMCP tool named book_demo.",
       "type": "text/html",
       "url": "https://sendandsign.com.au/contact",
       "representativeQueries": [
-        "Book a demo of Send & Sign",
-        "Start a Send & Sign pilot",
-        "Contact the Send & Sign team"
+        "Book a demo of Send and Sign",
+        "Start a Send and Sign pilot",
+        "Contact the Send and Sign team"
       ]
     },
     {
       "identifier": "urn:air:sendandsign:website:security",
-      "displayName": "Send & Sign security",
+      "displayName": "Send and Sign security",
       "description": "How the signing bridge is encrypted, which delegated Microsoft 365 permissions are used, and why external signers get no SharePoint access.",
       "type": "text/html",
       "url": "https://sendandsign.com.au/security",
       "representativeQueries": [
-        "Is Send & Sign secure?",
-        "What Microsoft 365 permissions does Send & Sign need?",
-        "Where is Send & Sign signing data processed?"
+        "Is Send and Sign secure?",
+        "What Microsoft 365 permissions does Send and Sign need?",
+        "Where is Send and Sign signing data processed?"
       ]
     },
     {
       "identifier": "urn:air:sendandsign:website:compliance",
-      "displayName": "Send & Sign Australian compliance",
-      "description": "How Send & Sign meets the Electronic Transactions Act 1999 (Cth) s 9, s 10 and s 12: identity, consent, evidence and retention.",
+      "displayName": "Send and Sign Australian compliance",
+      "description": "How Send and Sign meets the Electronic Transactions Act 1999 (Cth) s 9, s 10 and s 12: identity, consent, evidence and retention.",
       "type": "text/html",
       "url": "https://sendandsign.com.au/compliance",
       "representativeQueries": [
         "Are electronic signatures legal in Australia?",
-        "Does Send & Sign comply with the Electronic Transactions Act 1999?"
+        "Does Send and Sign comply with the Electronic Transactions Act 1999?"
       ]
     },
     {
       "identifier": "urn:air:sendandsign:website:docs",
-      "displayName": "Send & Sign technical documentation",
+      "displayName": "Send and Sign technical documentation",
       "description": "Complete product documentation index (.sppkg v2.2.5.0): admin setup, Entra permissions, user guides, signer help, security, compliance, and error code troubleshooting.",
       "type": "text/markdown",
       "url": "https://sendandsign.com.au/docs/llms.txt",
       "representativeQueries": [
-        "Send & Sign documentation and setup guide",
-        "Send & Sign error codes and troubleshooting",
+        "Send and Sign documentation and setup guide",
+        "Send and Sign error codes and troubleshooting",
         "How to deploy spfx-send-and-sign.sppkg to SharePoint"
       ]
     }

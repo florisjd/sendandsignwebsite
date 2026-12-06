@@ -1,7 +1,7 @@
 /* Homepage journey, loaded only on index.html:
    1. Stacking steps: on screens wider than 900px each journey step is a
       full-screen sticky card, and the next step slides up over it.
-   2. Plane flight: the Send & Sign paper-plane mark flies from each
+   2. Plane flight: the Send and Sign paper-plane mark flies from each
       step's heading dock to the next as that step slides in, leaving a dotted
       smoke trail. Decorative only:
       it skips prefers-reduced-motion and can be paused.
@@ -398,7 +398,7 @@
   });
 })();
 
-/* Why teams switch: flip every tile between the legacy pain and the Send & Sign answer */
+/* Why teams switch: flip every tile between the legacy pain and the Send and Sign answer */
 (function () {
   var wrap = document.querySelector("[data-switch]");
   if (!wrap) return;

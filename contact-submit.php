@@ -1,6 +1,6 @@
 <?php
 /**
- * Send & Sign — demo request form handler (Hostinger PHP).
+ * Send and Sign — demo request form handler (Hostinger PHP).
  *
  * Receives the /contact form (fetch or plain POST), validates it, and emails the
  * request to the sales inbox with Reply-To set to the visitor.
@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 const TO_ADDRESS   = 'floris@sendandsign.com.au';
 const FROM_ADDRESS = 'floris@sendandsign.com.au';
-const FROM_NAME    = 'Send & Sign website';
+const FROM_NAME    = 'Send and Sign website';
 const MIN_SECONDS  = 3;    // faster than this = almost certainly a bot
 const RATE_LIMIT   = 5;    // submissions per IP ...
 const RATE_WINDOW  = 3600; // ... per hour

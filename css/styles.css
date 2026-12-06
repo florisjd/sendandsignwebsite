@@ -1,6 +1,6 @@
 /* Source stylesheet: edit this file, then run `python docs/tools/minify-css.py` to rebuild styles.min.css, and bump its ?v= on every page. */
 /* =========================================================
-   Send & Sign — marketing site
+   Send and Sign — marketing site
    Design system: SENDANDSIGN_DESIGN.md
    (cream canvas, deep-teal type, terracotta, sage and ochre)
    ========================================================= */
@@ -599,7 +599,7 @@ code, .mono {
 .data-table th { font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); background: var(--surface-soft); }
 .data-table tr:last-child td { border-bottom: 0; }
 .data-table td:first-child { font-weight: 600; color: var(--ink); }
-/* ---------- compare matrix: Send & Sign lane + status marks ---------- */
+/* ---------- compare matrix: Send and Sign lane + status marks ---------- */
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .compare-matrix { --lane: #e9f2eb; --lane-hover: #dcebdf; }
 .compare-matrix td:first-child { width: 170px; }
@@ -813,7 +813,7 @@ textarea.text-input { min-height: 120px; resize: vertical; }
   .compare-row, .compare-label { grid-template-columns: 1fr; }
   .compare-label { display: none; }
   .compare-row .before::before { content: "Legacy e-sign"; display: block; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
-  .compare-row .after::before { content: "Send & Sign"; display: block; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+  .compare-row .after::before { content: "Send and Sign"; display: block; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
   .form-row { grid-template-columns: 1fr; }
   .cta-band { padding: 40px 24px; }
   .cta-band img { margin: 0 auto; max-width: 260px; }
@@ -1401,7 +1401,7 @@ textarea.text-input { min-height: 120px; resize: vertical; }
   70%, 100% { box-shadow: 0 0 0 7px rgba(63,107,76,0); }
 }
 
-/* ---- data tables: row + Send & Sign column emphasis ---- */
+/* ---- data tables: row + Send and Sign column emphasis ---- */
 .data-table td { transition: background-color var(--dur-fast) ease; }
 @media (hover: hover) and (pointer: fine) {
   .data-table tbody tr:hover td { background: var(--surface-soft); }

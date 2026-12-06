@@ -3,8 +3,8 @@
     "slug": "/docs",
     "sectionId": "getting-started",
     "sectionTitle": "Getting Started",
-    "title": "Send & Sign Documentation",
-    "description": "Guides, Microsoft 365 setup instructions, security disclosures, and signer help for Send & Sign.",
+    "title": "Send and Sign Documentation",
+    "description": "Guides, Microsoft 365 setup instructions, security disclosures, and signer help for Send and Sign.",
     "diataxis": "reference",
     "audience": [
       "admin",
@@ -18,13 +18,13 @@
       "Documentation Sections",
       "Need IT Sign-Off First?"
     ],
-    "excerpt": "# Send & Sign Documentation Send, track and file signatures without leaving SharePoint. Send & Sign is a SharePoint-native electronic signature application built for Australian simple commercial contracts under s 10 of the Electronic Transactions Act 1999 (Cth). Your Microsoft 365 team works inside SharePoint or Micros"
+    "excerpt": "# Send and Sign Documentation Send, track and file signatures without leaving SharePoint. Send and Sign is a SharePoint-native electronic signature application built for Australian simple commercial contracts under s 10 of the Electronic Transactions Act 1999 (Cth). Your Microsoft 365 team works inside SharePoint or Micros"
   },
   {
     "slug": "/docs/getting-started/how-send-and-sign-works",
     "sectionId": "getting-started",
     "sectionTitle": "Getting Started",
-    "title": "How Send & Sign Works",
+    "title": "How Send and Sign Works",
     "description": "Understand the three-tier SharePoint-native architecture, why an encrypted external Signing Bridge exists, and what stays inside your Microsoft 365 tenant.",
     "diataxis": "explanation",
     "audience": [
@@ -37,10 +37,10 @@
       "End-to-End Lifecycle",
       "Step-by-Step: What Happens to Your Document",
       "Where Data Lives & What Is Stored Where",
-      "What Send & Sign Does Not Do Today (Plain Boundaries)",
+      "What Send and Sign Does Not Do Today (Plain Boundaries)",
       "Next Steps"
     ],
-    "excerpt": "# How Send & Sign Works Send & Sign is designed so your staff send, track, and file signatures without leaving SharePoint or Microsoft Teams, while external clients sign in any web browser without creating Microsoft guest accounts or passwords. > [!IMPORTANT] > Plain-language boundary: Staff never leave SharePoint, and"
+    "excerpt": "# How Send and Sign Works Send and Sign is designed so your staff send, track, and file signatures without leaving SharePoint or Microsoft Teams, while external clients sign in any web browser without creating Microsoft guest accounts or passwords. > [!IMPORTANT] > Plain-language boundary: Staff never leave SharePoint, and"
   },
   {
     "slug": "/docs/getting-started/quick-start-for-admins",
@@ -87,7 +87,7 @@
     "sectionId": "getting-started",
     "sectionTitle": "Getting Started",
     "title": "Supported Documents & Scope Boundaries",
-    "description": "What Send & Sign is built for under Australian electronic signature law (ETA 1999 s 10), which documents are excluded, and supported file types.",
+    "description": "What Send and Sign is built for under Australian electronic signature law (ETA 1999 s 10), which documents are excluded, and supported file types.",
     "diataxis": "reference",
     "audience": [
       "admin",
@@ -101,14 +101,14 @@
       "3. Supporting Email Attachments (Step 2)",
       "Next Steps"
     ],
-    "excerpt": "# Supported Documents & Scope Boundaries Send & Sign is built exclusively for everyday simple commercial contracts under Australian law (Electronic Transactions Act 1999 (Cth) s 10 and matching state/territory Electronic Transactions Acts across Cth, NSW, VIC, QLD, SA, WA, TAS, ACT, and NT). > [!NOTE] > General informa"
+    "excerpt": "# Supported Documents & Scope Boundaries Send and Sign is built exclusively for everyday simple commercial contracts under Australian law (Electronic Transactions Act 1999 (Cth) s 10 and matching state/territory Electronic Transactions Acts across Cth, NSW, VIC, QLD, SA, WA, TAS, ACT, and NT). > [!NOTE] > General informa"
   },
   {
     "slug": "/docs/getting-started/plans-trial-and-billing",
     "sectionId": "getting-started",
     "sectionTitle": "Getting Started",
     "title": "Plans, 14-Day Trial & Fair Use",
-    "description": "Compare Send & Sign plans (Free through Custom) in AUD incl. 10% GST, 14-day Tier 2 trial rules, fair-use limits, and billing grace periods.",
+    "description": "Compare Send and Sign plans (Free through Custom) in AUD incl. 10% GST, 14-day Tier 2 trial rules, fair-use limits, and billing grace periods.",
     "diataxis": "reference",
     "audience": [
       "admin",
@@ -122,7 +122,7 @@
       "4. Grace Periods & Read-Only Protection",
       "Next Steps"
     ],
-    "excerpt": "# Plans, 14-Day Trial & Fair Use Send & Sign uses flat per-organisation pricing per Microsoft Entra tenant with unlimited Microsoft 365 users. Every paid plan removes per-envelope fees ($0 per envelope), and Custom Branding, 6-digit Email OTP, $0 Out-of-Band Access Codes, and WebAuthn Passkeys are included on every pla"
+    "excerpt": "# Plans, 14-Day Trial & Fair Use Send and Sign uses flat per-organisation pricing per Microsoft Entra tenant with unlimited Microsoft 365 users. Every paid plan removes per-envelope fees ($0 per envelope), and Custom Branding, 6-digit Email OTP, $0 Out-of-Band Access Codes, and WebAuthn Passkeys are included on every pla"
   },
   {
     "slug": "/docs/admin/entra-consent-and-permissions",
@@ -143,7 +143,7 @@
       "Troubleshooting Permission Approvals",
       "Next Steps"
     ],
-    "excerpt": "# Entra Admin Consent & the 4 Delegated Permissions Send & Sign connects to your Microsoft 365 tenant using Microsoft Entra ID admin consent and 4 user-delegated scopes. There is no custom Azure app registration to build, and our external Signing Bridge receives zero SharePoint or Microsoft Graph permissions. > [!IMPOR"
+    "excerpt": "# Entra Admin Consent & the 4 Delegated Permissions Send and Sign connects to your Microsoft 365 tenant using Microsoft Entra ID admin consent and 4 user-delegated scopes. There is no custom Azure app registration to build, and our external Signing Bridge receives zero SharePoint or Microsoft Graph permissions. > [!IMPOR"
   },
   {
     "slug": "/docs/admin/deploy-sppkg-app-catalog",
@@ -164,7 +164,7 @@
       "3. Verify Deployment",
       "Next Steps"
     ],
-    "excerpt": "# Deploy spfx-send-and-sign.sppkg to Your App Catalog Send & Sign ships as a single standard SharePoint Framework (SPFx 1.24.1) solution package containing all 6 web parts. Everything runs client-side inside the browser with includeClientSideAssets: true—zero server-side .dlls, zero external script CDNs, and zero farm "
+    "excerpt": "# Deploy spfx-send-and-sign.sppkg to Your App Catalog Send and Sign ships as a single standard SharePoint Framework (SPFx 1.24.1) solution package containing all 6 web parts. Everything runs client-side inside the browser with includeClientSideAssets: true—zero server-side .dlls, zero external script CDNs, and zero farm "
   },
   {
     "slug": "/docs/admin/web-parts-and-site-pages",
@@ -190,7 +190,7 @@
     "sectionId": "admin",
     "sectionTitle": "SharePoint & M365 Setup",
     "title": "Central Hub Site & Microsoft Teams Integration",
-    "description": "Share one master SendAndSignTracking list across multiple SharePoint sites and surface Send & Sign inside Microsoft Teams.",
+    "description": "Share one master SendAndSignTracking list across multiple SharePoint sites and surface Send and Sign inside Microsoft Teams.",
     "diataxis": "how-to",
     "audience": [
       "admin"
@@ -198,11 +198,11 @@
     "headings": [
       "1. How Tracking Site Resolution Works",
       "2. Set or Change Your Central Hub Site",
-      "3. Add Send & Sign to Microsoft Teams",
+      "3. Add Send and Sign to Microsoft Teams",
       "4. Isolating a Specific Department Site (Optional)",
       "Next Steps"
     ],
-    "excerpt": "# Central Hub Site & Microsoft Teams Integration Organisations frequently work across multiple SharePoint sites (Sales, HR, Operations) as well as Microsoft Teams. Without a shared tracking hub, Teams personal apps default to the tenant root site while individual department sites look at separate lists. Send & Sign sol"
+    "excerpt": "# Central Hub Site & Microsoft Teams Integration Organisations frequently work across multiple SharePoint sites (Sales, HR, Operations) as well as Microsoft Teams. Without a shared tracking hub, Teams personal apps default to the tenant root site while individual department sites look at separate lists. Send and Sign sol"
   },
   {
     "slug": "/docs/admin/audit-archiving-and-permissions",
@@ -256,11 +256,11 @@
     "headings": [
       "1. Check Your Installed Version & Update Alerts",
       "2. Upgrade spfx-send-and-sign.sppkg (Zero Data Loss)",
-      "3. Cleanly Uninstall Send & Sign",
+      "3. Cleanly Uninstall Send and Sign",
       "What Remains Inside Your Tenant",
       "Next Steps"
     ],
-    "excerpt": "# Updating & Cleanly Uninstalling Send & Sign upgrades and uninstalls cleanly through your standard SharePoint App Catalog. Every solution ID and web part GUID stays constant across releases, so upgrading never breaks existing pages or tracking lists. --- ## 1. Check Your Installed Version & Update Alerts - Inside Admi"
+    "excerpt": "# Updating & Cleanly Uninstalling Send and Sign upgrades and uninstalls cleanly through your standard SharePoint App Catalog. Every solution ID and web part GUID stays constant across releases, so upgrading never breaks existing pages or tracking lists. --- ## 1. Check Your Installed Version & Update Alerts - Inside Admi"
   },
   {
     "slug": "/docs/user-guide/picking-documents-and-word-conversion",
@@ -279,7 +279,7 @@
       "4. Adding Supporting Email Attachments (Step 2)",
       "Next Steps"
     ],
-    "excerpt": "# Selecting Documents, Word Conversion & Attachments Send & Sign uses a dedicated 2-step New Document workspace (Send-and-Sign-New-Envelope.aspx, or the + New envelope wizard) so staff never have to download files to their computer before sending. --- ## 1. Browse SharePoint Without Leaving Microsoft 365 1. Open New Do"
+    "excerpt": "# Selecting Documents, Word Conversion & Attachments Send and Sign uses a dedicated 2-step New Document workspace (Send-and-Sign-New-Envelope.aspx, or the + New envelope wizard) so staff never have to download files to their computer before sending. --- ## 1. Browse SharePoint Without Leaving Microsoft 365 1. Open New Do"
   },
   {
     "slug": "/docs/user-guide/recipients-routing-and-sender-signs",
@@ -360,7 +360,7 @@
       "4. Revoke an Active Envelope",
       "Next Steps"
     ],
-    "excerpt": "# Edit In-Flight Envelopes & 90-Day Revise & Re-Issue Spotted a typo in a client's email address after hitting send, or need to update a clause after a client declined? Send & Sign gives you four clean actions from the Dashboard's ... (Actions) menu—without breaking audit integrity. --- ## 1. Choose the Right Action | "
+    "excerpt": "# Edit In-Flight Envelopes & 90-Day Revise & Re-Issue Spotted a typo in a client's email address after hitting send, or need to update a clause after a client declined? Send and Sign gives you four clean actions from the Dashboard's ... (Actions) menu—without breaking audit integrity. --- ## 1. Choose the Right Action | "
   },
   {
     "slug": "/docs/user-guide/audit-trail-and-html-verification",
@@ -386,7 +386,7 @@
     "slug": "/docs/user-guide/sharepoint-mobile-and-teams",
     "sectionId": "user-guide",
     "sectionTitle": "Sending & Managing Envelopes",
-    "title": "Using Send & Sign in Microsoft Teams & SharePoint Mobile",
+    "title": "Using Send and Sign in Microsoft Teams & SharePoint Mobile",
     "description": "Send, track, remind, and manage agreements from Microsoft Teams Personal Apps, Channel Tabs, and the SharePoint Mobile App on iOS and Android.",
     "diataxis": "how-to",
     "audience": [
@@ -394,12 +394,12 @@
       "admin"
     ],
     "headings": [
-      "1. Using Send & Sign Inside Microsoft Teams",
-      "2. Using Send & Sign in the SharePoint Mobile App (iOS & Android)",
+      "1. Using Send and Sign Inside Microsoft Teams",
+      "2. Using Send and Sign in the SharePoint Mobile App (iOS & Android)",
       "3. Signing Your Own Copy from Mobile or Teams",
       "Next Steps"
     ],
-    "excerpt": "# Using Send & Sign in Microsoft Teams & SharePoint Mobile Your team does not have to be at a desktop browser in SharePoint to send a contract or chase a signature. The same spfx-send-and-sign.sppkg package works natively in Microsoft Teams and the SharePoint Mobile App (iOS and Android) with zero extra downloads. --- "
+    "excerpt": "# Using Send and Sign in Microsoft Teams & SharePoint Mobile Your team does not have to be at a desktop browser in SharePoint to send a contract or chase a signature. The same spfx-send-and-sign.sppkg package works natively in Microsoft Teams and the SharePoint Mobile App (iOS and Android) with zero extra downloads. --- "
   },
   {
     "slug": "/docs/branding-and-proposals/organisation-branding-and-profiles",
@@ -417,7 +417,7 @@
       "3. Live 5-Surface Preview & Test Email",
       "Next Steps"
     ],
-    "excerpt": "# Organisation Branding, Profiles & Client Experience Custom & Premium Branding is included on every Send & Sign plan—including Free. Make every email, verification screen, signing page, and A4 Certificate reflect your own organisation's identity using Send and Sign — Branding (Send-and-Sign-Branding.aspx). > [!NOTE] >"
+    "excerpt": "# Organisation Branding, Profiles & Client Experience Custom & Premium Branding is included on every Send and Sign plan—including Free. Make every email, verification screen, signing page, and A4 Certificate reflect your own organisation's identity using Send and Sign — Branding (Send-and-Sign-Branding.aspx). > [!NOTE] >"
   },
   {
     "slug": "/docs/branding-and-proposals/custom-return-filenames",
@@ -436,7 +436,7 @@
       "2. Safety & Non-Overwriting Guarantees",
       "Next Steps"
     ],
-    "excerpt": "# Custom SharePoint Return Filename Patterns By default, Send & Sign saves completed documents back into your originating SharePoint folder as {OriginalName}_Signed.pdf (or {OriginalName}_Signed.html for interactive proposals), leaving the original file untouched. SharePoint Administrators can customise this pattern in"
+    "excerpt": "# Custom SharePoint Return Filename Patterns By default, Send and Sign saves completed documents back into your originating SharePoint folder as {OriginalName}_Signed.pdf (or {OriginalName}_Signed.html for interactive proposals), leaving the original file untouched. SharePoint Administrators can customise this pattern in"
   },
   {
     "slug": "/docs/branding-and-proposals/interactive-html-proposals",
@@ -474,14 +474,14 @@
       "2. Convert a PDF in 4 Steps",
       "Next Steps"
     ],
-    "excerpt": "# Transform with Claude Document Studio Transform with Claude is an optional Document Studio built into Send & Sign for Tier 3 (100 transforms + 500 refinements/month) and Custom plans. It turns an existing static .pdf quote or commercial proposal into a responsive, interactive HTML5 proposal with selectable options an"
+    "excerpt": "# Transform with Claude Document Studio Transform with Claude is an optional Document Studio built into Send and Sign for Tier 3 (100 transforms + 500 refinements/month) and Custom plans. It turns an existing static .pdf quote or commercial proposal into a responsive, interactive HTML5 proposal with selectable options an"
   },
   {
     "slug": "/docs/signing/signer-overview",
     "sectionId": "signing",
     "sectionTitle": "Signer Guide",
     "title": "How Signing Works (No Microsoft Account Needed)",
-    "description": "What external signers can expect when opening a Send & Sign link: zero logins, 3-step verification, mobile-friendly signing, and your own signed copy.",
+    "description": "What external signers can expect when opening a Send and Sign link: zero logins, 3-step verification, mobile-friendly signing, and your own signed copy.",
     "diataxis": "tutorial",
     "audience": [
       "signer"
@@ -494,14 +494,14 @@
       "Step 3 — Sign & Confirm",
       "Next Steps"
     ],
-    "excerpt": "# How Signing Works (No Microsoft Account Needed) Received an email asking you to sign a document with Send & Sign? You do not need a Microsoft 365 account, a password, or any app download. Everything works directly in Chrome, Edge, or Safari on your phone, tablet, or computer. --- ## Before You Start - Keep access to "
+    "excerpt": "# How Signing Works (No Microsoft Account Needed) Received an email asking you to sign a document with Send and Sign? You do not need a Microsoft 365 account, a password, or any app download. Everything works directly in Chrome, Edge, or Safari on your phone, tablet, or computer. --- ## Before You Start - Keep access to "
   },
   {
     "slug": "/docs/signing/identity-verification-otp-passkeys",
     "sectionId": "signing",
     "sectionTitle": "Signer Guide",
     "title": "Email Codes, Access Codes & Passkeys",
-    "description": "How Send & Sign's three-layer verification works for external signers, what happens after 5 wrong guesses, and how to fall back if you lose your passkey.",
+    "description": "How Send and Sign's three-layer verification works for external signers, what happens after 5 wrong guesses, and how to fall back if you lose your passkey.",
     "diataxis": "how-to",
     "audience": [
       "signer",
@@ -515,7 +515,7 @@
       "Important Passkey Rules",
       "Next Steps"
     ],
-    "excerpt": "# Email Codes, Access Codes & Passkeys Every document sent through Send & Sign is protected before you see a single page. Depending on how the sender configured the envelope, you will complete one, two, or three quick verification checks on https://sign.sendandsign.com.au. > [!NOTE] > Why verification belongs to your c"
+    "excerpt": "# Email Codes, Access Codes & Passkeys Every document sent through Send and Sign is protected before you see a single page. Depending on how the sender configured the envelope, you will complete one, two, or three quick verification checks on https://sign.sendandsign.com.au. > [!NOTE] > Why verification belongs to your c"
   },
   {
     "slug": "/docs/signing/review-place-and-sign",
@@ -555,7 +555,7 @@
       "Quick File Fingerprint Check (SHA-256)",
       "Next Steps"
     ],
-    "excerpt": "# Declining, Requesting Paper Signing & Evidence Packs You are always in control when reviewing an agreement in Send & Sign—whether you want to decline, switch to paper, or keep independent proof of what you signed. --- ## 1. Declining to Sign 1. On the signing page (https://sign.sendandsign.com.au), open Decline to si"
+    "excerpt": "# Declining, Requesting Paper Signing & Evidence Packs You are always in control when reviewing an agreement in Send and Sign—whether you want to decline, switch to paper, or keep independent proof of what you signed. --- ## 1. Declining to Sign 1. On the signing page (https://sign.sendandsign.com.au), open Decline to si"
   },
   {
     "slug": "/docs/security-and-compliance/m365-package-and-permission-safety",
@@ -616,17 +616,17 @@
       "1. Exact Signing Bridge Deletion Schedule",
       "2. What Is Never Stored on Disk",
       "3. Encryption & Plain Security Boundaries",
-      "4. What Happens When You Uninstall Send & Sign",
+      "4. What Happens When You Uninstall Send and Sign",
       "Next Steps"
     ],
-    "excerpt": "# Data Retention & Automatic Deletion Schedule Send & Sign treats the external Signing Bridge (https://bridge.sendandsign.com.au) as a short-lived encrypted courier, never a permanent document repository. Your Microsoft 365 SharePoint Online tenant is always your permanent system of record. > [!NOTE] > Hosting disclosu"
+    "excerpt": "# Data Retention & Automatic Deletion Schedule Send and Sign treats the external Signing Bridge (https://bridge.sendandsign.com.au) as a short-lived encrypted courier, never a permanent document repository. Your Microsoft 365 SharePoint Online tenant is always your permanent system of record. > [!NOTE] > Hosting disclosu"
   },
   {
     "slug": "/docs/security-and-compliance/hosting-and-subprocessors",
     "sectionId": "security-and-compliance",
     "sectionTitle": "Security & Compliance",
     "title": "Hosting Location & Sub-Processors",
-    "description": "Transparent disclosure of where Send & Sign runs today (Jakarta VPS for shared bridge, M365 tenant for permanent storage), sub-processors, and optional AU Azure hosting.",
+    "description": "Transparent disclosure of where Send and Sign runs today (Jakarta VPS for shared bridge, M365 tenant for permanent storage), sub-processors, and optional AU Azure hosting.",
     "diataxis": "reference",
     "audience": [
       "security",
@@ -638,14 +638,14 @@
       "3. AI Transparency Summary (APP 1.7–1.9)",
       "Next Steps"
     ],
-    "excerpt": "# Hosting Location & Sub-Processors Send & Sign discloses its exact hosting locations and sub-processors plainly so Australian privacy officers and IT security reviewers can evaluate Australian Privacy Principle 8 (APP 8) and APP 1.7–1.9 obligations accurately. --- ## 1. Where Your Data Lives | Component | Hosting Loca"
+    "excerpt": "# Hosting Location & Sub-Processors Send and Sign discloses its exact hosting locations and sub-processors plainly so Australian privacy officers and IT security reviewers can evaluate Australian Privacy Principle 8 (APP 8) and APP 1.7–1.9 obligations accurately. --- ## 1. Where Your Data Lives | Component | Hosting Loca"
   },
   {
     "slug": "/docs/security-and-compliance/australian-eta-1999-compliance",
     "sectionId": "security-and-compliance",
     "sectionTitle": "Security & Compliance",
     "title": "Australian Electronic Signature Law (ETA 1999 s 10)",
-    "description": "How Send & Sign satisfies Identity, Intention, Reliability, and Consent under Australia's Electronic Transactions Act 1999 (Cth) s 10 and records evidence on every document.",
+    "description": "How Send and Sign satisfies Identity, Intention, Reliability, and Consent under Australia's Electronic Transactions Act 1999 (Cth) s 10 and records evidence on every document.",
     "diataxis": "explanation",
     "audience": [
       "security",
@@ -653,13 +653,13 @@
       "sender"
     ],
     "headings": [
-      "1. How Send & Sign Meets the Four Statutory Elements",
+      "1. How Send and Sign Meets the Four Statutory Elements",
       "Addressing Shared-Login Risks (Williams v Crocker)",
       "2. What Appears on Every Certificate of Electronic Signature",
-      "3. Plain Boundaries: What Send & Sign Does Not Do",
+      "3. Plain Boundaries: What Send and Sign Does Not Do",
       "Next Steps"
     ],
-    "excerpt": "# Australian Electronic Signature Law (ETA 1999 s 10) Send & Sign is engineered specifically for Australian simple commercial contracts under *s 10 of the Electronic Transactions Act 1999 (Cth)** and its matching state and territory Acts (NSW, VIC, QLD, SA, WA, TAS, ACT, and NT). > [!NOTE] > General information only, n"
+    "excerpt": "# Australian Electronic Signature Law (ETA 1999 s 10) Send and Sign is engineered specifically for Australian simple commercial contracts under *s 10 of the Electronic Transactions Act 1999 (Cth)** and its matching state and territory Acts (NSW, VIC, QLD, SA, WA, TAS, ACT, and NT). > [!NOTE] > General information only, n"
   },
   {
     "slug": "/docs/reference/error-codes-and-troubleshooting",
@@ -701,14 +701,14 @@
       "4. Supported Australian Timezones & Proposal Currencies",
       "Next Steps"
     ],
-    "excerpt": "# System Limits, Supported Formats & Timezones This page consolidates every hard limit, timeout, and supported standard in Send & Sign (sppkg v2.2.6.0 / Signing Bridge v2.9.5). --- ## 1. File Formats & Payload Limits | Item | Limit / Specification | Notes | |---|---|---| | Signing Bridge JSON payload limit | 25 MiB | S"
+    "excerpt": "# System Limits, Supported Formats & Timezones This page consolidates every hard limit, timeout, and supported standard in Send and Sign (sppkg v2.2.6.0 / Signing Bridge v2.9.5). --- ## 1. File Formats & Payload Limits | Item | Limit / Specification | Notes | |---|---|---| | Signing Bridge JSON payload limit | 25 MiB | S"
   },
   {
     "slug": "/docs/reference/release-notes",
     "sectionId": "reference",
     "sectionTitle": "Troubleshooting & Reference",
     "title": "Release Notes & Version History",
-    "description": "Customer-facing release notes for the Send & Sign SharePoint package (spfx-send-and-sign.sppkg), Signing Bridge, and Signing Portal.",
+    "description": "Customer-facing release notes for the Send and Sign SharePoint package (spfx-send-and-sign.sppkg), Signing Bridge, and Signing Portal.",
     "diataxis": "reference",
     "audience": [
       "admin",
