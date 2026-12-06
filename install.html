@@ -113,7 +113,7 @@
     <div class="container">
       <div class="hero-panel">
         <div class="ig-badges">
-          <span class="badge-pill badge-live"><span class="dot"></span> Package 2.0.31.0</span>
+          <span class="badge-pill badge-live"><span class="dot"></span> Package 2.2.5.0</span>
           <span class="badge-pill">3–5 minutes</span>
           <span class="badge-pill">No PowerShell required</span>
         </div>
@@ -230,7 +230,7 @@
               <span class="ig-status">Not started</span><span class="ig-chev" aria-hidden="true"></span>
             </button>
             <div class="ig-step-body">
-              <p><a class="text-link" href="https://sign.sendandsign.online/downloads/spfx-send-and-sign.sppkg" target="_blank" rel="noopener">Download <code>spfx-send-and-sign.sppkg</code></a> (version 2.0.31.0).</p>
+              <p><a class="text-link" href="https://sign.sendandsign.online/downloads/spfx-send-and-sign.sppkg" target="_blank" rel="noopener">Download <code>spfx-send-and-sign.sppkg</code></a> (version 2.2.5.0).</p>
               <div class="ig-subcard">
                 <h3 class="title-sm">Recommended for IT teams: verify the download</h3>
                 <p class="body-sm">Compare the file's SHA-256 with the <code>sha256</code> value in the <a class="text-link" href="https://sign.sendandsign.online/downloads/sppkg-manifest.json" target="_blank" rel="noopener">package manifest</a>. In PowerShell:</p>
@@ -314,7 +314,7 @@ foreach ($req in $pending) {
               <div class="ig-checks" data-group="s3">
                 <label class="ig-check"><input type="checkbox" data-key="s3-1"><span>Open the site where your team will manage agreements, e.g. <span class="mono">https://<span class="ig-t">&lt;your-tenant&gt;</span>.sharepoint.com/sites/SendAndSign</span> or an existing hub.</span></label>
                 <label class="ig-check"><input type="checkbox" data-key="s3-2"><span>Create a modern page (<strong>+ New → Page → Blank</strong>) or click <strong>Edit</strong>.</span></label>
-                <label class="ig-check"><input type="checkbox" data-key="s3-3"><span>Click <strong>+</strong>, search for <code>SendAndSign</code> (under <strong>Advanced</strong>) and add it.</span></label>
+                <label class="ig-check"><input type="checkbox" data-key="s3-3"><span>Click <strong>+</strong>, search for <code>Send and Sign</code> (under <strong>Advanced</strong>) and add <strong>Send and Sign — Home</strong> (or <code>SendAndSign</code> for a single all-in-one page or Teams tab). Optional: click <strong>Create &amp; link 5 pages on this site</strong> on the Home or Admin web part to create the Home, Dashboard, New Document, Branding and Admin pages in one click.</span></label>
                 <label class="ig-check"><input type="checkbox" data-key="s3-4"><span><em>Optional:</em> open the web part’s properties to check the default addresses below.</span></label>
                 <label class="ig-check"><input type="checkbox" data-key="s3-5"><span>Click <strong>Publish</strong>, then open the page as a <strong>Site Administrator or Site Owner</strong>.</span></label>
                 <label class="ig-check"><input type="checkbox" data-key="s3-6"><span>Wait for the <strong>green confirmation banner</strong>.</span></label>
@@ -396,21 +396,21 @@ foreach ($req in $pending) {
   <!-- PLANS -->
   <section class="section anchor-offset" id="trial" style="padding-top:0">
     <div class="container">
-      <div class="section-head"><p class="eyebrow">Licence &amp; plan</p><h2 class="display-md">Every tenant starts on a 14-day Tier 2 trial.</h2><p class="lead">The trial includes multi-signer routing for up to 20 signers per envelope. Pricing is a flat monthly or annual fee per Microsoft 365 tenant, not per user.</p></div>
+      <div class="section-head"><p class="eyebrow">Licence &amp; billing</p><h2 class="display-md">Every tenant starts on a 14-day Tier 2 trial.</h2><p class="lead">The trial includes multi-signer routing for up to 20 signers per envelope. Pricing is a flat monthly or annual fee per Microsoft 365 tenant, not per user.</p></div>
       <div class="data-table-wrap" tabindex="0" role="region" aria-label="Plans">
         <table class="data-table">
           <thead><tr><th scope="col">Plan</th><th scope="col">What’s included</th></tr></thead>
           <tbody>
-            <tr><td><strong>Free</strong></td><td>Single-signer signing for one tenant, up to 20 PDF envelopes a month. For solo workers and teams of two or three</td></tr>
-            <tr><td><strong>Tier 1</strong></td><td>Single-signer PDF signing, email code check, certificate, verified save-back, dashboard, automatic reminders every 2, 3, 5 or 7 days or off, link expiry of 7 to 90 days, your own signed file name pattern, Australian state time zones, manual reminders, editing sent envelopes and re-issuing finished ones, hub and Teams, audit archiving, CC recipients</td></tr>
+            <tr><td><strong>Free</strong></td><td>Single-signer signing for one tenant, up to 20 PDF envelopes a month, with automatic reminders, link expiry, Australian time zones with day/month/year dates, hub and Teams and audit archiving. For solo workers and teams of two or three</td></tr>
+            <tr><td><strong>Tier 1</strong></td><td>Single-signer PDF signing, email code check, certificate, verified save-back, dashboard, automatic reminders every 2, 3, 5 or 7 days or off, link expiry of 7 to 90 days, your own signed file name pattern, Australian state time zones, manual reminders, editing sent envelopes and re-issuing finished ones, hub and Teams, audit archiving, interactive HTML proposals, CC recipients</td></tr>
             <tr><td><strong>Tier 2</strong></td><td>Tier 1 plus multi-signer routing (parallel or sequential, up to 20 recipients per envelope)</td></tr>
-            <tr><td><strong>Tier 3</strong></td><td>Tier 2 plus interactive HTML proposals, <a class="text-link" href="/transform-with-claude">Transform with Claude</a> (voluntary): 100 transforms a month, 5 refinements each</td></tr>
+            <tr><td><strong>Tier 3</strong></td><td>Tier 2 plus <a class="text-link" href="/transform-with-claude">Transform with Claude</a> (voluntary): 100 transforms a month, 5 refinements each</td></tr>
             <tr><td><strong>Custom</strong></td><td>Tier 3 plus custom Claude limits, or <a class="text-link" href="/custom-implementation">your own signing bridge in Australian Azure</a></td></tr>
           </tbody>
         </table>
       </div>
       <div class="grid grid-2 mt-xl">
-        <div class="content-card"><h3 class="title-md">Upgrade or renew inside SharePoint</h3><p>A Global or SharePoint Administrator opens <strong>Admin → Licence &amp; plan</strong> to start a monthly or annual Stripe checkout (Tiers 1 to 3), open the Stripe customer portal for cards and GST tax invoices, or enter a single-use <code>SS-</code> activation key.</p></div>
+        <div class="content-card"><h3 class="title-md">Upgrade or renew inside SharePoint</h3><p>A Global or SharePoint Administrator opens <strong>Admin → Licence &amp; billing</strong> to start a monthly or annual Stripe checkout (Tiers 1 to 3), open the Stripe customer portal for cards and GST tax invoices, or enter a single-use <code>SS-</code> activation key.</p></div>
         <div class="content-card"><h3 class="title-md">If payment is late or a trial ends</h3><p>Late renewals keep full access for 7 days, then 30 days read-only. Ended trials also get 30 days read-only. Envelopes already sent can still be signed and saved back; new sends stop.</p></div>
       </div>
       <div class="btn-row mt-lg"><a class="btn btn-primary" href="/pricing">Compare plans</a><a class="btn btn-secondary" href="https://sign.sendandsign.online/setup" target="_blank" rel="noopener">Open the Setup Hub</a></div>
@@ -434,7 +434,7 @@ foreach ($req in $pending) {
         </table>
       </div>
       <div class="grid grid-3 mt-xl">
-        <div class="content-card"><h3 class="title-md">Protection</h3><p>TLS 1.3 in transit and AES-256-GCM encryption for each envelope. Signing links, session IDs, download links and one-time codes are stored only as hashes.</p></div>
+        <div class="content-card"><h3 class="title-md">Protection</h3><p>TLS 1.2 or 1.3 in transit and AES-256-GCM encryption for each envelope. Signing links, session IDs, download links and one-time codes are stored only as hashes.</p></div>
         <div class="content-card"><h3 class="title-md">Hosting</h3><p>The bridge and its email service run on Hostinger outside Australia. We don’t claim Australian hosting. <a class="text-link" href="/signing-bridge">Full signing bridge disclosure</a>.</p></div>
         <div class="content-card"><h3 class="title-md">AI is optional</h3><p>Core signing never uses AI. Only when a user runs Transform with Claude is the chosen document sent to Anthropic in the United States. It is never used to train AI models and Anthropic deletes it within 30 days (<a class="text-link" href="/transform-with-claude#ai-privacy">details</a>). <a class="text-link" href="/transform-with-claude">What is sent and kept</a>.</p></div>
       </div>
@@ -461,7 +461,7 @@ foreach ($req in $pending) {
         <details><summary>“The requested permission isn’t valid”</summary><p>Consent isn’t complete. A Global Administrator completes the <a class="text-link" href="https://sign.sendandsign.online/api/auth/consent" target="_blank" rel="noopener">consent page</a>, then in <strong>API access</strong> press <code>F5</code> and click <strong>Approve</strong>.</p></details>
         <details><summary><code>TENANT_NOT_ONBOARDED</code> or a Setup Doctor prompt</summary><p>Click <strong>Connect Microsoft 365</strong> on the Setup Doctor card, or open the <a class="text-link" href="https://sign.sendandsign.online/setup" target="_blank" rel="noopener">Setup Hub</a>, as a Global Administrator.</p></details>
         <details><summary><code>AADSTS65001</code> or a missing <code>esign-api</code> token</summary><p>A permission is still pending. In <strong>SharePoint Admin Center → Advanced → API access</strong> approve <code>esign-api / Envelope.ReadWrite</code> and the three Microsoft Graph scopes.</p></details>
-        <details><summary><code>ADMIN_ROLE_REQUIRED</code> when entering a licence key</summary><p>Use a Global or SharePoint Administrator account. If newly promoted, sign out and in again, then enter the key under <strong>Admin → Licence &amp; plan</strong>.</p></details>
+        <details><summary><code>ADMIN_ROLE_REQUIRED</code> when entering a licence key</summary><p>Use a Global or SharePoint Administrator account. If newly promoted, sign out and in again, then enter the key under <strong>Admin → Licence &amp; billing</strong>.</p></details>
         <details><summary>A large PDF won’t upload</summary><p>Compress it to 18 MB or less before sending.</p></details>
         <details><summary>Status is Signed but the signed file isn’t in the folder yet</summary><p>A user with write access to that folder needs to open the Send &amp; Sign dashboard and click <strong>Refresh</strong>.</p></details>
         <details><summary>Still stuck?</summary><p><a class="text-link" href="/contact">Contact us</a> and we’ll help you finish.</p></details>

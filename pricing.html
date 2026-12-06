@@ -48,7 +48,7 @@
             "price": "30",
             "priceCurrency": "AUD",
             "priceSpecification": { "@type": "UnitPriceSpecification", "price": "30", "priceCurrency": "AUD", "valueAddedTaxIncluded": false },
-            "description": "Core SharePoint & Teams e-signing with no monthly envelope cap, 6-digit email verification, multi-page certificate, and same-folder save-back.",
+            "description": "Core SharePoint & Teams e-signing with no monthly envelope cap, interactive HTML proposals, 6-digit email verification, multi-page certificate, and same-folder save-back.",
             "url": "https://sendandsign.online/pricing"
           },
           {
@@ -66,7 +66,7 @@
             "price": "240",
             "priceCurrency": "AUD",
             "priceSpecification": { "@type": "UnitPriceSpecification", "price": "240", "priceCurrency": "AUD", "valueAddedTaxIncluded": false },
-            "description": "Everything in Tier 2 plus interactive HTML proposals, optional Transform with Claude Document Studio (up to 100 PDF-to-HTML proposal transforms per month).",
+            "description": "Everything in Tier 2 plus optional Transform with Claude Document Studio (up to 100 PDF-to-HTML proposal transforms per month).",
             "url": "https://sendandsign.online/pricing"
           }
         ]
@@ -177,6 +177,9 @@
                 <li>6-digit email verification &amp; multi-page certificate</li>
                 <li><a class="text-link" href="/signer-verification">Two-factor access code &amp; passkeys</a> for signers</li>
                 <li>Same-folder save-back &amp; live dashboard</li>
+                <li>Reminders and link expiry set per envelope</li>
+                <li>DD/MM/YYYY dates in your Australian state time zone</li>
+                <li>Central hub across SharePoint sites &amp; Teams, and admin-only audit ledger archiving</li>
               </ul>
               <p class="muted body-sm mt-md">Need more than 20 PDF envelopes a month or more than one signer? Upgrade inside SharePoint at any time.</p>
             </div>
@@ -202,8 +205,7 @@
             <li>Same-folder save-back &amp; live dashboard</li>
             <li>Reminders and link expiry set per envelope</li>
             <li>DD/MM/YYYY dates in your Australian state time zone</li>
-            <li>Central hub across SharePoint sites &amp; Teams</li>
-            <li>Admin-only audit ledger archiving</li>
+            <li><strong>Interactive HTML proposals:</strong> clients tick options and pick pricing while AUD and GST totals recalculate</li>
           </ul>
           <button class="btn btn-secondary stripe-btn" data-tier="tier1" type="button" style="width:100%;cursor:pointer;">Subscribe</button>
           <a class="center muted body-sm" href="https://sign.sendandsign.online/setup" style="display:block;margin-top:10px;text-decoration:underline;">or try Tier 2 free for 14 days</a>
@@ -231,7 +233,7 @@
           <span class="badge-pill badge-on-dark"><span class="dot"></span> Most complete</span>
           <h2 class="title-lg">Tier 3</h2>
           <div class="price" id="price-tier3">$240 <span class="price-cycle" style="font-size:15px;font-weight:500;opacity:.8">+ GST / month</span></div>
-          <p id="sub-tier3">Adds interactive HTML proposals and optional Transform with Claude.</p>
+          <p id="sub-tier3">Adds optional Transform with Claude for turning PDF quotes into interactive proposals.</p>
           <ul class="check-list">
             <li>Everything in Tier 2 (no monthly envelope cap)</li>
             <li>Word (<code>.docx</code>) to PDF conversion</li>
@@ -239,7 +241,6 @@
             <li><a class="text-link" href="/branding-and-settings">Branding</a>: your logo, colours, welcome message, contact card &amp; brand profiles</li>
             <li>Organisation settings: signature footer, default timezone &amp; file naming</li>
             <li><strong>Transform with Claude:</strong> up to 100 PDF-to-HTML proposal transforms per month</li>
-            <li><strong>Interactive HTML proposals:</strong> clients tick options and pick pricing while AUD and GST totals recalculate</li>
             <li>Built-in text-fidelity check before sending</li>
             <li>Optional: runs only when your team chooses it, after an on-screen notice. <a href="/transform-with-claude" style="color:inherit">How it handles your data</a></li>
           </ul>
@@ -271,7 +272,7 @@
         your Microsoft 365 sending limits. The Free plan allows 20 PDF envelopes a month. Word-to-PDF conversion, envelope editing and re-issue, branding and organisation settings are included on every plan, including Free. The only other plan allowance is 100 <em>Transform with Claude</em>
         PDF-to-HTML transforms per month on Tier 3 (custom allowances available on Custom plans). <em>Transform with Claude</em> is optional and runs only when someone on your team chooses to use it, after an on-screen notice: when used, the PDF you select is sent to
         Anthropic in the United States, is never used to train AI models and is deleted by Anthropic within 30 days (<a class="text-link" href="/transform-with-claude#ai-privacy">details</a>). A Global or SharePoint Administrator can upgrade or renew inside
-        SharePoint under <em>Admin → Licence &amp; plan</em>, by Stripe checkout or activation key.</p>
+        SharePoint under <em>Admin → Licence &amp; billing</em>, by Stripe checkout or activation key.</p>
     </section>
 
     <section class="section" style="padding-top:0" aria-labelledby="pledge-title">

@@ -145,7 +145,6 @@
           </tbody>
         </table>
       </div>
-      <p class="fine mt-md">Zoho CRM extension users: when a user signs in to Microsoft 365 from Zoho, our server also holds temporary Microsoft access in memory for under an hour. It is never saved.</p>
     </div>
   </section>
 
@@ -177,7 +176,7 @@
         <table class="data-table stack">
           <thead><tr><th scope="col">Sub-processor</th><th scope="col">Service</th><th scope="col">Location</th><th scope="col">Safeguards</th></tr></thead>
           <tbody>
-            <tr><td>Hostinger</td><td data-label="Service">Signing bridge and portal server; transactional email</td><td data-label="Location">Server: Jakarta, Indonesia. Email: outside Australia</td><td data-label="Safeguards">Encrypted at rest (AES-256-GCM) and in transit (TLS 1.3); short automatic deletion periods; no SharePoint access</td></tr>
+            <tr><td>Hostinger</td><td data-label="Service">Signing bridge and portal server; transactional email</td><td data-label="Location">Server: Jakarta, Indonesia. Email: outside Australia</td><td data-label="Safeguards">Encrypted at rest (AES-256-GCM) and in transit (TLS 1.2 or 1.3); short automatic deletion periods; no SharePoint access</td></tr>
             <tr><td>Anthropic, PBC<br><span class="body-sm muted">Optional, Tier 3 only</span></td><td data-label="Service">Transform with Claude layout conversion</td><td data-label="Location">United States</td><td data-label="Safeguards">Commercial API terms; <strong>never used to train AI models</strong>; only runs when a user clicks it; human review recorded in the audit trail. <a class="text-link" href="/transform-with-claude#ai-privacy">Details</a></td></tr>
             <tr><td>Stripe</td><td data-label="Service">Subscription billing and invoices</td><td data-label="Location">United States and global</td><td data-label="Safeguards">PCI DSS Level 1. Receives billing details only, never contract documents</td></tr>
           </tbody>
