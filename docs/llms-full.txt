@@ -1,4 +1,4 @@
-<!-- URL: https://sendandsign.online/docs | Title: Send & Sign Documentation | Verified: 2026-12-06 -->
+<!-- URL: https://sendandsign.com.au/docs | Title: Send & Sign Documentation | Verified: 2026-12-06 -->
 
 # Send & Sign Documentation
 
@@ -6,7 +6,7 @@
 Send & Sign is a SharePoint-native electronic signature application built for Australian simple commercial contracts under s 10 of the *Electronic Transactions Act 1999 (Cth)*. Your Microsoft 365 team works inside SharePoint or Microsoft Teams, while external clients sign on any browser with zero Microsoft accounts or passwords.
 
 > [!NOTE]
-> **Current SharePoint Package (`spfx-send-and-sign.sppkg`):** **`v2.2.5.0`** (`6` bundled web parts, `4` delegated scopes). Always verify live release metadata and SHA-256 checksums against `https://sign.sendandsign.online/downloads/sppkg-manifest.json`.
+> **Current SharePoint Package (`spfx-send-and-sign.sppkg`):** **`v2.2.6.0`** (`6` bundled web parts, `4` delegated scopes). Always verify live release metadata and SHA-256 checksums against `https://sign.sendandsign.com.au/downloads/sppkg-manifest.json`.
 
 ---
 
@@ -25,7 +25,7 @@ Choose the path that matches what you are doing today:
 
 ## Top 8 Tasks
 
-1. **[Install Send & Sign in 5 minutes](/docs/getting-started/quick-start-for-admins)** — Grant Entra admin consent, upload `spfx-send-and-sign.sppkg` (`v2.2.5.0`), and complete the 60-second test contract.
+1. **[Install Send & Sign in 5 minutes](/docs/getting-started/quick-start-for-admins)** — Grant Entra admin consent, upload `spfx-send-and-sign.sppkg` (`v2.2.6.0`), and complete the 60-second test contract.
 2. **[Understand the 4 delegated permissions](/docs/admin/entra-consent-and-permissions)** — Inspect `User.Read`, `Mail.Send`, `Sites.Read.All`, and `esign-api / Envelope.ReadWrite`.
 3. **[Deploy `.sppkg` via GUI or `PnP.PowerShell`](/docs/admin/deploy-sppkg-app-catalog)** — Verify the package SHA-256 hash and roll out tenant-wide or to a pilot site.
 4. **[Provision the 5 dedicated SharePoint pages](/docs/admin/web-parts-and-site-pages)** — Use one-click **Create & link 5 pages on this site** or place the all-in-one Teams web part.
@@ -52,11 +52,11 @@ Choose the path that matches what you are doing today:
 
 ## Need IT Sign-Off First?
 
-If you are not a Global Administrator or SharePoint Administrator, open **[https://sign.sendandsign.online/setup](https://sign.sendandsign.online/setup)**, choose **No — Forward Setup Kit to my IT Admin**, and send our 1-page permission and security summary straight to your IT team.
+If you are not a Global Administrator or SharePoint Administrator, open **[https://sign.sendandsign.com.au/setup](https://sign.sendandsign.com.au/setup)**, choose **No — Forward Setup Kit to my IT Admin**, and send our 1-page permission and security summary straight to your IT team.
 
 ---
 
-<!-- URL: https://sendandsign.online/docs/getting-started/how-send-and-sign-works | Title: How Send & Sign Works | Verified: 2026-12-06 -->
+<!-- URL: https://sendandsign.com.au/docs/getting-started/how-send-and-sign-works | Title: How Send & Sign Works | Verified: 2026-12-06 -->
 
 # How Send & Sign Works
 
@@ -76,7 +76,7 @@ SharePoint Online does not allow anonymous external clients to verify their iden
 Send & Sign avoids both risks using a **two-tier architecture**:
 
 1. **Inside Your Microsoft 365 Tenant (SharePoint Framework `spfx-send-and-sign`):** Runs entirely in your signed-in staff member's browser under Microsoft Entra ID SSO. It reads only sites and files that person can already access, sends first invitations from their own Outlook mailbox (`/me/sendMail`), and writes completed signed copies back to SharePoint when the dashboard syncs.
-2. **Outside Your Tenant (Signing Bridge + Zero-Sign-In Signing Portal):** Acts as a short-lived, encrypted courier. It holds zero SharePoint or Microsoft Graph permissions and zero access to your tenant. External clients authenticate against single-use 256-bit links, 6-digit email OTPs, optional Access Codes, and optional WebAuthn Passkeys on `https://sign.sendandsign.online`.
+2. **Outside Your Tenant (Signing Bridge + Zero-Sign-In Signing Portal):** Acts as a short-lived, encrypted courier. It holds zero SharePoint or Microsoft Graph permissions and zero access to your tenant. External clients authenticate against single-use 256-bit links, 6-digit email OTPs, optional Access Codes, and optional WebAuthn Passkeys on `https://sign.sendandsign.com.au`.
 
 ---
 
@@ -88,7 +88,7 @@ Send & Sign avoids both risks using a **two-tier architecture**:
 
 1. **Selection & Fingerprint (Inside SharePoint):** Your staff member picks a `.pdf`, `.docx` (converted to PDF via our isolated, air-gapped LibreOffice container and saved beside the original for confirmation before sending), or interactive `.html` proposal (`Tier 1+`).
 2. **Encrypted Handoff (To Signing Bridge):** The web part registers the envelope over TLS with the Signing Bridge using a short-lived delegated Microsoft Entra token (`esign-api / Envelope.ReadWrite`). Only raw-byte-verified SHA-256 fingerprints and AES-256-GCM encrypted envelope data are stored; raw 256-bit signing links are **never** stored in readable form in SharePoint or on the bridge.
-3. **External Verification & Signing (`sign.sendandsign.online`):**
+3. **External Verification & Signing (`sign.sendandsign.com.au`):**
    - Nothing (neither the document nor other signers' details) is released until the signer completes identity verification in that browser visit.
    - Signers read the document (consent and signing remain locked until the document has loaded), accept the server-owned *Electronic Transactions Act 1999 (Cth)* simple-contract consent, place their signature, and click **Sign and Complete Document**.
    - In **Sequential** routing (`Tier 2+`), the Signing Bridge automatically emails each later signer a fresh link when their turn begins.
@@ -102,7 +102,7 @@ Send & Sign avoids both risks using a **two-tier architecture**:
 | Location | What Lives Here | Access Control |
 |---|---|---|
 | **Your SharePoint Online Tenant** | Original contracts, `_Signed.pdf` / `_Signed.html` copies, `SendAndSignTracking` list (status, SHA-256 hashes, RFC 8785 audit trail, `BridgeEnvelopeId`, hashed token pointers), `SendAndSignSettings` (branding/hub config), and admin-exported archive ledgers. | Controlled strictly by your Microsoft 365 Entra ID and SharePoint permissions. Send & Sign's bridge has **zero** access. |
-| **Signing Bridge (`bridge.sendandsign.online`)** | Temporary AES-256-GCM encrypted envelope copy during signing (`0h` original purge after save-back; `7d` signed copy; `90d` metadata; `12m` safeguard for unsaved signed copies). Currently hosted on a **Hostinger VPS in Jakarta, Indonesia** (custom dedicated Australian Azure hosting is available on Custom plans). | Isolated per Entra Tenant ID (`tid`); every API call requires a verified RS256 Microsoft Entra JWT. |
+| **Signing Bridge (`bridge.sendandsign.com.au`)** | Temporary AES-256-GCM encrypted envelope copy during signing (`0h` original purge after save-back; `7d` signed copy; `90d` metadata; `12m` safeguard for unsaved signed copies). Currently hosted on a **Hostinger VPS in Jakarta, Indonesia** (custom dedicated Australian Azure hosting is available on Custom plans). | Isolated per Entra Tenant ID (`tid`); every API call requires a verified RS256 Microsoft Entra JWT. |
 
 ---
 
@@ -124,7 +124,7 @@ To keep evaluations transparent, note these boundaries of the live product:
 
 ---
 
-<!-- URL: https://sendandsign.online/docs/getting-started/quick-start-for-admins | Title: 5-Minute Admin Quick-Start | Verified: 2026-12-06 -->
+<!-- URL: https://sendandsign.com.au/docs/getting-started/quick-start-for-admins | Title: 5-Minute Admin Quick-Start | Verified: 2026-12-06 -->
 
 # 5-Minute Admin Quick-Start
 
@@ -143,7 +143,7 @@ Confirm you have the two Microsoft 365 admin roles needed for setup:
 - **Step 2 (SharePoint App Catalog & API Access):** **SharePoint Administrator**.
 
 > [!TIP]
-> **Not an administrator?** Open **[https://sign.sendandsign.online/setup](https://sign.sendandsign.online/setup)**, select **No — Forward Setup Kit to my IT Admin**, enter your IT admin's email address, and send them the pre-built Setup Kit (with our 1-page printable approval sheet at `/setup#security-pack`).
+> **Not an administrator?** Open **[https://sign.sendandsign.com.au/setup](https://sign.sendandsign.com.au/setup)**, select **No — Forward Setup Kit to my IT Admin**, enter your IT admin's email address, and send them the pre-built Setup Kit (with our 1-page printable approval sheet at `/setup#security-pack`).
 
 ---
 
@@ -151,7 +151,7 @@ Confirm you have the two Microsoft 365 admin roles needed for setup:
 
 You never need to manually create an Azure App Registration or copy your Tenant ID.
 
-1. Open **[https://sign.sendandsign.online/setup](https://sign.sendandsign.online/setup)** (or go directly to `https://sign.sendandsign.online/api/auth/consent`).
+1. Open **[https://sign.sendandsign.com.au/setup](https://sign.sendandsign.com.au/setup)** (or go directly to `https://sign.sendandsign.com.au/api/auth/consent`).
 2. *(Recommended)* Enter your **Company name**, **Admin or setup contact email**, and **SharePoint tenant name** (for example, `contoso` from `contoso.sharepoint.com`).
    - Supplying your SharePoint tenant name unlocks direct Step 2 buttons straight to your tenant's **App Catalog** and **API access** pages.
 3. Click **Connect with Microsoft 365**, sign in as a **Global Administrator**, and click **Accept** on **`esign-api`**.
@@ -162,7 +162,7 @@ You never need to manually create an Azure App Registration or copy your Tenant 
 
 ## Step 2 — Upload `spfx-send-and-sign.sppkg` & Approve 4 Permissions (~3 Minutes)
 
-1. Download **`spfx-send-and-sign.sppkg`** (`v2.2.5.0`) from Step 2 on **[https://sign.sendandsign.online/setup](https://sign.sendandsign.online/setup)** (or direct from `https://sign.sendandsign.online/downloads/spfx-send-and-sign.sppkg`).
+1. Download **`spfx-send-and-sign.sppkg`** (`v2.2.6.0`) from Step 2 on **[https://sign.sendandsign.com.au/setup](https://sign.sendandsign.com.au/setup)** (or direct from `https://sign.sendandsign.com.au/downloads/spfx-send-and-sign.sppkg`).
 2. Open your **SharePoint Admin Center** (`https://<your-tenant>-admin.sharepoint.com`) and go to **More features → Apps → Open → Manage apps**.
 3. Click **Upload** (or drag and drop `spfx-send-and-sign.sppkg`).
 4. In the **Enable app** panel, select **Enable this app and add it to all sites** *(or **Only enable this app** to pilot on a single site via **Site Contents → + New → App**)*, then click **Enable app**.
@@ -200,7 +200,7 @@ Confirm Microsoft Graph email dispatch, external OTP verification, sealing, and 
 
 1. On **Send and Sign — Home** (or the empty Dashboard), click **Send 60-second test contract to myself** (or **Send 60-Second Test Contract to Myself**).
    - Send & Sign creates a 1-page `SendAndSign_Test_Contract.pdf` inside your site's default Documents library and emails a single-use signing link to your own Microsoft 365 address.
-2. Open the email in Outlook, click the link to open `https://sign.sendandsign.online`, request and enter the **6-digit Email OTP**, read the document, accept consent, draw or type a signature, and click **Sign and Complete Document**.
+2. Open the email in Outlook, click the link to open `https://sign.sendandsign.com.au`, request and enter the **6-digit Email OTP**, read the document, accept consent, draw or type a signature, and click **Sign and Complete Document**.
 3. Return to your SharePoint **Dashboard** and wait up to 30 seconds (or click **Refresh**):
    - The envelope status flips to **Signed**.
    - `SendAndSign_Test_Contract_Signed.pdf` (with the multi-page A4 Certificate appended) appears inside the **exact same SharePoint folder** next to the untouched original `SendAndSign_Test_Contract.pdf`.
@@ -216,7 +216,7 @@ Confirm Microsoft Graph email dispatch, external OTP verification, sealing, and 
 
 ---
 
-<!-- URL: https://sendandsign.online/docs/getting-started/send-your-first-document | Title: Send Your First Document | Verified: 2026-12-06 -->
+<!-- URL: https://sendandsign.com.au/docs/getting-started/send-your-first-document | Title: Send Your First Document | Verified: 2026-12-06 -->
 
 # Send Your First Document
 
@@ -291,7 +291,7 @@ This tutorial walks through sending your first contract from SharePoint—from p
 
 ---
 
-<!-- URL: https://sendandsign.online/docs/getting-started/what-send-and-sign-is-not-for | Title: Supported Documents & Scope Boundaries | Verified: 2026-12-06 -->
+<!-- URL: https://sendandsign.com.au/docs/getting-started/what-send-and-sign-is-not-for | Title: Supported Documents & Scope Boundaries | Verified: 2026-12-06 -->
 
 # Supported Documents & Scope Boundaries
 
@@ -352,7 +352,7 @@ Alongside your primary document for signature, senders can attach read-only refe
 
 ---
 
-<!-- URL: https://sendandsign.online/docs/getting-started/plans-trial-and-billing | Title: Plans, 14-Day Trial & Fair Use | Verified: 2026-12-06 -->
+<!-- URL: https://sendandsign.com.au/docs/getting-started/plans-trial-and-billing | Title: Plans, 14-Day Trial & Fair Use | Verified: 2026-12-06 -->
 
 # Plans, 14-Day Trial & Fair Use
 
@@ -377,7 +377,6 @@ Send & Sign uses **flat per-organisation pricing per Microsoft Entra tenant** wi
 | **Custom Branding & Profiles** | Included | Included | Included | Included | Included |
 | **`$0` OTP, Access Codes & Passkeys** | Included | Included | Included | Included | Included |
 | **Same-folder sync, Central Hub & Audit Archive** | Included | Included | Included | Included | Included |
-| **Reminders, link expiry & DD/MM/YYYY Australian time zones** | Included | Included | Included | Included | Included |
 | **Hosting** | Shared service | Shared service | Shared service | Shared service | Shared **or Dedicated AU Azure option** |
 
 ---
@@ -419,7 +418,7 @@ Send & Sign never cuts off signed or in-flight contracts abruptly:
 
 ---
 
-<!-- URL: https://sendandsign.online/docs/admin/entra-consent-and-permissions | Title: Entra Admin Consent & the 4 Delegated Permissions | Verified: 2026-12-06 -->
+<!-- URL: https://sendandsign.com.au/docs/admin/entra-consent-and-permissions | Title: Entra Admin Consent & the 4 Delegated Permissions | Verified: 2026-12-06 -->
 
 # Entra Admin Consent & the 4 Delegated Permissions
 
@@ -432,7 +431,7 @@ Send & Sign connects to your Microsoft 365 tenant using **Microsoft Entra ID adm
 
 ## Step 1: Grant Microsoft Entra Admin Consent (Global Administrator)
 
-1. Open **[https://sign.sendandsign.online/setup](https://sign.sendandsign.online/setup)** (or go directly to `https://sign.sendandsign.online/api/auth/consent`).
+1. Open **[https://sign.sendandsign.com.au/setup](https://sign.sendandsign.com.au/setup)** (or go directly to `https://sign.sendandsign.com.au/api/auth/consent`).
 2. *(Recommended)* Enter your **Company name**, **Admin or setup contact email**, and **SharePoint tenant name** (`<your-tenant>` from `<your-tenant>.sharepoint.com`).
 3. Click **Connect with Microsoft 365**.
 4. Sign in as a **Global Administrator** (or Cloud Application Administrator) and click **Accept** on **`esign-api`**.
@@ -447,7 +446,7 @@ Send & Sign connects to your Microsoft 365 tenant using **Microsoft Entra ID adm
 
 ## Step 2: Review the 4 Delegated Scopes
 
-When you deploy `spfx-send-and-sign.sppkg` (`v2.2.5.0`) to your App Catalog, SharePoint surfaces the exact **4 delegated permissions** declared in `package-solution.json`:
+When you deploy `spfx-send-and-sign.sppkg` (`v2.2.6.0`) to your App Catalog, SharePoint surfaces the exact **4 delegated permissions** declared in `package-solution.json`:
 
 | API & Scope | Type | Why Send & Sign Needs It | What It Allows | What It CANNOT Do |
 |---|---|---|---|---|
@@ -487,7 +486,7 @@ In SharePoint Online, all approved SPFx API permissions are granted to Microsoft
 
 ---
 
-<!-- URL: https://sendandsign.online/docs/admin/deploy-sppkg-app-catalog | Title: Deploy spfx-send-and-sign.sppkg to Your App Catalog | Verified: 2026-12-06 -->
+<!-- URL: https://sendandsign.com.au/docs/admin/deploy-sppkg-app-catalog | Title: Deploy spfx-send-and-sign.sppkg to Your App Catalog | Verified: 2026-12-06 -->
 
 # Deploy `spfx-send-and-sign.sppkg` to Your App Catalog
 
@@ -498,22 +497,22 @@ Send & Sign ships as a single standard SharePoint Framework (`SPFx 1.24.1`) solu
 ## Prerequisites
 
 - **SharePoint Administrator** role in Microsoft 365.
-- **Step 1 completed:** A Global Administrator has already consented to **`esign-api`** via [Entra Admin Consent](/docs/admin/entra-consent-and-permissions) (`https://sign.sendandsign.online/api/auth/consent`).
+- **Step 1 completed:** A Global Administrator has already consented to **`esign-api`** via [Entra Admin Consent](/docs/admin/entra-consent-and-permissions) (`https://sign.sendandsign.com.au/api/auth/consent`).
 
 ---
 
 ## 1. Download & Verify the Package Checksum
 
-Download **`spfx-send-and-sign.sppkg`** directly from **[https://sign.sendandsign.online/downloads/spfx-send-and-sign.sppkg](https://sign.sendandsign.online/downloads/spfx-send-and-sign.sppkg)**.
+Download **`spfx-send-and-sign.sppkg`** directly from **[https://sign.sendandsign.com.au/downloads/spfx-send-and-sign.sppkg](https://sign.sendandsign.com.au/downloads/spfx-send-and-sign.sppkg)**.
 
-Before uploading to your App Catalog, verify the file's SHA-256 hash in PowerShell against the live manifest published at **`https://sign.sendandsign.online/downloads/sppkg-manifest.json`**:
+Before uploading to your App Catalog, verify the file's SHA-256 hash in PowerShell against the live manifest published at **`https://sign.sendandsign.com.au/downloads/sppkg-manifest.json`**:
 
 ```powershell
 # 1. Check local SHA-256 hash
 Get-FileHash .\spfx-send-and-sign.sppkg -Algorithm SHA256
 
 # 2. Compare directly against the published manifest
-$manifest = Invoke-RestMethod "https://sign.sendandsign.online/downloads/sppkg-manifest.json"
+$manifest = Invoke-RestMethod "https://sign.sendandsign.com.au/downloads/sppkg-manifest.json"
 $localHash = (Get-FileHash .\spfx-send-and-sign.sppkg -Algorithm SHA256).Hash.ToLowerInvariant()
 Write-Host "Manifest version: $($manifest.version)"
 Write-Host "Matches manifest: $($localHash -eq $manifest.sha256)"
@@ -558,7 +557,7 @@ $adminUrl = "https://<your-tenant>-admin.sharepoint.com"
 Connect-PnPOnline -Url $adminUrl -Interactive -ClientId $pnpClientId
 
 $pkgPath = "$env:TEMP\spfx-send-and-sign.sppkg"
-Invoke-WebRequest -Uri "https://sign.sendandsign.online/downloads/spfx-send-and-sign.sppkg" -OutFile $pkgPath
+Invoke-WebRequest -Uri "https://sign.sendandsign.com.au/downloads/spfx-send-and-sign.sppkg" -OutFile $pkgPath
 
 # Uploads, publishes, and makes available tenant-wide (matches GUI "Enable and add to all sites")
 Add-PnPApp -Path $pkgPath -Scope Tenant -Publish -SkipFeatureDeployment -Overwrite
@@ -583,7 +582,7 @@ foreach ($req in $pending) {
 Once `.sppkg` is enabled and all 4 permissions are approved:
 1. Open your target SharePoint site and add **Send and Sign — Home** (or **SendAndSign**) to a modern page, then **Publish**.
 2. If anything is missing (such as a pending API approval or incomplete Entra consent), the **Setup Doctor** card appears automatically with one-click deep links to resolve it.
-3. When healthy, **Send and Sign — Admin → Site setup, hub & navigation** displays `Entra ID authentication and Signing Bridge connection are healthy.` alongside `Installed app package: v2.2.5.0`.
+3. When healthy, **Send and Sign — Admin → Site setup, hub & navigation** displays `Entra ID authentication and Signing Bridge connection are healthy.` alongside `Installed app package: v2.2.6.0`.
 
 ---
 
@@ -595,7 +594,7 @@ Once `.sppkg` is enabled and all 4 permissions are approved:
 
 ---
 
-<!-- URL: https://sendandsign.online/docs/admin/web-parts-and-site-pages | Title: Dedicated Web Parts & One-Click Site Page Provisioning | Verified: 2026-12-06 -->
+<!-- URL: https://sendandsign.com.au/docs/admin/web-parts-and-site-pages | Title: Dedicated Web Parts & One-Click Site Page Provisioning | Verified: 2026-12-06 -->
 
 # Dedicated Web Parts & One-Click Site Page Provisioning
 
@@ -603,7 +602,7 @@ Since `v2.10.0` (`sppkg` `2.1.0.0`+), `spfx-send-and-sign.sppkg` bundles **6 web
 
 ---
 
-## 1. The 6 Web Parts Inside `spfx-send-and-sign.sppkg` (`v2.2.5.0`)
+## 1. The 6 Web Parts Inside `spfx-send-and-sign.sppkg` (`v2.2.6.0`)
 
 | Web Part Picker Title | Provisioned `.aspx` Page | Purpose & Who Uses It |
 |---|---|---|
@@ -664,7 +663,7 @@ The first time a **Site Administrator / Site Owner** opens any Send and Sign web
 
 ---
 
-<!-- URL: https://sendandsign.online/docs/admin/central-hub-and-teams | Title: Central Hub Site & Microsoft Teams Integration | Verified: 2026-12-06 -->
+<!-- URL: https://sendandsign.com.au/docs/admin/central-hub-and-teams | Title: Central Hub Site & Microsoft Teams Integration | Verified: 2026-12-06 -->
 
 # Central Hub Site & Microsoft Teams Integration
 
@@ -729,7 +728,7 @@ If Legal or Executive HR needs a completely separate tracking list that does not
 
 ---
 
-<!-- URL: https://sendandsign.online/docs/admin/audit-archiving-and-permissions | Title: Admin Audit Archiving & Item-Level Confidentiality | Verified: 2026-12-06 -->
+<!-- URL: https://sendandsign.com.au/docs/admin/audit-archiving-and-permissions | Title: Admin Audit Archiving & Item-Level Confidentiality | Verified: 2026-12-06 -->
 
 # Admin Audit Archiving & Item-Level Confidentiality
 
@@ -791,7 +790,7 @@ Over time, completed and closed rows (`Signed`, `Declined`, `Revoked`, `Expired`
 
 ---
 
-<!-- URL: https://sendandsign.online/docs/admin/licensing-keys-and-stripe-billing | Title: Licensing, Activation Keys & Stripe Billing | Verified: 2026-12-06 -->
+<!-- URL: https://sendandsign.com.au/docs/admin/licensing-keys-and-stripe-billing | Title: Licensing, Activation Keys & Stripe Billing | Verified: 2026-12-06 -->
 
 # Licensing, Activation Keys & Stripe Billing
 
@@ -850,7 +849,7 @@ If you see **`ADMIN_ROLE_REQUIRED`** when clicking **Activate key** or opening S
 
 ---
 
-<!-- URL: https://sendandsign.online/docs/admin/updating-and-uninstalling | Title: Updating & Cleanly Uninstalling | Verified: 2026-12-06 -->
+<!-- URL: https://sendandsign.com.au/docs/admin/updating-and-uninstalling | Title: Updating & Cleanly Uninstalling | Verified: 2026-12-06 -->
 
 # Updating & Cleanly Uninstalling
 
@@ -860,14 +859,14 @@ Send & Sign upgrades and uninstalls cleanly through your standard SharePoint App
 
 ## 1. Check Your Installed Version & Update Alerts
 
-- **Inside Admin:** Open **Send and Sign — Admin → Site setup, hub & navigation** to see **`Installed app package: v2.2.5.0`**.
-- **Automatic Update Banner:** Whenever a newer `.sppkg` build is published at `https://sign.sendandsign.online/downloads/sppkg-manifest.json`, SharePoint Administrators automatically see a dismissible info banner with direct **Download .sppkg** and **Open App Catalog** buttons.
+- **Inside Admin:** Open **Send and Sign — Admin → Site setup, hub & navigation** to see **`Installed app package: v2.2.6.0`**.
+- **Automatic Update Banner:** Whenever a newer `.sppkg` build is published at `https://sign.sendandsign.com.au/downloads/sppkg-manifest.json`, SharePoint Administrators automatically see a dismissible info banner with direct **Download .sppkg** and **Open App Catalog** buttons.
 
 ---
 
 ## 2. Upgrade `spfx-send-and-sign.sppkg` (Zero Data Loss)
 
-1. Download the newest package from **[https://sign.sendandsign.online/downloads/spfx-send-and-sign.sppkg](https://sign.sendandsign.online/downloads/spfx-send-and-sign.sppkg)** *(and optionally verify its SHA-256 hash against `sppkg-manifest.json`)*.
+1. Download the newest package from **[https://sign.sendandsign.com.au/downloads/spfx-send-and-sign.sppkg](https://sign.sendandsign.com.au/downloads/spfx-send-and-sign.sppkg)** *(and optionally verify its SHA-256 hash against `sppkg-manifest.json`)*.
 2. **Via SharePoint Admin Center GUI:**
    - Open **SharePoint Admin Center → More features → Apps → Open → Manage apps**.
    - Click **Upload** (or drag and drop the new `spfx-send-and-sign.sppkg`).
@@ -875,7 +874,7 @@ Send & Sign upgrades and uninstalls cleanly through your standard SharePoint App
 3. **Or via `PnP.PowerShell`:**
    ```powershell
    $pkgPath = "$env:TEMP\spfx-send-and-sign.sppkg"
-   Invoke-WebRequest -Uri "https://sign.sendandsign.online/downloads/spfx-send-and-sign.sppkg" -OutFile $pkgPath
+   Invoke-WebRequest -Uri "https://sign.sendandsign.com.au/downloads/spfx-send-and-sign.sppkg" -OutFile $pkgPath
    Add-PnPApp -Path $pkgPath -Scope Tenant -Publish -SkipFeatureDeployment -Overwrite
    ```
 4. Hard-refresh your SharePoint page (`Ctrl + F5`) to load the updated client bundle.
@@ -911,7 +910,7 @@ Removing the `.sppkg` package halts the client-side web parts immediately, while
 
 ---
 
-<!-- URL: https://sendandsign.online/docs/user-guide/picking-documents-and-word-conversion | Title: Selecting Documents, Word Conversion & Attachments | Verified: 2026-12-06 -->
+<!-- URL: https://sendandsign.com.au/docs/user-guide/picking-documents-and-word-conversion | Title: Selecting Documents, Word Conversion & Attachments | Verified: 2026-12-06 -->
 
 # Selecting Documents, Word Conversion & Attachments
 
@@ -971,7 +970,7 @@ Need to send pricing schedules, brochures, or reference spreadsheets alongside t
 
 ---
 
-<!-- URL: https://sendandsign.online/docs/user-guide/recipients-routing-and-sender-signs | Title: Recipients, Parallel/Sequential Routing & Sender Signs Too | Verified: 2026-12-06 -->
+<!-- URL: https://sendandsign.com.au/docs/user-guide/recipients-routing-and-sender-signs | Title: Recipients, Parallel/Sequential Routing & Sender Signs Too | Verified: 2026-12-06 -->
 
 # Recipients, Parallel/Sequential Routing & Sender Signs Too
 
@@ -1035,7 +1034,7 @@ Before clicking **Send for Signature**, you can optionally preview the PDF pages
 
 ---
 
-<!-- URL: https://sendandsign.online/docs/user-guide/access-codes-reminders-and-expiry | Title: Access Codes, Automated Reminders, Expiry & Timezones | Verified: 2026-12-06 -->
+<!-- URL: https://sendandsign.com.au/docs/user-guide/access-codes-reminders-and-expiry | Title: Access Codes, Automated Reminders, Expiry & Timezones | Verified: 2026-12-06 -->
 
 # Access Codes, Automated Reminders, Expiry & Timezones
 
@@ -1113,7 +1112,7 @@ Supported allow-listed timezones (`Admin / Branding default` or per-envelope ove
 
 ---
 
-<!-- URL: https://sendandsign.online/docs/user-guide/dashboard-sync-and-writeback | Title: Tracking Status, Dashboard Sync & Folder Save-Back | Verified: 2026-12-06 -->
+<!-- URL: https://sendandsign.com.au/docs/user-guide/dashboard-sync-and-writeback | Title: Tracking Status, Dashboard Sync & Folder Save-Back | Verified: 2026-12-06 -->
 
 # Tracking Status, Dashboard Sync & Folder Save-Back
 
@@ -1175,7 +1174,7 @@ If an envelope appears under **Needs attention**:
 
 ---
 
-<!-- URL: https://sendandsign.online/docs/user-guide/edit-envelope-and-reissue | Title: Edit In-Flight Envelopes & 90-Day Revise & Re-Issue | Verified: 2026-12-06 -->
+<!-- URL: https://sendandsign.com.au/docs/user-guide/edit-envelope-and-reissue | Title: Edit In-Flight Envelopes & 90-Day Revise & Re-Issue | Verified: 2026-12-06 -->
 
 # Edit In-Flight Envelopes & 90-Day Revise & Re-Issue
 
@@ -1240,7 +1239,7 @@ Once an envelope is **Signed**, **Declined**, **Revoked**, or **Expired**, its s
 
 ---
 
-<!-- URL: https://sendandsign.online/docs/user-guide/audit-trail-and-html-verification | Title: Viewing Audit Trails & Verifying Signed HTML Proposals | Verified: 2026-12-06 -->
+<!-- URL: https://sendandsign.com.au/docs/user-guide/audit-trail-and-html-verification | Title: Viewing Audit Trails & Verifying Signed HTML Proposals | Verified: 2026-12-06 -->
 
 # Viewing Audit Trails & Verifying Signed HTML Proposals
 
@@ -1286,7 +1285,7 @@ If a contract is signed while nobody opens the Dashboard for several days:
 
 ---
 
-<!-- URL: https://sendandsign.online/docs/user-guide/sharepoint-mobile-and-teams | Title: Using Send & Sign in Microsoft Teams & SharePoint Mobile | Verified: 2026-12-06 -->
+<!-- URL: https://sendandsign.com.au/docs/user-guide/sharepoint-mobile-and-teams | Title: Using Send & Sign in Microsoft Teams & SharePoint Mobile | Verified: 2026-12-06 -->
 
 # Using Send & Sign in Microsoft Teams & SharePoint Mobile
 
@@ -1326,7 +1325,7 @@ Send & Sign adapts automatically to narrow screens and mobile SharePoint pages u
 
 ## 3. Signing Your Own Copy from Mobile or Teams
 
-If you included **Sender signs too**, tapping **Sign my copy** opens `https://sign.sendandsign.online` in your mobile browser (or a new desktop tab) so you can verify with your 6-digit email OTP (or Passkey) and draw your signature smoothly with your finger.
+If you included **Sender signs too**, tapping **Sign my copy** opens `https://sign.sendandsign.com.au` in your mobile browser (or a new desktop tab) so you can verify with your 6-digit email OTP (or Passkey) and draw your signature smoothly with your finger.
 
 ---
 
@@ -1337,7 +1336,7 @@ If you included **Sender signs too**, tapping **Sign my copy** opens `https://si
 
 ---
 
-<!-- URL: https://sendandsign.online/docs/branding-and-proposals/organisation-branding-and-profiles | Title: Organisation Branding, Profiles & Client Experience | Verified: 2026-12-06 -->
+<!-- URL: https://sendandsign.com.au/docs/branding-and-proposals/organisation-branding-and-profiles | Title: Organisation Branding, Profiles & Client Experience | Verified: 2026-12-06 -->
 
 # Organisation Branding, Profiles & Client Experience
 
@@ -1399,7 +1398,7 @@ Before saving changes for your team:
 
 ---
 
-<!-- URL: https://sendandsign.online/docs/branding-and-proposals/custom-return-filenames | Title: Custom SharePoint Return Filename Patterns | Verified: 2026-12-06 -->
+<!-- URL: https://sendandsign.com.au/docs/branding-and-proposals/custom-return-filenames | Title: Custom SharePoint Return Filename Patterns | Verified: 2026-12-06 -->
 
 # Custom SharePoint Return Filename Patterns
 
@@ -1443,7 +1442,7 @@ Assuming an original file named `Service_Agreement.pdf` signed by `Alex Morgan` 
 
 ---
 
-<!-- URL: https://sendandsign.online/docs/branding-and-proposals/interactive-html-proposals | Title: Interactive HTML Proposals & Deterministic Pricing | Verified: 2026-12-06 -->
+<!-- URL: https://sendandsign.com.au/docs/branding-and-proposals/interactive-html-proposals | Title: Interactive HTML Proposals & Deterministic Pricing | Verified: 2026-12-06 -->
 
 # Interactive HTML Proposals & Deterministic Pricing
 
@@ -1459,7 +1458,7 @@ Static PDF quotes force buyers to sign fixed text—or go back and forth over em
 Normal web pages contain JavaScript that can rewrite totals, phone home, or run malicious code inside a browser. Send & Sign enforces strict deterministic controls at every step:
 
 1. **Zero-Script Sanitization (`htmlSanitizer.ts`):** When you pick an `.html` file in SharePoint (or generate one via Transform with Claude), the Signing Bridge strips **100% of `<script>` tags, inline event handlers (`onclick`, `onload`), `<foreignObject>`, `<animate>`, and `javascript:` URLs** using a strict allow-list and per-call 128-bit style sentinel.
-2. **Sandboxed Rendering (`<iframe sandbox="">`):** On `https://sign.sendandsign.online`, the proposal renders inside an isolated `<iframe sandbox="">`—zero scripts execute inside the client's browser.
+2. **Sandboxed Rendering (`<iframe sandbox="">`):** On `https://sign.sendandsign.com.au`, the proposal renders inside an isolated `<iframe sandbox="">`—zero scripts execute inside the client's browser.
 3. **Deterministic Server-Side Maths (`htmlProposal.ts`):**
    - Proposal options use structured `data-ss-*` fields (`checkbox`, `radio`, `select`, `text`) backed by a server-locked `HtmlFieldsManifest` (`schemaVersion: "1.0"`).
    - Supported currencies: **`AUD` (`A$`)** *(default)*, `USD` (`US$`), `NZD` (`NZ$`), `GBP` (`£`), and `EUR` (`€`), with configurable GST/VAT rate (default **`10%` Australian GST**).
@@ -1486,7 +1485,7 @@ Once all signers complete the proposal:
 
 ---
 
-<!-- URL: https://sendandsign.online/docs/branding-and-proposals/transform-with-claude-studio | Title: Transform with Claude Document Studio | Verified: 2026-12-06 -->
+<!-- URL: https://sendandsign.com.au/docs/branding-and-proposals/transform-with-claude-studio | Title: Transform with Claude Document Studio | Verified: 2026-12-06 -->
 
 # Transform with Claude Document Studio
 
@@ -1527,7 +1526,7 @@ Before generating a draft, Send & Sign displays an explicit on-screen processing
 
 ---
 
-<!-- URL: https://sendandsign.online/docs/signing/signer-overview | Title: How Signing Works (No Microsoft Account Needed) | Verified: 2026-12-06 -->
+<!-- URL: https://sendandsign.com.au/docs/signing/signer-overview | Title: How Signing Works (No Microsoft Account Needed) | Verified: 2026-12-06 -->
 
 # How Signing Works (No Microsoft Account Needed)
 
@@ -1544,7 +1543,7 @@ Received an email asking you to sign a document with **Send & Sign**? You do **n
 
 ## What Happens Step by Step
 
-When you click the signing link in your email, it opens **`https://sign.sendandsign.online`** displaying the sending organisation's logo and colours alongside a **"Secured by Send & Sign"** badge. You will see a simple **3-step progress bar**:
+When you click the signing link in your email, it opens **`https://sign.sendandsign.com.au`** displaying the sending organisation's logo and colours alongside a **"Secured by Send & Sign"** badge. You will see a simple **3-step progress bar**:
 
 ### Step 1 — Verify Your Identity
 
@@ -1591,11 +1590,11 @@ Once verified, the document opens on your screen:
 
 ---
 
-<!-- URL: https://sendandsign.online/docs/signing/identity-verification-otp-passkeys | Title: Email Codes, Access Codes & Passkeys | Verified: 2026-12-06 -->
+<!-- URL: https://sendandsign.com.au/docs/signing/identity-verification-otp-passkeys | Title: Email Codes, Access Codes & Passkeys | Verified: 2026-12-06 -->
 
 # Email Codes, Access Codes & Passkeys
 
-Every document sent through Send & Sign is protected before you see a single page. Depending on how the sender configured the envelope, you will complete **one, two, or three** quick verification checks on `https://sign.sendandsign.online`.
+Every document sent through Send & Sign is protected before you see a single page. Depending on how the sender configured the envelope, you will complete **one, two, or three** quick verification checks on `https://sign.sendandsign.com.au`.
 
 > [!NOTE]
 > **Why verification belongs to your current browser visit:** Even if you forward a signing link to another device—or open a second browser after verifying—that new visit must verify again before the document is shown.
@@ -1633,7 +1632,7 @@ Some contracts (for example, guarantees or sensitive commercial agreements) requ
 
 ## Layer 3: Optional 1-Tap Passkeys (Returning Signers)
 
-If you sign documents regularly for the same organisation, you can save a **Passkey** (Face ID, Touch ID, or Windows Hello) on `https://sign.sendandsign.online`:
+If you sign documents regularly for the same organisation, you can save a **Passkey** (Face ID, Touch ID, or Windows Hello) on `https://sign.sendandsign.com.au`:
 
 1. After verifying with your 6-digit email code, click **Save a Passkey for faster sign-in next time** (when offered on the signing or completion screen).
 2. Confirm with your device's biometrics or PIN.
@@ -1653,11 +1652,11 @@ If you sign documents regularly for the same organisation, you can save a **Pass
 
 ---
 
-<!-- URL: https://sendandsign.online/docs/signing/review-place-and-sign | Title: Reviewing, Placing Your Signature & Completing | Verified: 2026-12-06 -->
+<!-- URL: https://sendandsign.com.au/docs/signing/review-place-and-sign | Title: Reviewing, Placing Your Signature & Completing | Verified: 2026-12-06 -->
 
 # Reviewing, Placing Your Signature & Completing
 
-Once you pass identity verification on `https://sign.sendandsign.online`, Step 2 and Step 3 unlock so you can read the agreement, choose any proposal options, place your signature, and complete execution.
+Once you pass identity verification on `https://sign.sendandsign.com.au`, Step 2 and Step 3 unlock so you can read the agreement, choose any proposal options, place your signature, and complete execution.
 
 ---
 
@@ -1706,7 +1705,7 @@ If you received an **Interactive HTML Proposal** instead of a static PDF:
 
 ---
 
-<!-- URL: https://sendandsign.online/docs/signing/decline-paper-and-evidence-pack | Title: Declining, Requesting Paper Signing & Evidence Packs | Verified: 2026-12-06 -->
+<!-- URL: https://sendandsign.com.au/docs/signing/decline-paper-and-evidence-pack | Title: Declining, Requesting Paper Signing & Evidence Packs | Verified: 2026-12-06 -->
 
 # Declining, Requesting Paper Signing & Evidence Packs
 
@@ -1716,7 +1715,7 @@ You are always in control when reviewing an agreement in Send & Sign—whether y
 
 ## 1. Declining to Sign
 
-1. On the signing page (`https://sign.sendandsign.online`), open **Decline to sign** (no confirmation popup interrupts you—an inline two-step prompt prevents accidental clicks).
+1. On the signing page (`https://sign.sendandsign.com.au`), open **Decline to sign** (no confirmation popup interrupts you—an inline two-step prompt prevents accidental clicks).
 2. Enter a clear **reason** for the sender (for example, requesting a clause edit or correcting a figure).
 3. Confirm **Decline document**.
 
@@ -1769,11 +1768,11 @@ Compare the output against the **`SignedSha256`** printed on the Certificate of 
 
 ---
 
-<!-- URL: https://sendandsign.online/docs/security-and-compliance/m365-package-and-permission-safety | Title: Microsoft 365 Package, Permissions & Tenant Isolation | Verified: 2026-12-06 -->
+<!-- URL: https://sendandsign.com.au/docs/security-and-compliance/m365-package-and-permission-safety | Title: Microsoft 365 Package, Permissions & Tenant Isolation | Verified: 2026-12-06 -->
 
 # Microsoft 365 Package, Permissions & Tenant Isolation
 
-This page gives Microsoft 365 Global Administrators, SharePoint Administrators, and IT Security teams a transparent look inside **`spfx-send-and-sign.sppkg`** (`v2.2.5.0`) and explains why it cannot read unauthorised sites, overwrite original contracts, or expose your SharePoint tenant to external signers.
+This page gives Microsoft 365 Global Administrators, SharePoint Administrators, and IT Security teams a transparent look inside **`spfx-send-and-sign.sppkg`** (`v2.2.6.0`) and explains why it cannot read unauthorised sites, overwrite original contracts, or expose your SharePoint tenant to external signers.
 
 ---
 
@@ -1783,17 +1782,17 @@ This page gives Microsoft 365 Global Administrators, SharePoint Administrators, 
 |---|---|
 | **Does Send & Sign cost extra per Microsoft Graph or SharePoint API call?** | **No (`$0.00` per API call).** All SharePoint REST and Microsoft Graph calls run under your standard Microsoft 365 licences. No metered APIs (Syntex, Graph Data Connect, or pay-as-you-go Power Automate) are used. |
 | **Can Send & Sign read files a user isn't permitted to see?** | **No.** All 4 scopes are strictly **user-delegated**. Staff can browse and send only documents they already have SharePoint permission to access. |
-| **Can the Signing Bridge connect to our SharePoint tenant?** | **No.** The external Signing Bridge (`bridge.sendandsign.online`) holds **zero** SharePoint or Microsoft Graph permissions and **zero** shared customer API keys. |
+| **Can the Signing Bridge connect to our SharePoint tenant?** | **No.** The external Signing Bridge (`bridge.sendandsign.com.au`) holds **zero** SharePoint or Microsoft Graph permissions and **zero** shared customer API keys. |
 | **Can the app overwrite or corrupt original contracts?** | **No.** Original files are never modified. Completed copies save as `{OriginalName}_Signed.pdf` or `_Signed.html` with `overwrite=false`, numbering duplicates (`_Signed (2)`) rather than replacing earlier signed copies. |
-| **Can external signers reach SharePoint?** | **No.** External signers interact only with `https://sign.sendandsign.online` using single-use 256-bit links and 6-digit email OTPs. They receive **zero Microsoft accounts, zero SharePoint cookies, and zero tenant URLs**. |
+| **Can external signers reach SharePoint?** | **No.** External signers interact only with `https://sign.sendandsign.com.au` using single-use 256-bit links and 6-digit email OTPs. They receive **zero Microsoft accounts, zero SharePoint cookies, and zero tenant URLs**. |
 
 ---
 
-## 2. Inside `spfx-send-and-sign.sppkg` (`v2.2.5.0`)
+## 2. Inside `spfx-send-and-sign.sppkg` (`v2.2.6.0`)
 
 `spfx-send-and-sign.sppkg` is a standard Open Packaging Conventions **ZIP archive** built with Microsoft's official **SPFx `1.24.1`**, **React `18.3.1`**, and **Heft** toolchain (`includeClientSideAssets: true`). Any IT reviewer can rename `.sppkg` to `.zip` and inspect every file:
 
-- **`AppManifest.xml` & `[Content_Types].xml`:** Declares solution ID `d7b3c67e-6a71-4e6e-9ff9-1964534f95fd`, version `2.2.5.0`, and the exact **4 delegated scopes** (`User.Read`, `Mail.Send`, `Sites.Read.All`, `Envelope.ReadWrite`).
+- **`AppManifest.xml` & `[Content_Types].xml`:** Declares solution ID `d7b3c67e-6a71-4e6e-9ff9-1964534f95fd`, version `2.2.6.0`, and the exact **4 delegated scopes** (`User.Read`, `Mail.Send`, `Sites.Read.All`, `Envelope.ReadWrite`).
 - **6 Web Part Manifests (`WebPart_*.xml`):** Registers *Home*, *Dashboard*, *New Document*, *Branding*, *Admin*, and the all-in-one *SendAndSign* web part (`e753ff65-67e6-4f92-9663-9579f8d1a026`).
 - **`ClientSideAssets/*.js`:** Bundled React + Fluent UI client scripts (all assets packaged locally inside `.sppkg` for 2026 SharePoint Content Security Policy compliance).
 - **`ClientSideAssets/*.LICENSE.txt`:** Open-source dependency attributions (the CI pipeline checks npm licences, scans for secrets, and builds a CycloneDX SBOM).
@@ -1812,14 +1811,14 @@ This page gives Microsoft 365 Global Administrators, SharePoint Administrators, 
 In SharePoint Online, all approved SPFx delegated permissions sit on Microsoft's tenant-wide *SharePoint Online Client Extensibility Web Application Principal*, meaning any other SPFx package in your tenant could call scopes approved for that principal. Send & Sign limits this blast radius:
 
 1. **No Graph Write Scopes:** We never request `Sites.ReadWrite.All` or `Files.ReadWrite.All`. Graph SharePoint access is strictly read-only (`Sites.Read.All`). Same-folder write-back runs in the browser via `SPHttpClient` under the signed-in user's own SharePoint ACLs.
-2. **RS256 Tenant-Bound Bridge Scope:** Every call to `bridge.sendandsign.online` carries an `AadHttpClient` token for `api://esign` (`Envelope.ReadWrite`). The bridge verifies the token's RS256 signature against live Microsoft Entra JWKS, checks `aud`, checks `iss`↔`tid` match, rejects app-only tokens, and enforces strict tenant isolation (foreign envelope IDs return `HTTP 404`).
+2. **RS256 Tenant-Bound Bridge Scope:** Every call to `bridge.sendandsign.com.au` carries an `AadHttpClient` token for `api://esign` (`Envelope.ReadWrite`). The bridge verifies the token's RS256 signature against live Microsoft Entra JWKS, checks `aud`, checks `iss`↔`tid` match, rejects app-only tokens, and enforces strict tenant isolation (foreign envelope IDs return `HTTP 404`).
 3. **Admin-Only Archiving & Licensing:** Audit ledger export (`SendAndSign_AuditArchive_*.json`) requires SharePoint Site Administrator permissions (`isSiteAdmin`), and licence activation / billing requires Global Administrator or SharePoint Administrator `DirectoryRole` verification.
 
 ---
 
 ## 4. 5-Minute IT Verification Checklist
 
-1. **Verify SHA-256 checksum:** Compare `Get-FileHash .\spfx-send-and-sign.sppkg -Algorithm SHA256` against `https://sign.sendandsign.online/downloads/sppkg-manifest.json`.
+1. **Verify SHA-256 checksum:** Compare `Get-FileHash .\spfx-send-and-sign.sppkg -Algorithm SHA256` against `https://sign.sendandsign.com.au/downloads/sppkg-manifest.json`.
 2. **Inspect the ZIP:** Rename a copy to `.zip`, extract, and inspect `AppManifest.xml` to confirm only the **4** documented delegated permissions exist.
 3. **Endpoint malware scan:** Run Microsoft Defender or your corporate AV scanner over the `.sppkg`.
 4. **Review API access before approving:** Inspect the 4 scopes under **SharePoint Admin Center → Advanced → API access** prior to clicking **Approve**.
@@ -1834,11 +1833,11 @@ In SharePoint Online, all approved SPFx delegated permissions sit on Microsoft's
 
 ---
 
-<!-- URL: https://sendandsign.online/docs/security-and-compliance/signing-bridge-and-encryption | Title: Signing Bridge Architecture, Encryption & Isolation | Verified: 2026-12-06 -->
+<!-- URL: https://sendandsign.com.au/docs/security-and-compliance/signing-bridge-and-encryption | Title: Signing Bridge Architecture, Encryption & Isolation | Verified: 2026-12-06 -->
 
 # Signing Bridge Architecture, Encryption & Isolation
 
-The **Signing Bridge** (`https://bridge.sendandsign.online`) and **Zero-Sign-In Signing Portal** (`https://sign.sendandsign.online`) allow external clients to verify identity and sign agreements without Microsoft guest accounts—while keeping the bridge strictly separated from your SharePoint tenant.
+The **Signing Bridge** (`https://bridge.sendandsign.com.au`) and **Zero-Sign-In Signing Portal** (`https://sign.sendandsign.com.au`) allow external clients to verify identity and sign agreements without Microsoft guest accounts—while keeping the bridge strictly separated from your SharePoint tenant.
 
 ---
 
@@ -1890,11 +1889,11 @@ To keep security assessments completely factual:
 
 ---
 
-<!-- URL: https://sendandsign.online/docs/security-and-compliance/data-retention-and-deletion-schedule | Title: Data Retention & Automatic Deletion Schedule | Verified: 2026-12-06 -->
+<!-- URL: https://sendandsign.com.au/docs/security-and-compliance/data-retention-and-deletion-schedule | Title: Data Retention & Automatic Deletion Schedule | Verified: 2026-12-06 -->
 
 # Data Retention & Automatic Deletion Schedule
 
-Send & Sign treats the external Signing Bridge (`https://bridge.sendandsign.online`) as a **short-lived encrypted courier**, never a permanent document repository. **Your Microsoft 365 SharePoint Online tenant is always your permanent system of record.**
+Send & Sign treats the external Signing Bridge (`https://bridge.sendandsign.com.au`) as a **short-lived encrypted courier**, never a permanent document repository. **Your Microsoft 365 SharePoint Online tenant is always your permanent system of record.**
 
 > [!NOTE]
 > **Hosting disclosure:** The shared Signing Bridge currently runs on a **Hostinger VPS in Jakarta, Indonesia** (dedicated single-tenant Australian Azure hosting is available on Custom plans). Full hosting and sub-processor details are documented in our Privacy & Trust disclosures.
@@ -1957,7 +1956,7 @@ Removing `spfx-send-and-sign.sppkg` from your SharePoint App Catalog immediately
 
 ---
 
-<!-- URL: https://sendandsign.online/docs/security-and-compliance/hosting-and-subprocessors | Title: Hosting Location & Sub-Processors | Verified: 2026-12-06 -->
+<!-- URL: https://sendandsign.com.au/docs/security-and-compliance/hosting-and-subprocessors | Title: Hosting Location & Sub-Processors | Verified: 2026-12-06 -->
 
 # Hosting Location & Sub-Processors
 
@@ -1970,7 +1969,7 @@ Send & Sign discloses its exact hosting locations and sub-processors plainly so 
 | Component | Hosting Location Today | What Is Stored There |
 |---|---|---|
 | **Your Permanent Records** *(Originals, `_Signed.pdf`, `_Signed.html`, `SendAndSignTracking`, Audit Archives)* | **Inside your Microsoft 365 / SharePoint Online tenant** *(Microsoft Australia East / Australia Southeast for most Australian tenants)* | 100% of your permanent contracts, audit lists, and JSON archive ledgers. |
-| **Shared Signing Bridge & Signing Portal** *(`bridge.sendandsign.online`, `sign.sendandsign.online`)* | **Hostinger VPS in Jakarta, Indonesia** *(outside Australia)* | Temporary AES-256-GCM encrypted in-flight envelopes, hashed tokens, and 14-day encrypted backups. |
+| **Shared Signing Bridge & Signing Portal** *(`bridge.sendandsign.com.au`, `sign.sendandsign.com.au`)* | **Hostinger VPS in Jakarta, Indonesia** *(outside Australia)* | Temporary AES-256-GCM encrypted in-flight envelopes, hashed tokens, and 14-day encrypted backups. |
 | **Dedicated Australian Azure Hosting** *(Custom Plan Option)* | **Customer-chosen Australian Azure region** *(available on request for Custom plans)* | Dedicated single-tenant bridge + converter deployment inside your Azure subscription or dedicated Australian environment. |
 
 > [!IMPORTANT]
@@ -2005,7 +2004,7 @@ Send & Sign discloses its exact hosting locations and sub-processors plainly so 
 
 ---
 
-<!-- URL: https://sendandsign.online/docs/security-and-compliance/australian-eta-1999-compliance | Title: Australian Electronic Signature Law (ETA 1999 s 10) | Verified: 2026-12-06 -->
+<!-- URL: https://sendandsign.com.au/docs/security-and-compliance/australian-eta-1999-compliance | Title: Australian Electronic Signature Law (ETA 1999 s 10) | Verified: 2026-12-06 -->
 
 # Australian Electronic Signature Law (ETA 1999 s 10)
 
@@ -2061,7 +2060,7 @@ Every completed PDF receives an appended multi-page **A4 Certificate of Electron
 
 ---
 
-<!-- URL: https://sendandsign.online/docs/reference/error-codes-and-troubleshooting | Title: Error Codes & Troubleshooting Guide | Verified: 2026-12-06 -->
+<!-- URL: https://sendandsign.com.au/docs/reference/error-codes-and-troubleshooting | Title: Error Codes & Troubleshooting Guide | Verified: 2026-12-06 -->
 
 # Error Codes & Troubleshooting Guide
 
@@ -2073,8 +2072,8 @@ Use this reference to diagnose setup messages, quota blocks, signer lockouts, an
 
 | Symptom / Error Code | Cause | Exact Fix |
 |---|---|---|
-| **`"The requested permission isn't valid"`** in SharePoint API access | You uploaded `.sppkg` and opened **API access** before a Global Administrator completed Microsoft Entra admin consent for **`esign-api`**. | Have a Global Admin complete **`https://sign.sendandsign.online/api/auth/consent`** (or Step 1 on `/setup`), return to **SharePoint Admin Center → Advanced → API access**, press **`F5`**, and click **Approve**. You do **not** need to re-upload `.sppkg`. |
-| **`TENANT_NOT_ONBOARDED`** or **Setup Doctor** prompt | Your Microsoft 365 Tenant ID (`tid`) has not completed Entra consent on the Signing Bridge yet. | Click **Connect Microsoft 365** inside the **Setup Doctor** card (or visit `https://sign.sendandsign.online/setup`) signed in as a Global Administrator. |
+| **`"The requested permission isn't valid"`** in SharePoint API access | You uploaded `.sppkg` and opened **API access** before a Global Administrator completed Microsoft Entra admin consent for **`esign-api`**. | Have a Global Admin complete **`https://sign.sendandsign.com.au/api/auth/consent`** (or Step 1 on `/setup`), return to **SharePoint Admin Center → Advanced → API access**, press **`F5`**, and click **Approve**. You do **not** need to re-upload `.sppkg`. |
+| **`TENANT_NOT_ONBOARDED`** or **Setup Doctor** prompt | Your Microsoft 365 Tenant ID (`tid`) has not completed Entra consent on the Signing Bridge yet. | Click **Connect Microsoft 365** inside the **Setup Doctor** card (or visit `https://sign.sendandsign.com.au/setup`) signed in as a Global Administrator. |
 | **`AADSTS65001`**, **`AADSTS500011`**, **`AADSTS50020`**, or **`AADSTS700016`** | One or more of the **4 delegated scopes** (`User.Read`, `Mail.Send`, `Sites.Read.All`, `Envelope.ReadWrite`) are still pending approval in SharePoint Admin Center, or `esign-api` consent is missing. | Follow the direct **API access** link in Setup Doctor (`https://<tenant>-admin.sharepoint.com/_layouts/15/online/AdminHome.aspx#/webApiPermissionManagement`), approve all 4 scopes, wait ~1–2 minutes, and refresh the SharePoint page. |
 | **`TENANT_SUSPENDED`** | Your organisation's bridge tenant record has been suspended. | Contact Send & Sign support to check billing or tenant status before reactivating. |
 | **`ADMIN_ROLE_REQUIRED`** when entering an activation key | Signed-in user is not a Global Administrator or SharePoint Administrator, **or** their current browser token predates their admin role assignment / `DirectoryRole` claim setup. | Have a Global or SharePoint Administrator sign out and sign back in to SharePoint, then enter the `SS-` key under **Send and Sign — Admin → Licence & billing**. |
@@ -2095,7 +2094,7 @@ Use this reference to diagnose setup messages, quota blocks, signer lockouts, an
 
 ---
 
-## 3. External Signer Portal Errors (`sign.sendandsign.online`)
+## 3. External Signer Portal Errors (`sign.sendandsign.com.au`)
 
 | Symptom / Error Code | Cause | Exact Fix |
 |---|---|---|
@@ -2124,11 +2123,11 @@ Use this reference to diagnose setup messages, quota blocks, signer lockouts, an
 
 ---
 
-<!-- URL: https://sendandsign.online/docs/reference/limits-formats-and-specs | Title: System Limits, Supported Formats & Timezones | Verified: 2026-12-06 -->
+<!-- URL: https://sendandsign.com.au/docs/reference/limits-formats-and-specs | Title: System Limits, Supported Formats & Timezones | Verified: 2026-12-06 -->
 
 # System Limits, Supported Formats & Timezones
 
-This page consolidates every hard limit, timeout, and supported standard in **Send & Sign** (`sppkg v2.2.5.0` / Signing Bridge `v2.9.5`).
+This page consolidates every hard limit, timeout, and supported standard in **Send & Sign** (`sppkg v2.2.6.0` / Signing Bridge `v2.9.5`).
 
 ---
 
@@ -2188,15 +2187,18 @@ This page consolidates every hard limit, timeout, and supported standard in **Se
 
 ---
 
-<!-- URL: https://sendandsign.online/docs/reference/release-notes | Title: Release Notes & Version History | Verified: 2026-12-06 -->
+<!-- URL: https://sendandsign.com.au/docs/reference/release-notes | Title: Release Notes & Version History | Verified: 2026-12-06 -->
 
 # Release Notes & Version History
 
-Track major product updates across the SharePoint package (`spfx-send-and-sign.sppkg`), Signing Bridge, and Signing Portal. Live package hashes and versions are published at **`https://sign.sendandsign.online/downloads/sppkg-manifest.json`**.
+Track major product updates across the SharePoint package (`spfx-send-and-sign.sppkg`), Signing Bridge, and Signing Portal. Live package hashes and versions are published at **`https://sign.sendandsign.com.au/downloads/sppkg-manifest.json`**.
 
 ---
 
-## December 2026 — Dedicated SharePoint Pages, Sync Reliability & Cleanups
+## December 2026 — Primary `.com.au` Domain, Dedicated SharePoint Pages & Sync Reliability
+
+### `.sppkg v2.2.6.0` — Primary Domain Cutover (`sendandsign.com.au`)
+- **Australian Primary Domain:** Switched default Signing Portal (`https://sign.sendandsign.com.au`), Signing Bridge (`https://bridge.sendandsign.com.au`), website (`https://sendandsign.com.au`), and `security.txt` links to `sendandsign.com.au`.
 
 ### `.sppkg v2.1.0.0` – `v2.2.5.0` — Dedicated 6-Web-Part Split & One-Click Site Page Provisioner
 - **5 Dedicated Full-Canvas Web Parts + All-in-One Teams Web Part:** Added dedicated web parts for **Send and Sign — Home**, **Dashboard**, **New Document**, **Branding**, and **Admin**, while keeping the all-in-one **SendAndSign** web part for backward compatibility and Microsoft Teams tabs.

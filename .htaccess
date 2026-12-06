@@ -1,5 +1,5 @@
 # ==============================================================================
-# sendandsign.online — Hostinger (LiteSpeed) .htaccess
+# sendandsign.com.au — Hostinger (LiteSpeed) .htaccess
 # ==============================================================================
 
 <IfModule mod_rewrite.c>
@@ -17,8 +17,8 @@
 
   # 1. Force HTTPS and non-www (canonical domain)
   RewriteCond %{HTTPS} !=on [OR]
-  RewriteCond %{HTTP_HOST} ^www\.sendandsign\.online$ [NC]
-  RewriteRule ^(.*)$ https://sendandsign.online/$1 [R=301,L]
+  RewriteCond %{HTTP_HOST} ^www\.sendandsign\.com\.au$ [NC]
+  RewriteRule ^(.*)$ https://sendandsign.com.au/$1 [R=301,L]
 
   # Retired page (Australia-only site): send old links to the compliance overview
   RewriteRule ^compliance-us(\.html)?/?$ /compliance [R=301,L]
@@ -81,7 +81,7 @@ AddCharset utf-8 .txt .json .md
   Header always set Cross-Origin-Resource-Policy "same-origin"
 
   # Stage 2: Enforced CSP
-  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.googletagmanager.com https://www.google-analytics.com; font-src 'self'; connect-src 'self' https://sign.sendandsign.online https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.googletagmanager.com https://www.google-analytics.com; font-src 'self'; connect-src 'self' https://sign.sendandsign.com.au https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests"
 </IfModule>
 
 # Agent discovery: point AI agents at the ARD manifest (also listed in robots.txt)

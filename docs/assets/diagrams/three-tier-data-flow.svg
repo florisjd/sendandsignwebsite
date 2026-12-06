@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 450" role="img" aria-labelledby="t1-title t1-desc">
   <title id="t1-title">Send &amp; Sign Three-Tier SharePoint-Native Data and Permission Flow</title>
-  <desc id="t1-desc">Shows documents starting in your Microsoft 365 SharePoint tenant, passing temporarily through the AES-256-GCM encrypted Signing Bridge (zero SharePoint permissions), signed by external recipients at sign.sendandsign.online, and saved back into the same SharePoint folder when the dashboard syncs.</desc>
+  <desc id="t1-desc">Shows documents starting in your Microsoft 365 SharePoint tenant, passing temporarily through the AES-256-GCM encrypted Signing Bridge (zero SharePoint permissions), signed by external recipients at sign.sendandsign.com.au, and saved back into the same SharePoint folder when the dashboard syncs.</desc>
   <defs>
     <style>
       .bg { fill: #FFFAF0; }
@@ -45,7 +45,7 @@
   <text x="44" y="102" class="sub">Permanent system of record</text>
 
   <rect x="42" y="120" width="236" height="92" rx="12" class="pill"/>
-  <text x="56" y="142" class="h2" style="font-size:14px;">SPFx Web Parts (v2.2.5.0)</text>
+  <text x="56" y="142" class="h2" style="font-size:14px;">SPFx Web Parts (v2.2.6.0)</text>
   <text x="56" y="162" class="body">Runs in staff member&apos;s browser</text>
   <text x="56" y="180" class="body">4 delegated scopes only:</text>
   <text x="56" y="198" class="sub" style="font-size:11.5px;">User.Read · Mail.Send · Sites.Read.All</text>
@@ -66,7 +66,7 @@
   <rect x="348" y="28" width="264" height="394" rx="20" class="card-teal"/>
   <text x="368" y="56" class="tag" style="fill:#E8B94A;">2. EXTERNAL COURIER</text>
   <text x="368" y="82" class="h2-light">Signing Bridge</text>
-  <text x="368" y="102" class="sub-light">bridge.sendandsign.online</text>
+  <text x="368" y="102" class="sub-light">bridge.sendandsign.com.au</text>
 
   <rect x="366" y="122" width="228" height="84" rx="12" fill="#244C4C" stroke="#3E6B6B" stroke-width="1"/>
   <text x="380" y="144" class="body-light" style="font-weight:600;">Zero SharePoint Access</text>
@@ -89,7 +89,7 @@
   <rect x="664" y="28" width="272" height="394" rx="20" class="card"/>
   <text x="684" y="56" class="tag">3. EXTERNAL SIGNER</text>
   <text x="684" y="82" class="h2">Zero-Sign-In Portal</text>
-  <text x="684" y="102" class="sub">sign.sendandsign.online</text>
+  <text x="684" y="102" class="sub">sign.sendandsign.com.au</text>
 
   <rect x="682" y="122" width="236" height="86" rx="12" class="card-ochre"/>
   <text x="696" y="144" class="tag-ochre">NO MICROSOFT ACCOUNT</text>

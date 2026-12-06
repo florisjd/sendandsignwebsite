@@ -9,48 +9,48 @@ Key facts:
 - 14-day free Tier 2 trial, no payment card needed.
 - Built for the Electronic Transactions Act 1999 (Cth): tamper-evident certificate and audit trail, signer two-factor codes and passkeys.
 - Installs in 3–5 minutes with four delegated Microsoft 365 permissions.
-- Australia only. To book a demo, use the form at https://sendandsign.online/contact.
+- Australia only. To book a demo, use the form at https://sendandsign.com.au/contact.
 
 ## Product
 
-- [Home](https://sendandsign.online/): overview of sending for signature from SharePoint, Teams and Outlook
-- [Features](https://sendandsign.online/features): two-step sending, routing up to 20 signers, 2FA, passkeys and the tracking dashboard
-- [Pricing](https://sendandsign.online/pricing): plans, envelope limits, trial and annual pricing
-- [Compare](https://sendandsign.online/compare): Send & Sign against Microsoft 365 eSignature, FuseSign, Annature and DocuSign for SharePoint
-- [Install](https://sendandsign.online/install): connect Microsoft 365, upload the package, approve permissions, add the web part
-- [Signer verification](https://sendandsign.online/signer-verification): access codes and Face ID, Touch ID or Windows Hello passkeys
-- [Branding and settings](https://sendandsign.online/branding-and-settings): logo, colours, branded emails and certificates
-- [On the go](https://sendandsign.online/onthego): sending documents for signature from a phone
-- [Transform with Claude](https://sendandsign.online/transform-with-claude): optional Tier 3 AI add-on that turns PDFs into interactive proposals, and what data it sends
-- [Custom Implementation](https://sendandsign.online/custom-implementation): a private signing bridge in your own Azure subscription in Australia
-- [Book a demo](https://sendandsign.online/contact): 20-minute demo or 14-day pilot request
+- [Home](https://sendandsign.com.au/): overview of sending for signature from SharePoint, Teams and Outlook
+- [Features](https://sendandsign.com.au/features): two-step sending, routing up to 20 signers, 2FA, passkeys and the tracking dashboard
+- [Pricing](https://sendandsign.com.au/pricing): plans, envelope limits, trial and annual pricing
+- [Compare](https://sendandsign.com.au/compare): Send & Sign against Microsoft 365 eSignature, FuseSign, Annature and DocuSign for SharePoint
+- [Install](https://sendandsign.com.au/install): connect Microsoft 365, upload the package, approve permissions, add the web part
+- [Signer verification](https://sendandsign.com.au/signer-verification): access codes and Face ID, Touch ID or Windows Hello passkeys
+- [Branding and settings](https://sendandsign.com.au/branding-and-settings): logo, colours, branded emails and certificates
+- [On the go](https://sendandsign.com.au/onthego): sending documents for signature from a phone
+- [Transform with Claude](https://sendandsign.com.au/transform-with-claude): optional Tier 3 AI add-on that turns PDFs into interactive proposals, and what data it sends
+- [Custom Implementation](https://sendandsign.com.au/custom-implementation): a private signing bridge in your own Azure subscription in Australia
+- [Book a demo](https://sendandsign.com.au/contact): 20-minute demo or 14-day pilot request
 
 ## Solutions
 
-- [All solutions](https://sendandsign.online/solutions)
-- [HR](https://sendandsign.online/electronic-signatures-for-hr): offer letters, employment contracts, policy acknowledgements
-- [Sales](https://sendandsign.online/electronic-signatures-for-sales): quotes, proposals and service agreements
-- [Accountants](https://sendandsign.online/electronic-signatures-for-accountants): engagement letters and ATO client declarations
-- [Real estate](https://sendandsign.online/electronic-signatures-for-real-estate): agency and tenancy agreements, condition reports
-- [Construction](https://sendandsign.online/electronic-signatures-for-construction): subcontracts, variations and SWMS sign-on
-- [NDIS providers](https://sendandsign.online/electronic-signatures-for-ndis-providers): service agreements and consent forms
+- [All solutions](https://sendandsign.com.au/solutions)
+- [HR](https://sendandsign.com.au/electronic-signatures-for-hr): offer letters, employment contracts, policy acknowledgements
+- [Sales](https://sendandsign.com.au/electronic-signatures-for-sales): quotes, proposals and service agreements
+- [Accountants](https://sendandsign.com.au/electronic-signatures-for-accountants): engagement letters and ATO client declarations
+- [Real estate](https://sendandsign.com.au/electronic-signatures-for-real-estate): agency and tenancy agreements, condition reports
+- [Construction](https://sendandsign.com.au/electronic-signatures-for-construction): subcontracts, variations and SWMS sign-on
+- [NDIS providers](https://sendandsign.com.au/electronic-signatures-for-ndis-providers): service agreements and consent forms
 
 ## Trust and compliance
 
-- [Security](https://sendandsign.online/security): encrypted signing bridge, delegated permissions, no SharePoint access for signers
-- [Compliance](https://sendandsign.online/compliance): how Send & Sign meets ETA 1999 s 9, s 10 and s 12
-- [Signing bridge](https://sendandsign.online/signing-bridge): what is processed, where, and how long it is kept
-- [Data processing summary](https://sendandsign.online/dpa): retention, security measures and sub-processors
+- [Security](https://sendandsign.com.au/security): encrypted signing bridge, delegated permissions, no SharePoint access for signers
+- [Compliance](https://sendandsign.com.au/compliance): how Send & Sign meets ETA 1999 s 9, s 10 and s 12
+- [Signing bridge](https://sendandsign.com.au/signing-bridge): what is processed, where, and how long it is kept
+- [Data processing summary](https://sendandsign.com.au/dpa): retention, security measures and sub-processors
 
 ## Blog
 
-- [Microsoft 365 for NDIS providers](https://sendandsign.online/blog/microsoft-365-for-ndis-providers): five things NDIS providers miss about Microsoft 365
-- [Are electronic signatures legal in Australia?](https://sendandsign.online/blog/electronic-signature-laws-australia)
-- [SharePoint eSignature costs: five truths](https://sendandsign.online/blog/sharepoint-esignature-costs-truths)
-- [Microsoft 365 features businesses miss](https://sendandsign.online/blog/microsoft-365-features-businesses-miss)
+- [Microsoft 365 for NDIS providers](https://sendandsign.com.au/blog/microsoft-365-for-ndis-providers): five things NDIS providers miss about Microsoft 365
+- [Are electronic signatures legal in Australia?](https://sendandsign.com.au/blog/electronic-signature-laws-australia)
+- [SharePoint eSignature costs: five truths](https://sendandsign.com.au/blog/sharepoint-esignature-costs-truths)
+- [Microsoft 365 features businesses miss](https://sendandsign.com.au/blog/microsoft-365-features-businesses-miss)
 
 ## Optional
 
-- [Privacy policy](https://sendandsign.online/privacy)
-- [Terms](https://sendandsign.online/terms)
-- [Blog feed](https://sendandsign.online/blog/feed.xml)
+- [Privacy policy](https://sendandsign.com.au/privacy)
+- [Terms](https://sendandsign.com.au/terms)
+- [Blog feed](https://sendandsign.com.au/blog/feed.xml)

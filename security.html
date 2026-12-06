@@ -8,9 +8,9 @@
   <meta property="og:title" content="E-Signature Security &amp; Architecture | Send &amp; Sign">
   <meta property="og:description" content="Encrypted, time-limited signing bridge, four delegated permissions, an inspectable .sppkg and zero SharePoint access for external signers.">
   <meta property="og:type" content="website">
-  <link rel="canonical" href="https://sendandsign.online/security">
-  <meta property="og:url" content="https://sendandsign.online/security">
-  <meta property="og:image" content="https://sendandsign.online/assets/hero/security-v2-1920.jpg">
+  <link rel="canonical" href="https://sendandsign.com.au/security">
+  <meta property="og:url" content="https://sendandsign.com.au/security">
+  <meta property="og:image" content="https://sendandsign.com.au/assets/hero/security-v2-1920.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#fffaf0">
   <link rel="icon" href="assets/favicon-16.png" type="image/png" sizes="16x16">
@@ -31,13 +31,13 @@
           "@type": "ListItem",
           "position": 1,
           "name": "Home",
-          "item": "https://sendandsign.online/"
+          "item": "https://sendandsign.com.au/"
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "Security",
-          "item": "https://sendandsign.online/security"
+          "item": "https://sendandsign.com.au/security"
         }
       ]
     }
@@ -259,16 +259,16 @@
         <table class="data-table">
           <thead><tr><th>Check</th><th>Scope</th><th>Tool / Standard</th><th>Verified status</th><th>Last verified</th></tr></thead>
           <tbody>
-            <tr><td>Marketing site HTTP headers</td><td><code>sendandsign.online</code></td><td>MDN HTTP Observatory</td><td><strong>Grade A+ (130 / 100)</strong> — enforced CSP (no inline scripts, <code>frame-ancestors 'none'</code>), HSTS, <code>X-Frame-Options: DENY</code>, COOP, CORP</td><td>6 Dec 2026</td></tr>
-            <tr><td>Signing portal HTTP headers</td><td><code>sign.sendandsign.online</code></td><td>MDN HTTP Observatory</td><td><strong>Grade A+ (120 / 100)</strong> — HSTS <code>preload</code>, strict CSP, <code>X-Frame-Options: DENY</code>, <code>Referrer-Policy: no-referrer</code></td><td>6 Dec 2026</td></tr>
-            <tr><td>TLS / HTTPS transport</td><td><code>sendandsign.online</code>, <code>sign.</code>, <code>bridge.</code></td><td>Qualys SSL Labs</td><td><strong>Grade A+ across all 3 hosts</strong> — TLS 1.2 &amp; 1.3 only, hybrid post-quantum <code>X25519MLKEM768</code>, DNS CAA, Certificate Transparency, robust forward secrecy</td><td>6 Dec 2026</td></tr>
-            <tr><td>Email anti-spoofing &amp; routing</td><td><code>sendandsign.online</code></td><td>DNS (SPF <code>-all</code>, DKIM, DMARC) &amp; RPKI</td><td><strong>Passed</strong> — <code>DMARC p=quarantine; sp=reject; pct=100</code>, valid RPKI across DNS, web, VPS and mail routes</td><td>6 Dec 2026</td></tr>
-            <tr><td>Vulnerability disclosure</td><td><code>sendandsign.online</code> &amp; <code>sign.</code></td><td>RFC 9116 (<code>/.well-known/security.txt</code>)</td><td><strong>Published (HTTP 200)</strong> — monitored <code>security@sendandsign.online</code> contact</td><td>6 Dec 2026</td></tr>
+            <tr><td>Marketing site HTTP headers</td><td><code>sendandsign.com.au</code></td><td>MDN HTTP Observatory</td><td><strong>Grade A+ (130 / 100)</strong> — enforced CSP (no inline scripts, <code>frame-ancestors 'none'</code>), HSTS, <code>X-Frame-Options: DENY</code>, COOP, CORP</td><td>6 Dec 2026</td></tr>
+            <tr><td>Signing portal HTTP headers</td><td><code>sign.sendandsign.com.au</code></td><td>MDN HTTP Observatory</td><td><strong>Grade A+ (120 / 100)</strong> — HSTS <code>preload</code>, strict CSP, <code>X-Frame-Options: DENY</code>, <code>Referrer-Policy: no-referrer</code></td><td>6 Dec 2026</td></tr>
+            <tr><td>TLS / HTTPS transport</td><td><code>sendandsign.com.au</code>, <code>sign.</code>, <code>bridge.</code></td><td>Qualys SSL Labs</td><td><strong>Grade A+ across all 3 hosts</strong> — TLS 1.2 &amp; 1.3 only, hybrid post-quantum <code>X25519MLKEM768</code>, DNS CAA, Certificate Transparency, robust forward secrecy</td><td>6 Dec 2026</td></tr>
+            <tr><td>Email anti-spoofing &amp; routing</td><td><code>sendandsign.com.au</code></td><td>DNS (SPF <code>-all</code>, DKIM, DMARC) &amp; RPKI</td><td><strong>Passed</strong> — <code>DMARC p=quarantine; sp=reject; pct=100</code>, valid RPKI across DNS, web, VPS and mail routes</td><td>6 Dec 2026</td></tr>
+            <tr><td>Vulnerability disclosure</td><td><code>sendandsign.com.au</code> &amp; <code>sign.</code></td><td>RFC 9116 (<code>/.well-known/security.txt</code>)</td><td><strong>Published (HTTP 200)</strong> — monitored <code>security@sendandsign.com.au</code> contact</td><td>6 Dec 2026</td></tr>
             <tr><td>SAST, runtime SCA, secrets &amp; SBOM</td><td>Monorepo (<code>ci-cd.yml</code>)</td><td>Opengrep (<code>strict</code>), OSV-Scanner (runtime), Gitleaks, <code>npm audit</code>, CycloneDX SBOM</td><td><strong>0 open SAST findings / 0 runtime advisories</strong> — enforced on every PR and weekly schedule</td><td>6 Dec 2026</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="mt-md" style="font-size:.95rem;color:var(--muted)">Disclosure policies: <a href="https://sendandsign.online/.well-known/security.txt">sendandsign.online/.well-known/security.txt</a> and <a href="https://sign.sendandsign.online/.well-known/security.txt">sign.sendandsign.online/.well-known/security.txt</a>. Hosted on Hostinger infrastructure (vendor ISO/IEC 27001 details available on request). <a href="/contact">Request NDA security evidence.</a></p>
+      <p class="mt-md" style="font-size:.95rem;color:var(--muted)">Disclosure policies: <a href="https://sendandsign.com.au/.well-known/security.txt">sendandsign.com.au/.well-known/security.txt</a> and <a href="https://sign.sendandsign.com.au/.well-known/security.txt">sign.sendandsign.com.au/.well-known/security.txt</a>. Hosted on Hostinger infrastructure (vendor ISO/IEC 27001 details available on request). <a href="/contact">Request NDA security evidence.</a></p>
     </div>
   </section>
 

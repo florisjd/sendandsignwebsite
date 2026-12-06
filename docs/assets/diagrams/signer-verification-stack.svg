@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 390" role="img" aria-labelledby="t4-title t4-desc">
   <title id="t4-title">Three-Layer External Signer Verification Stack</title>
-  <desc id="t4-desc">Illustrates the verification checks required before any document bytes or evidence are released on sign.sendandsign.online: Gate 0 single-use 256-bit link bound to browser visit, Layer 1 mandatory 6-digit Email OTP or org-scoped Passkey, Layer 2 optional scrypt-hashed Out-of-Band Access Code (never skipped by passkeys), leading to unlocked document and AU-ETA-2026-v2 consent.</desc>
+  <desc id="t4-desc">Illustrates the verification checks required before any document bytes or evidence are released on sign.sendandsign.com.au: Gate 0 single-use 256-bit link bound to browser visit, Layer 1 mandatory 6-digit Email OTP or org-scoped Passkey, Layer 2 optional scrypt-hashed Out-of-Band Access Code (never skipped by passkeys), leading to unlocked document and AU-ETA-2026-v2 consent.</desc>
   <defs>
     <style>
       .bg { fill: #FFFAF0; }

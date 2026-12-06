@@ -2,15 +2,15 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Send &amp; Sign Blog</title>
-    <link>https://sendandsign.online/blog/</link>
-    <atom:link href="https://sendandsign.online/blog/feed.xml" rel="self" type="application/rss+xml"/>
+    <link>https://sendandsign.com.au/blog/</link>
+    <atom:link href="https://sendandsign.com.au/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Practical guides on SharePoint e-signatures and Australian compliance for Microsoft 365 teams.</description>
     <language>en-au</language>
     <lastBuildDate>Sat, 05 Dec 2026 01:00:00 GMT</lastBuildDate>
     <item>
       <title>How to Choose E-Signature Software: 6 Counter-Intuitive Business Takeaways</title>
-      <link>https://sendandsign.online/blog/how-to-choose-e-signature-software</link>
-      <guid isPermaLink="true">https://sendandsign.online/blog/how-to-choose-e-signature-software</guid>
+      <link>https://sendandsign.com.au/blog/how-to-choose-e-signature-software</link>
+      <guid isPermaLink="true">https://sendandsign.com.au/blog/how-to-choose-e-signature-software</guid>
       <pubDate>Sat, 05 Dec 2026 01:00:00 GMT</pubDate>
       <category>Guides</category>
       <category>E-signature software</category>
@@ -23,8 +23,8 @@
     </item>
     <item>
       <title>Microsoft 365 for NDIS Providers: 5 Counter-Intuitive Truths</title>
-      <link>https://sendandsign.online/blog/microsoft-365-for-ndis-providers</link>
-      <guid isPermaLink="true">https://sendandsign.online/blog/microsoft-365-for-ndis-providers</guid>
+      <link>https://sendandsign.com.au/blog/microsoft-365-for-ndis-providers</link>
+      <guid isPermaLink="true">https://sendandsign.com.au/blog/microsoft-365-for-ndis-providers</guid>
       <pubDate>Tue, 01 Dec 2026 01:00:00 GMT</pubDate>
       <category>Microsoft 365</category>
       <category>NDIS</category>
@@ -37,8 +37,8 @@
     </item>
     <item>
       <title>The Digital Wardrobe Dilemma: 6 Powerful Microsoft 365 Takeaways Most Businesses Miss</title>
-      <link>https://sendandsign.online/blog/microsoft-365-features-businesses-miss</link>
-      <guid isPermaLink="true">https://sendandsign.online/blog/microsoft-365-features-businesses-miss</guid>
+      <link>https://sendandsign.com.au/blog/microsoft-365-features-businesses-miss</link>
+      <guid isPermaLink="true">https://sendandsign.com.au/blog/microsoft-365-features-businesses-miss</guid>
       <pubDate>Fri, 27 Nov 2026 01:00:00 GMT</pubDate>
       <category>Microsoft 365</category>
       <category>Microsoft 365 licensing</category>
@@ -53,8 +53,8 @@
     </item>
     <item>
       <title>5 Counter-Intuitive Truths About eSignatures, Hidden Software Costs, and SharePoint Workflows</title>
-      <link>https://sendandsign.online/blog/sharepoint-esignature-costs-truths</link>
-      <guid isPermaLink="true">https://sendandsign.online/blog/sharepoint-esignature-costs-truths</guid>
+      <link>https://sendandsign.com.au/blog/sharepoint-esignature-costs-truths</link>
+      <guid isPermaLink="true">https://sendandsign.com.au/blog/sharepoint-esignature-costs-truths</guid>
       <pubDate>Fri, 27 Nov 2026 01:00:00 GMT</pubDate>
       <category>Microsoft 365</category>
       <category>Electronic signatures</category>
@@ -68,8 +68,8 @@
     </item>
     <item>
       <title>Electronic Signatures in Australia: What the Electronic Transactions Act 1999 Actually Requires</title>
-      <link>https://sendandsign.online/blog/electronic-signature-laws-australia</link>
-      <guid isPermaLink="true">https://sendandsign.online/blog/electronic-signature-laws-australia</guid>
+      <link>https://sendandsign.com.au/blog/electronic-signature-laws-australia</link>
+      <guid isPermaLink="true">https://sendandsign.com.au/blog/electronic-signature-laws-australia</guid>
       <pubDate>Tue, 24 Nov 2026 01:00:00 GMT</pubDate>
       <category>Australian Compliance</category>
       <category>Electronic signatures</category>

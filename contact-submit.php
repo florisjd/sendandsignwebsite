@@ -11,8 +11,8 @@
 
 declare(strict_types=1);
 
-const TO_ADDRESS   = 'floris@sendandsign.online';
-const FROM_ADDRESS = 'floris@sendandsign.online';
+const TO_ADDRESS   = 'floris@sendandsign.com.au';
+const FROM_ADDRESS = 'floris@sendandsign.com.au';
 const FROM_NAME    = 'Send & Sign website';
 const MIN_SECONDS  = 3;    // faster than this = almost certainly a bot
 const RATE_LIMIT   = 5;    // submissions per IP ...
@@ -42,7 +42,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
 
 // Only accept posts from our own pages
 $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
-if ($origin !== '' && !preg_match('#^https://(www\.)?sendandsign\.online$#', $origin)) {
+if ($origin !== '' && !preg_match('#^https://(www\.)?sendandsign\.(com\.au|online)$#', $origin)) {
     respond(false, 'Invalid origin.', 403);
 }
 
@@ -112,7 +112,7 @@ $data['Interested in Claude'] = $data['Interested in Claude'] === 'yes' ? 'Yes â
 
 // Build the email
 $subject = 'Demo request: ' . $data['Company'] . ' (' . $data['Name'] . ')';
-$lines = ["New demo request from sendandsign.online/contact", ''];
+$lines = ["New demo request from sendandsign.com.au/contact", ''];
 foreach ($data as $label => $value) {
     $lines[] = str_pad($label . ':', 24) . $value;
 }

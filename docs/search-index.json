@@ -47,7 +47,7 @@
     "sectionId": "getting-started",
     "sectionTitle": "Getting Started",
     "title": "5-Minute Admin Quick-Start",
-    "description": "Connect your Microsoft 365 tenant, deploy spfx-send-and-sign.sppkg (v2.2.5.0), approve the 4 delegated permissions, and verify signing end-to-end in 5 minutes.",
+    "description": "Connect your Microsoft 365 tenant, deploy spfx-send-and-sign.sppkg (v2.2.6.0), approve the 4 delegated permissions, and verify signing end-to-end in 5 minutes.",
     "diataxis": "tutorial",
     "audience": [
       "admin"
@@ -150,7 +150,7 @@
     "sectionId": "admin",
     "sectionTitle": "SharePoint & M365 Setup",
     "title": "Deploy spfx-send-and-sign.sppkg to Your App Catalog",
-    "description": "Download spfx-send-and-sign.sppkg (v2.2.5.0), verify its SHA-256 checksum, and deploy it via SharePoint Admin Center GUI or PnP.PowerShell.",
+    "description": "Download spfx-send-and-sign.sppkg (v2.2.6.0), verify its SHA-256 checksum, and deploy it via SharePoint Admin Center GUI or PnP.PowerShell.",
     "diataxis": "how-to",
     "audience": [
       "admin"
@@ -171,13 +171,13 @@
     "sectionId": "admin",
     "sectionTitle": "SharePoint & M365 Setup",
     "title": "Dedicated Web Parts & One-Click Site Page Provisioning",
-    "description": "Overview of all 6 web parts inside spfx-send-and-sign.sppkg (v2.2.5.0), one-click creation of the 5 modern SharePoint pages, and automatic list provisioning.",
+    "description": "Overview of all 6 web parts inside spfx-send-and-sign.sppkg (v2.2.6.0), one-click creation of the 5 modern SharePoint pages, and automatic list provisioning.",
     "diataxis": "how-to",
     "audience": [
       "admin"
     ],
     "headings": [
-      "1. The 6 Web Parts Inside spfx-send-and-sign.sppkg (v2.2.5.0)",
+      "1. The 6 Web Parts Inside spfx-send-and-sign.sppkg (v2.2.6.0)",
       "2. One-Click Provisioning of All 5 Dedicated Pages",
       "What One-Click Provisioning Does",
       "3. Automatic SharePoint List & Archive Folder Creation",
@@ -515,7 +515,7 @@
       "Important Passkey Rules",
       "Next Steps"
     ],
-    "excerpt": "# Email Codes, Access Codes & Passkeys Every document sent through Send & Sign is protected before you see a single page. Depending on how the sender configured the envelope, you will complete one, two, or three quick verification checks on https://sign.sendandsign.online. > [!NOTE] > Why verification belongs to your c"
+    "excerpt": "# Email Codes, Access Codes & Passkeys Every document sent through Send & Sign is protected before you see a single page. Depending on how the sender configured the envelope, you will complete one, two, or three quick verification checks on https://sign.sendandsign.com.au. > [!NOTE] > Why verification belongs to your c"
   },
   {
     "slug": "/docs/signing/review-place-and-sign",
@@ -534,7 +534,7 @@
       "4. Apply Your Signature & Confirm Consent",
       "Next Steps"
     ],
-    "excerpt": "# Reviewing, Placing Your Signature & Completing Once you pass identity verification on https://sign.sendandsign.online, Step 2 and Step 3 unlock so you can read the agreement, choose any proposal options, place your signature, and complete execution. --- ## 1. Read Before Signing - Locked until loaded: The Electronic "
+    "excerpt": "# Reviewing, Placing Your Signature & Completing Once you pass identity verification on https://sign.sendandsign.com.au, Step 2 and Step 3 unlock so you can read the agreement, choose any proposal options, place your signature, and complete execution. --- ## 1. Read Before Signing - Locked until loaded: The Electronic "
   },
   {
     "slug": "/docs/signing/decline-paper-and-evidence-pack",
@@ -555,14 +555,14 @@
       "Quick File Fingerprint Check (SHA-256)",
       "Next Steps"
     ],
-    "excerpt": "# Declining, Requesting Paper Signing & Evidence Packs You are always in control when reviewing an agreement in Send & Sign—whether you want to decline, switch to paper, or keep independent proof of what you signed. --- ## 1. Declining to Sign 1. On the signing page (https://sign.sendandsign.online), open Decline to si"
+    "excerpt": "# Declining, Requesting Paper Signing & Evidence Packs You are always in control when reviewing an agreement in Send & Sign—whether you want to decline, switch to paper, or keep independent proof of what you signed. --- ## 1. Declining to Sign 1. On the signing page (https://sign.sendandsign.com.au), open Decline to si"
   },
   {
     "slug": "/docs/security-and-compliance/m365-package-and-permission-safety",
     "sectionId": "security-and-compliance",
     "sectionTitle": "Security & Compliance",
     "title": "Microsoft 365 Package, Permissions & Tenant Isolation",
-    "description": "Inside spfx-send-and-sign.sppkg (v2.2.5.0): client-side SharePoint sandbox, 4 delegated scopes, zero Graph write permissions, and 5-minute IT inspection checklist.",
+    "description": "Inside spfx-send-and-sign.sppkg (v2.2.6.0): client-side SharePoint sandbox, 4 delegated scopes, zero Graph write permissions, and 5-minute IT inspection checklist.",
     "diataxis": "explanation",
     "audience": [
       "security",
@@ -570,13 +570,13 @@
     ],
     "headings": [
       "1. Executive Security Summary",
-      "2. Inside spfx-send-and-sign.sppkg (v2.2.5.0)",
+      "2. Inside spfx-send-and-sign.sppkg (v2.2.6.0)",
       "What Is Absent from the Package",
       "3. Why the SPFx \"Shared Principal\" Risk Is Minimised",
       "4. 5-Minute IT Verification Checklist",
       "Next Steps"
     ],
-    "excerpt": "# Microsoft 365 Package, Permissions & Tenant Isolation This page gives Microsoft 365 Global Administrators, SharePoint Administrators, and IT Security teams a transparent look inside spfx-send-and-sign.sppkg (v2.2.5.0) and explains why it cannot read unauthorised sites, overwrite original contracts, or expose your Sha"
+    "excerpt": "# Microsoft 365 Package, Permissions & Tenant Isolation This page gives Microsoft 365 Global Administrators, SharePoint Administrators, and IT Security teams a transparent look inside spfx-send-and-sign.sppkg (v2.2.6.0) and explains why it cannot read unauthorised sites, overwrite original contracts, or expose your Sha"
   },
   {
     "slug": "/docs/security-and-compliance/signing-bridge-and-encryption",
@@ -597,7 +597,7 @@
       "4. Container & Host Hardening",
       "Next Steps"
     ],
-    "excerpt": "# Signing Bridge Architecture, Encryption & Isolation The Signing Bridge (https://bridge.sendandsign.online) and Zero-Sign-In Signing Portal (https://sign.sendandsign.online) allow external clients to verify identity and sign agreements without Microsoft guest accounts—while keeping the bridge strictly separated from y"
+    "excerpt": "# Signing Bridge Architecture, Encryption & Isolation The Signing Bridge (https://bridge.sendandsign.com.au) and Zero-Sign-In Signing Portal (https://sign.sendandsign.com.au) allow external clients to verify identity and sign agreements without Microsoft guest accounts—while keeping the bridge strictly separated from y"
   },
   {
     "slug": "/docs/security-and-compliance/data-retention-and-deletion-schedule",
@@ -619,7 +619,7 @@
       "4. What Happens When You Uninstall Send & Sign",
       "Next Steps"
     ],
-    "excerpt": "# Data Retention & Automatic Deletion Schedule Send & Sign treats the external Signing Bridge (https://bridge.sendandsign.online) as a short-lived encrypted courier, never a permanent document repository. Your Microsoft 365 SharePoint Online tenant is always your permanent system of record. > [!NOTE] > Hosting disclosu"
+    "excerpt": "# Data Retention & Automatic Deletion Schedule Send & Sign treats the external Signing Bridge (https://bridge.sendandsign.com.au) as a short-lived encrypted courier, never a permanent document repository. Your Microsoft 365 SharePoint Online tenant is always your permanent system of record. > [!NOTE] > Hosting disclosu"
   },
   {
     "slug": "/docs/security-and-compliance/hosting-and-subprocessors",
@@ -676,7 +676,7 @@
     "headings": [
       "1. Admin Setup, Entra Consent & Licensing Errors",
       "2. Sending, Formats & Plan Quota Errors",
-      "3. External Signer Portal Errors (sign.sendandsign.online)",
+      "3. External Signer Portal Errors (sign.sendandsign.com.au)",
       "4. Dashboard Save-Back & Sealing States",
       "Next Steps"
     ],
@@ -701,7 +701,7 @@
       "4. Supported Australian Timezones & Proposal Currencies",
       "Next Steps"
     ],
-    "excerpt": "# System Limits, Supported Formats & Timezones This page consolidates every hard limit, timeout, and supported standard in Send & Sign (sppkg v2.2.5.0 / Signing Bridge v2.9.5). --- ## 1. File Formats & Payload Limits | Item | Limit / Specification | Notes | |---|---|---| | Signing Bridge JSON payload limit | 25 MiB | S"
+    "excerpt": "# System Limits, Supported Formats & Timezones This page consolidates every hard limit, timeout, and supported standard in Send & Sign (sppkg v2.2.6.0 / Signing Bridge v2.9.5). --- ## 1. File Formats & Payload Limits | Item | Limit / Specification | Notes | |---|---|---| | Signing Bridge JSON payload limit | 25 MiB | S"
   },
   {
     "slug": "/docs/reference/release-notes",
@@ -716,7 +716,8 @@
       "security"
     ],
     "headings": [
-      "December 2026 — Dedicated SharePoint Pages, Sync Reliability & Cleanups",
+      "December 2026 — Primary .com.au Domain, Dedicated SharePoint Pages & Sync Reliability",
+      ".sppkg v2.2.6.0 — Primary Domain Cutover (sendandsign.com.au)",
       ".sppkg v2.1.0.0 – v2.2.5.0 — Dedicated 6-Web-Part Split & One-Click Site Page Provisioner",
       "November 2026 — Trial Alignment, Branding, Protection & Core Features",
       "v2.9.0 — 14-Day Tier 2 Free Trial & Security Hardening (v2.8.1)",
@@ -726,6 +727,6 @@
       "v2.0.0 – v2.2.2 — Interactive HTML Proposals, Transform with Claude, Sequential Turn Invitations & AU Timezones",
       "Next Steps"
     ],
-    "excerpt": "# Release Notes & Version History Track major product updates across the SharePoint package (spfx-send-and-sign.sppkg), Signing Bridge, and Signing Portal. Live package hashes and versions are published at https://sign.sendandsign.online/downloads/sppkg-manifest.json. --- ## December 2026 — Dedicated SharePoint Pages, "
+    "excerpt": "# Release Notes & Version History Track major product updates across the SharePoint package (spfx-send-and-sign.sppkg), Signing Bridge, and Signing Portal. Live package hashes and versions are published at https://sign.sendandsign.com.au/downloads/sppkg-manifest.json. --- ## December 2026 — Primary .com.au Domain, Dedi"
   }
 ]

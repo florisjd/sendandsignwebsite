@@ -33,7 +33,7 @@ def parse(frag: str):
 def build(slug: str):
     p = parse((ROOT / "docs" / "verticals" / f"{slug}.frag.html").read_text(encoding="utf-8"))
     html = SHELL.read_text(encoding="utf-8")
-    url = f"https://sendandsign.online/{slug}"
+    url = f"https://sendandsign.com.au/{slug}"
     rep = lambda pat, val, s: re.sub(pat, lambda m: val, s, count=1, flags=re.S)
     html = rep(r"<title>.*?</title>", f"<title>{p['TITLE']}</title>", html)
     html = rep(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{p["DESC"]}">', html)

@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sendandsign.online/sitemap.xml
-Sitemap: https://sendandsign.online/docs/sitemap-docs.xml
+Sitemap: https://sendandsign.com.au/sitemap.xml
+Sitemap: https://sendandsign.com.au/docs/sitemap-docs.xml

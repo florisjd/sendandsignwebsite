@@ -55,7 +55,7 @@
           btn.textContent = 'Opening checkout...';
 
           try {
-            var res = await fetch('https://sign.sendandsign.online/api/billing/create-checkout-session', {
+            var res = await fetch('https://sign.sendandsign.com.au/api/billing/create-checkout-session', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({ tier: tier, interval: currentInterval })

@@ -15,58 +15,16 @@
   var searchResults = document.getElementById('search-results');
   var mobileBtn = document.getElementById('mobile-menu-btn');
 
-  var useHistory = window.location.protocol === 'http:' || window.location.protocol === 'https:';
   var currentSlug = '/docs';
   var activeRole = 'all';
 
-  function normalizeSlug(raw) {
-    if (!raw) return '/docs';
-    var clean = raw.replace(/\/+$/, '');
-    if (!clean || clean === '/docs/index.html') return '/docs';
-    return pageBySlug[clean] ? clean : '/docs';
-  }
-
-  function getRouteFromLocation() {
+  function getSlugFromHash() {
     var h = window.location.hash || '';
+    if (!h || h === '#' || h === '#/') return '/docs';
     if (h.indexOf('#/docs') === 0) {
-      var parts = h.slice(1).split('#');
-      return { slug: normalizeSlug(parts[0]), anchor: parts[1] || '' };
+      return h.slice(1).split('#')[0];
     }
-    var p = (window.location.pathname || '').replace(/\/+$/, '');
-    if (p.indexOf('/docs') === 0) {
-      return { slug: normalizeSlug(p), anchor: h.length > 1 ? h.slice(1) : '' };
-    }
-    return { slug: '/docs', anchor: '' };
-  }
-
-  function makeHref(slug, anchor) {
-    if (useHistory) {
-      return slug + (anchor ? '#' + anchor : '');
-    }
-    return '#' + slug + (anchor ? '#' + anchor : '');
-  }
-
-  function navigateTo(slug, anchor, push) {
-    var targetSlug = normalizeSlug(slug);
-    if (useHistory && push !== false) {
-      var nextUrl = targetSlug + (anchor ? '#' + anchor : '');
-      if (window.location.pathname + window.location.hash !== nextUrl) {
-        window.history.pushState({ slug: targetSlug, anchor: anchor || '' }, '', nextUrl);
-      }
-    } else if (!useHistory && push !== false) {
-      window.location.hash = '#' + targetSlug + (anchor ? '#' + anchor : '');
-      return;
-    }
-    renderPage(targetSlug, anchor);
-    sidebarEl.classList.remove('open');
-  }
-
-  function updateHeadMeta(page) {
-    document.title = page.title + ' — Send & Sign Docs';
-    var canon = document.querySelector('link[rel="canonical"]');
-    if (canon) canon.setAttribute('href', 'https://sendandsign.online' + page.slug);
-    var desc = document.querySelector('meta[name="description"]');
-    if (desc && page.description) desc.setAttribute('content', page.description);
+    return currentSlug;
   }
 
   function renderSidebar() {
@@ -78,7 +36,7 @@
           return;
         }
         var cls = item.slug === currentSlug ? 'nav-link active' : 'nav-link';
-        html += '<li><a class="' + cls + '" href="' + makeHref(item.slug) + '" data-doc-slug="' + escapeHtml(item.slug) + '">' + escapeHtml(item.title) + '</a></li>';
+        html += '<li><a class="' + cls + '" href="#' + item.slug + '">' + escapeHtml(item.title) + '</a></li>';
       });
       html += '</ul></div>';
     });
@@ -88,7 +46,7 @@
   function renderPage(slug, anchorId) {
     var page = pageBySlug[slug] || pageBySlug['/docs'];
     currentSlug = page.slug;
-    updateHeadMeta(page);
+    document.title = page.title + ' — Send & Sign Docs';
     renderSidebar();
 
     var roleChips = page.slug === '/docs'
@@ -118,7 +76,7 @@
     if (page.headings && page.headings.length > 0) {
       tocEl.innerHTML = page.headings.map(function (h) {
         var cls = h.level === 3 ? 'toc-l3' : '';
-        return '<li class="' + cls + '"><a href="' + makeHref(page.slug, h.id) + '" data-doc-slug="' + escapeHtml(page.slug) + '" data-anchor="' + escapeHtml(h.id) + '">' + escapeHtml(h.text) + '</a></li>';
+        return '<li class="' + cls + '"><a href="#' + page.slug + '#' + h.id + '" data-anchor="' + h.id + '">' + escapeHtml(h.text) + '</a></li>';
       }).join('');
     } else {
       tocEl.innerHTML = '<li><span class="search-hit-sub">Top of page</span></li>';
@@ -210,7 +168,7 @@
     }
 
     searchResults.innerHTML = hits.map(function (h) {
-      return '<a class="search-hit" href="' + makeHref(h.slug) + '" data-doc-slug="' + escapeHtml(h.slug) + '"><strong>' + escapeHtml(h.title) + '</strong><div class="search-hit-sub">' + escapeHtml(h.sectionTitle) + ' · ' + escapeHtml(h.description) + '</div></a>';
+      return '<a class="search-hit" href="#' + h.slug + '"><strong>' + escapeHtml(h.title) + '</strong><div class="search-hit-sub">' + escapeHtml(h.sectionTitle) + ' · ' + escapeHtml(h.description) + '</div></a>';
     }).join('');
 
     searchResults.querySelectorAll('a').forEach(function (a) {
@@ -225,30 +183,6 @@
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');
   }
-
-  // Intercept internal /docs and #/docs links for instant SPA navigation
-  document.addEventListener('click', function (e) {
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-    var link = e.target.closest ? e.target.closest('a') : null;
-    if (!link) return;
-    var href = link.getAttribute('href') || '';
-    if (link.hasAttribute('data-doc-slug')) {
-      e.preventDefault();
-      navigateTo(link.getAttribute('data-doc-slug'), link.getAttribute('data-anchor') || '', true);
-      return;
-    }
-    if (href.indexOf('#/docs') === 0) {
-      e.preventDefault();
-      var parts = href.slice(1).split('#');
-      navigateTo(parts[0], parts[1] || '', true);
-      return;
-    }
-    if (href === '/docs' || (href.indexOf('/docs/') === 0 && !/\.(txt|xml|json|svg|png|jpe?g|webp|pdf|css|js)$/i.test(href))) {
-      e.preventDefault();
-      var split = href.split('#');
-      navigateTo(split[0], split[1] || '', true);
-    }
-  });
 
   document.getElementById('search-trigger').addEventListener('click', openSearch);
   searchBackdrop.addEventListener('click', function (e) { if (e.target === searchBackdrop) closeSearch(); });
@@ -269,17 +203,11 @@
     });
   }
 
-  window.addEventListener('popstate', function () {
-    var route = getRouteFromLocation();
-    renderPage(route.slug, route.anchor);
-    sidebarEl.classList.remove('open');
-  });
-
   window.addEventListener('hashchange', function () {
     var rawHash = window.location.hash || '';
     if (rawHash.indexOf('#/docs') === 0) {
       var parts = rawHash.slice(1).split('#');
-      renderPage(normalizeSlug(parts[0]), parts[1]);
+      renderPage(parts[0], parts[1]);
       sidebarEl.classList.remove('open');
     } else if (rawHash.length > 1) {
       var el = document.getElementById(rawHash.slice(1));
@@ -287,6 +215,5 @@
     }
   });
 
-  var initial = getRouteFromLocation();
-  renderPage(initial.slug, initial.anchor);
+  renderPage(getSlugFromHash());
 })();

@@ -224,7 +224,7 @@
     };
     var qs = new URLSearchParams(location.search);
     if (qs.get("sent") === "1") showSuccess();
-    if (qs.get("error") === "1") showError("Sorry, your request could not be sent. Please email floris@sendandsign.online directly.");
+    if (qs.get("error") === "1") showError("Sorry, your request could not be sent. Please email floris@sendandsign.com.au directly.");
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
@@ -262,12 +262,12 @@
             reply("Demo request sent. The Send & Sign team will email the address given to arrange a time.");
             return;
           }
-          var msg = (data && data.error) || "Sorry, your request could not be sent. Please email floris@sendandsign.online directly.";
+          var msg = (data && data.error) || "Sorry, your request could not be sent. Please email floris@sendandsign.com.au directly.";
           showError(msg);
           reply("Not sent: " + msg);
         })
         .catch(function () {
-          showError("We couldn't reach the server. Please check your connection, or email floris@sendandsign.online.");
+          showError("We couldn't reach the server. Please check your connection, or email floris@sendandsign.com.au.");
           reply("Not sent: the server could not be reached.");
         })
         .then(function () {
