@@ -69,10 +69,19 @@ AddCharset utf-8 .txt .json .md
   # Ensures CDNs and proxies cache WebP and PNG/JPG versions separately
   Header append Vary Accept env=REQUEST_image
 
-  # Basic security headers
+  # Tier 1 baseline security headers
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
   Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
-  Header always set Strict-Transport-Security "max-age=31536000"
+
+  # Tier 2 & 3 isolation and permissions headers
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always set Cross-Origin-Resource-Policy "same-origin"
+
+  # Stage 1: Report-Only CSP (observe DevTools Console before switching to enforced Content-Security-Policy)
+  Header always set Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.googletagmanager.com https://www.google-analytics.com; font-src 'self'; connect-src 'self' https://sign.sendandsign.online https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests"
 </IfModule>
 
 # Agent discovery: point AI agents at the ARD manifest (also listed in robots.txt)

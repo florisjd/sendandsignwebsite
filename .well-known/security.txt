@@ -1,0 +1,6 @@
+# Send & Sign Vulnerability Disclosure Policy (RFC 9116)
+Contact: mailto:security@sendandsign.online
+Expires: 2027-11-30T23:59:59Z
+Preferred-Languages: en
+Canonical: https://sendandsign.online/.well-known/security.txt
+Policy: https://sendandsign.online/security
