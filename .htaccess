@@ -14,6 +14,9 @@
   # Block internal working files inside docs/ (keep the public /docs/ portal open)
   RewriteRule ^docs/(tools|verticals)(/|$) - [F,L]
   RewriteRule ^docs/[^/]+\.md$ - [F,L]
+  # Internal tooling and rules files are not part of the public site
+  RewriteRule ^(scripts)(/|$) - [F,L]
+  RewriteRule ^(AGENTS|CLAUDE|README)\.md$ - [F,L]
 
   # 0. Retired domain: send every old-domain URL to the same path on the new domain (301)
   RewriteCond %{HTTP_HOST} ^(www\.)?sendandsign\.online$ [NC]
