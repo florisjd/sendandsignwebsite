@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" role="img" aria-labelledby="t3-title t3-desc">
+  <title id="t3-title">Parallel and Sequential Multi-Signer Routing Flow</title>
+  <desc id="t3-desc">Compares Parallel routing (all recipients invited at once via Microsoft 365 Outlook with bridge concurrency locks) against Sequential routing (1 to 2 to 3 up to 20 recipients with automatic bridge turn invitations retried every 5 minutes, optional Sender Signs First or Last, and CC recipients receiving the completed copy only).</desc>
+  <defs>
+    <style>
+      .bg { fill: #FFFAF0; }
+      .panel { fill: #F5F0E0; stroke: #E3E0D6; stroke-width: 1.5; }
+      .box { fill: #FFFFFF; stroke: #E3E0D6; stroke-width: 1.2; }
+      .box-sage { fill: #EDF4EC; stroke: #5E8C6A; stroke-width: 1.5; }
+      .box-terra { fill: #FDF1EC; stroke: #D9774B; stroke-width: 1.5; }
+      .h1 { font: 600 18px Inter, "Segoe UI", system-ui, sans-serif; fill: #1A3A3A; }
+      .tag { font: 600 11px Inter, "Segoe UI", system-ui, sans-serif; fill: #B04A24; letter-spacing: 0.04em; }
+      .title { font: 600 14px Inter, "Segoe UI", system-ui, sans-serif; fill: #1A3A3A; }
+      .body { font: 400 12.5px Inter, "Segoe UI", system-ui, sans-serif; fill: #3D5555; }
+      .arrow { stroke: #1A3A3A; stroke-width: 2; fill: none; }
+      .arrow-terra { stroke: #B04A24; stroke-width: 2; fill: none; }
+    </style>
+    <marker id="m-p-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#1A3A3A"/>
+    </marker>
+    <marker id="m-p-terra" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#B04A24"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="400" rx="18" class="bg"/>
+  <text x="28" y="40" class="h1">Multi-Signer Routing Modes (Tier 2+, up to 20 Recipients)</text>
+
+  <!-- Left Panel: Parallel -->
+  <rect x="28" y="58" width="440" height="256" rx="18" class="panel"/>
+  <text x="48" y="84" class="tag">PARALLEL ROUTING</text>
+  <text x="48" y="106" class="title">Everyone Invited Simultaneously</text>
+
+  <rect x="48" y="126" width="124" height="118" rx="12" class="box"/>
+  <text x="62" y="152" class="title" style="font-size:13px;">Sender M365</text>
+  <text x="62" y="172" class="body">Sends all initial</text>
+  <text x="62" y="190" class="body">invites at once</text>
+  <text x="62" y="208" class="body">via /me/sendMail</text>
+
+  <path d="M 172 146 L 214 146" class="arrow" marker-end="url(#m-p-teal)"/>
+  <path d="M 172 185 L 214 185" class="arrow" marker-end="url(#m-p-teal)"/>
+  <path d="M 172 224 L 214 224" class="arrow" marker-end="url(#m-p-teal)"/>
+
+  <rect x="218" y="126" width="230" height="36" rx="8" class="box-sage"/>
+  <text x="232" y="149" class="body" style="fill:#1A3A3A; font-weight:600;">Signer A · Unique 256-bit Link + OTP</text>
+  <rect x="218" y="167" width="230" height="36" rx="8" class="box-sage"/>
+  <text x="232" y="190" class="body" style="fill:#1A3A3A; font-weight:600;">Signer B · Unique 256-bit Link + OTP</text>
+  <rect x="218" y="208" width="230" height="36" rx="8" class="box-sage"/>
+  <text x="232" y="231" class="body" style="fill:#1A3A3A; font-weight:600;">Signer C · Unique 256-bit Link + OTP</text>
+
+  <text x="48" y="274" class="body">Per-envelope FIFO concurrency lock prevents simultaneous</text>
+  <text x="48" y="292" class="body">signers from overwriting each other&apos;s stamps.</text>
+
+  <!-- Right Panel: Sequential -->
+  <rect x="492" y="58" width="440" height="256" rx="18" class="panel"/>
+  <text x="512" y="84" class="tag">SEQUENTIAL ROUTING (1 -&gt; 2 -&gt; 3)</text>
+  <text x="512" y="106" class="title">Ordered Turns with Auto Turn Invitations</text>
+
+  <rect x="512" y="126" width="120" height="92" rx="12" class="box-terra"/>
+  <text x="524" y="148" class="title" style="font-size:13px;">1. Turn 1</text>
+  <text x="524" y="168" class="body">Emailed now by</text>
+  <text x="524" y="186" class="body">sender&apos;s Outlook</text>
+  <text x="524" y="204" class="body">(or Sender First)</text>
+
+  <path d="M 632 172 L 660 172" class="arrow-terra" marker-end="url(#m-p-terra)"/>
+
+  <rect x="664" y="126" width="120" height="92" rx="12" class="box"/>
+  <text x="676" y="148" class="title" style="font-size:13px;">2. Turn 2</text>
+  <text x="676" y="168" class="body">Bridge emails</text>
+  <text x="676" y="186" class="body">when Turn 1 signs</text>
+  <text x="676" y="204" class="body">(5m auto retry)</text>
+
+  <path d="M 784 172 L 812 172" class="arrow-terra" marker-end="url(#m-p-terra)"/>
+
+  <rect x="816" y="126" width="96" height="92" rx="12" class="box-sage"/>
+  <text x="828" y="148" class="title" style="font-size:13px;">3. Final</text>
+  <text x="828" y="168" class="body">Later signer</text>
+  <text x="828" y="186" class="body">or Sender</text>
+  <text x="828" y="204" class="body">Signs Last</text>
+
+  <text x="512" y="246" class="body">Later turns show &quot;Waiting for an earlier signer&quot; if opened early.</text>
+  <text x="512" y="266" class="body">Held sender message &amp; attachments are purged once invited.</text>
+  <text x="512" y="286" class="body">Dashboard shows live active turn badges on every row.</text>
+
+  <!-- Bottom Footer: CC & Sender Signs Too -->
+  <rect x="28" y="330" width="904" height="50" rx="12" class="box"/>
+  <text x="46" y="352" class="title" style="font-size:13px;">CC Recipients &amp; Sender Signs Too:</text>
+  <text x="275" y="352" class="body">CC recipients never get signing links—they receive only the final completed copy (all plans).</text>
+  <text x="46" y="370" class="body">Internal senders using &quot;Sender signs too&quot; (First or Last) sign in a separate browser tab with full OTP &amp; audit verification.</text>
+</svg>

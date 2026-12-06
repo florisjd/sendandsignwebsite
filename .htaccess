@@ -11,8 +11,9 @@
   RewriteRule (^|/)\.(?!well-known(/|$)) - [F,L]
   # Crawlers and assistants ask for the favicon at the root
   RewriteRule ^favicon\.ico$ assets/favicon.ico [L]
-  # Block internal working files (image prompts, page fragments, build scripts)
-  RewriteRule ^docs(/|$) - [F,L]
+  # Block internal working files inside docs/ (keep the public /docs/ portal open)
+  RewriteRule ^docs/(tools|verticals)(/|$) - [F,L]
+  RewriteRule ^docs/[^/]+\.md$ - [F,L]
 
   # 1. Force HTTPS and non-www (canonical domain)
   RewriteCond %{HTTPS} !=on [OR]
@@ -43,6 +44,11 @@
   # 4. Redirect explicit .html requests to clean URLs (preserves query strings)
   RewriteCond %{THE_REQUEST} \s/+(.+?)\.html[\s?] [NC]
   RewriteRule ^ /%1 [R=301,L]
+
+  # 4b. Serve the /docs SPA for clean documentation paths (e.g. /docs/admin/...)
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^docs/.+$ docs/index.html [L]
 
   # 5. Internally serve .html files for clean URLs
   RewriteCond %{REQUEST_FILENAME} !-d

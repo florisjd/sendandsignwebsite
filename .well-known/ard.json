@@ -58,6 +58,18 @@
         "Are electronic signatures legal in Australia?",
         "Does Send & Sign comply with the Electronic Transactions Act 1999?"
       ]
+    },
+    {
+      "identifier": "urn:air:sendandsign:website:docs",
+      "displayName": "Send & Sign technical documentation",
+      "description": "Complete product documentation index (.sppkg v2.2.5.0): admin setup, Entra permissions, user guides, signer help, security, compliance, and error code troubleshooting.",
+      "type": "text/markdown",
+      "url": "https://sendandsign.online/docs/llms.txt",
+      "representativeQueries": [
+        "Send & Sign documentation and setup guide",
+        "Send & Sign error codes and troubleshooting",
+        "How to deploy spfx-send-and-sign.sppkg to SharePoint"
+      ]
     }
   ]
 }

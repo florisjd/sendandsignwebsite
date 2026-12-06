@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" role="img" aria-labelledby="t2-title t2-desc">
+  <title id="t2-title">Signing Bridge Data Minimisation and Automatic Deletion Schedule</title>
+  <desc id="t2-desc">Timeline showing automatic purge intervals on the Signing Bridge: 0h immediate deletion of originals after verified SharePoint save-back, 30m session and Studio preview caches, 1h purge for declined or expired files, 7 days for signed copies, 14 days for encrypted backups, 90 days for metadata, and up to 12 months safety net for unsaved signed copies, while SharePoint holds permanent records.</desc>
+  <defs>
+    <style>
+      .bg { fill: #FFFAF0; }
+      .card { fill: #F5F0E0; stroke: #E3E0D6; stroke-width: 1.5; }
+      .card-sage { fill: #EDF4EC; stroke: #5E8C6A; stroke-width: 1.5; }
+      .card-ochre { fill: #FDF7E6; stroke: #E8B94A; stroke-width: 1.5; }
+      .card-terra { fill: #FDF1EC; stroke: #D9774B; stroke-width: 1.5; }
+      .h1 { font: 600 18px Inter, "Segoe UI", system-ui, sans-serif; fill: #1A3A3A; }
+      .clock { font: 700 16px Inter, "Segoe UI", system-ui, sans-serif; fill: #B04A24; }
+      .clock-sage { font: 700 16px Inter, "Segoe UI", system-ui, sans-serif; fill: #3F6B4C; }
+      .clock-teal { font: 700 16px Inter, "Segoe UI", system-ui, sans-serif; fill: #1A3A3A; }
+      .title { font: 600 13.5px Inter, "Segoe UI", system-ui, sans-serif; fill: #1A3A3A; }
+      .body { font: 400 12.5px Inter, "Segoe UI", system-ui, sans-serif; fill: #3D5555; }
+      .bar { fill: #1A3A3A; }
+      .bar-txt { font: 600 13.5px Inter, "Segoe UI", system-ui, sans-serif; fill: #FFFAF0; }
+      .bar-sub { font: 400 12.5px Inter, "Segoe UI", system-ui, sans-serif; fill: #D5E2DE; }
+    </style>
+  </defs>
+
+  <rect width="960" height="400" rx="18" class="bg"/>
+  <text x="28" y="42" class="h1">Automatic Deletion Clocks on the Signing Bridge</text>
+
+  <!-- Row 1: 4 rapid purge cards -->
+  <rect x="28" y="62" width="214" height="108" rx="14" class="card-sage"/>
+  <text x="44" y="88" class="clock-sage">0 Hours (Immediate)</text>
+  <text x="44" y="110" class="title">Original Document</text>
+  <text x="44" y="130" class="body">Purged as soon as SharePoint</text>
+  <text x="44" y="148" class="body">confirms SignedSha256 save-back.</text>
+
+  <rect x="258" y="62" width="214" height="108" rx="14" class="card"/>
+  <text x="274" y="88" class="clock-teal">30 Minutes</text>
+  <text x="274" y="110" class="title">Sessions &amp; Studio RAM</text>
+  <text x="274" y="130" class="body">Signer cookies (SHA-256) and</text>
+  <text x="274" y="148" class="body">Claude preview cache (RAM only).</text>
+
+  <rect x="488" y="62" width="214" height="108" rx="14" class="card"/>
+  <text x="504" y="88" class="clock-teal">Within 1 Hour</text>
+  <text x="504" y="110" class="title">Declined / Void / Expired</text>
+  <text x="504" y="130" class="body">Original document &amp; turn files</text>
+  <text x="504" y="148" class="body">purged at next hourly sweep.</text>
+
+  <rect x="718" y="62" width="214" height="108" rx="14" class="card"/>
+  <text x="734" y="88" class="clock-teal">7 Days</text>
+  <text x="734" y="110" class="title">Sealed Signed Copy</text>
+  <text x="734" y="130" class="body">Deleted 7 days after confirmed</text>
+  <text x="734" y="148" class="body">SharePoint save-back.</text>
+
+  <!-- Row 2: 3 longer cards -->
+  <rect x="28" y="186" width="290" height="114" rx="14" class="card"/>
+  <text x="44" y="212" class="clock-teal">14 Days</text>
+  <text x="44" y="234" class="title">Encrypted SQLite Backups</text>
+  <text x="44" y="254" class="body">AES-256-GCM snapshots stored separately</text>
+  <text x="44" y="272" class="body">from decryption key and auto-rotated.</text>
+
+  <rect x="334" y="186" width="292" height="114" rx="14" class="card-ochre"/>
+  <text x="350" y="212" class="clock">90 Days</text>
+  <text x="350" y="234" class="title">Metadata &amp; Revise Prefill</text>
+  <text x="350" y="254" class="body">Names, emails, hashes &amp; audit events purge</text>
+  <text x="350" y="272" class="body">(powers 90-day Revise &amp; re-issue prefill).</text>
+
+  <rect x="642" y="186" width="290" height="114" rx="14" class="card-terra"/>
+  <text x="658" y="212" class="clock">Up to 12 Months</text>
+  <text x="658" y="234" class="title">Unsaved Signed Copy Safety Net</text>
+  <text x="658" y="254" class="body">If SharePoint hasn&apos;t synced yet, held safely</text>
+  <text x="658" y="272" class="body">with sender nudges (days 3,10,30,90,180,330).</text>
+
+  <!-- Permanent SharePoint Footer Bar -->
+  <rect x="28" y="318" width="904" height="60" rx="14" class="bar"/>
+  <text x="48" y="344" class="bar-txt">Permanent Retention: Your Microsoft 365 SharePoint Online Tenant</text>
+  <text x="48" y="364" class="bar-sub">Original contracts, _Signed.pdf / _Signed.html, SendAndSignTracking audit chains &amp; JSON Archive ledgers stay in your tenant indefinitely.</text>
+</svg>

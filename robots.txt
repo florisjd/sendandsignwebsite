@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://sendandsign.online/sitemap.xml
+Sitemap: https://sendandsign.online/docs/sitemap-docs.xml

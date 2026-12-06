@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 390" role="img" aria-labelledby="t4-title t4-desc">
+  <title id="t4-title">Three-Layer External Signer Verification Stack</title>
+  <desc id="t4-desc">Illustrates the verification checks required before any document bytes or evidence are released on sign.sendandsign.online: Gate 0 single-use 256-bit link bound to browser visit, Layer 1 mandatory 6-digit Email OTP or org-scoped Passkey, Layer 2 optional scrypt-hashed Out-of-Band Access Code (never skipped by passkeys), leading to unlocked document and AU-ETA-2026-v2 consent.</desc>
+  <defs>
+    <style>
+      .bg { fill: #FFFAF0; }
+      .gate { fill: #F5F0E0; stroke: #E3E0D6; stroke-width: 1.5; }
+      .gate-ochre { fill: #FDF7E6; stroke: #E8B94A; stroke-width: 1.5; }
+      .gate-terra { fill: #FDF1EC; stroke: #D9774B; stroke-width: 1.5; }
+      .gate-sage { fill: #EDF4EC; stroke: #5E8C6A; stroke-width: 1.8; }
+      .h1 { font: 600 18px Inter, "Segoe UI", system-ui, sans-serif; fill: #1A3A3A; }
+      .tag { font: 600 11px Inter, "Segoe UI", system-ui, sans-serif; fill: #B04A24; letter-spacing: 0.04em; }
+      .tag-sage { font: 600 11px Inter, "Segoe UI", system-ui, sans-serif; fill: #3F6B4C; letter-spacing: 0.04em; }
+      .title { font: 600 14px Inter, "Segoe UI", system-ui, sans-serif; fill: #1A3A3A; }
+      .body { font: 400 12.5px Inter, "Segoe UI", system-ui, sans-serif; fill: #3D5555; }
+      .arrow { stroke: #1A3A3A; stroke-width: 2; fill: none; }
+    </style>
+    <marker id="m-v-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#1A3A3A"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="390" rx="18" class="bg"/>
+  <text x="28" y="42" class="h1">Nothing Shown Before Verification: Three-Layer Signer Gate</text>
+
+  <!-- Gate 0 -->
+  <rect x="28" y="64" width="204" height="236" rx="16" class="gate"/>
+  <text x="44" y="90" class="tag">LINK REDEMPTION</text>
+  <text x="44" y="114" class="title">256-Bit Single-Use Link</text>
+  <text x="44" y="140" class="body">Stored as SHA-256 hash only</text>
+  <text x="44" y="160" class="body">Redeemed into HttpOnly,</text>
+  <text x="44" y="178" class="body">SameSite=Strict session</text>
+  <text x="44" y="208" class="body" style="font-weight:600; fill:#1A3A3A;">Document Hidden</text>
+  <text x="44" y="226" class="body">Other signers &amp; PDF bytes</text>
+  <text x="44" y="244" class="body">withheld until verified in</text>
+  <text x="44" y="262" class="body">this exact browser visit.</text>
+
+  <path d="M 232 182 L 260 182" class="arrow" marker-end="url(#m-v-teal)"/>
+
+  <!-- Layer 1 -->
+  <rect x="264" y="64" width="222" height="236" rx="16" class="gate-ochre"/>
+  <text x="280" y="90" class="tag">LAYER 1 (MANDATORY)</text>
+  <text x="280" y="114" class="title">6-Digit Email OTP</text>
+  <text x="280" y="140" class="body">10-minute TTL, single-use</text>
+  <text x="280" y="158" class="body">30s resend cooldown</text>
+  <text x="280" y="176" class="body">5 wrong tries -&gt; 423 Locked</text>
+  <text x="280" y="208" class="body" style="font-weight:600; fill:#1A3A3A;">Or Org-Scoped Passkey</text>
+  <text x="280" y="226" class="body">Face ID / Touch ID / Hello</text>
+  <text x="280" y="244" class="body">Replaces Email OTP only;</text>
+  <text x="280" y="262" class="body">OTP fallback if device lost.</text>
+
+  <path d="M 486 182 L 514 182" class="arrow" marker-end="url(#m-v-teal)"/>
+
+  <!-- Layer 2 -->
+  <rect x="518" y="64" width="204" height="236" rx="16" class="gate-terra"/>
+  <text x="534" y="90" class="tag">LAYER 2 (OPTIONAL $0)</text>
+  <text x="534" y="114" class="title">Out-of-Band Access Code</text>
+  <text x="534" y="140" class="body">Sent via SMS, Teams, or phone</text>
+  <text x="534" y="158" class="body">(never in invitation email)</text>
+  <text x="534" y="188" class="body">scrypt-hashed on bridge</text>
+  <text x="534" y="206" class="body">5 wrong tries -&gt; 423 Locked</text>
+  <text x="534" y="236" class="body" style="font-weight:600; fill:#B04A24;">Never skipped by Passkeys</text>
+  <text x="534" y="254" class="body">Blocks compromised-email</text>
+  <text x="534" y="272" class="body">attacks on high-risk contracts.</text>
+
+  <path d="M 722 182 L 750 182" class="arrow" marker-end="url(#m-v-teal)"/>
+
+  <!-- Unlocked -->
+  <rect x="754" y="64" width="178" height="236" rx="16" class="gate-sage"/>
+  <text x="770" y="90" class="tag-sage">VERIFIED SESSION</text>
+  <text x="770" y="114" class="title">Document Unlocked</text>
+  <text x="770" y="140" class="body">PDF / HTML delivered</text>
+  <text x="770" y="158" class="body">(delivery time recorded)</text>
+  <text x="770" y="188" class="body">Read-before-sign gate</text>
+  <text x="770" y="206" class="body">AU-ETA-2026-v2 consent</text>
+  <text x="770" y="236" class="body">Place &amp; sign -&gt; Certificate</text>
+  <text x="770" y="254" class="body">+ Evidence Pack + 410</text>
+  <text x="770" y="272" class="body">single-use link lock.</text>
+
+  <!-- Bottom Note -->
+  <rect x="28" y="318" width="904" height="52" rx="12" class="gate"/>
+  <text x="46" y="340" class="title" style="font-size:13px;">Recovery &amp; Decline Rule:</text>
+  <text x="214" y="340" class="body">If 5 wrong guesses lock a link (HTTP 423), the sender clicks Send Reminder to issue a fresh link.</text>
+  <text x="46" y="358" class="body">Signers can always choose Decline (with a recorded reason) even without passing OTP so nobody is trapped on a locked link.</text>
+</svg>
