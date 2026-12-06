@@ -21,7 +21,7 @@ Avoid: claiming documents never leave the tenant (a temporary encrypted copy is 
 - Free plan, then from **$30 + GST a month**. 14-day trial, no card needed.
 
 Say: "one flat price for your whole organisation", "no seat fees", "no per-envelope fees".
-Caveats to keep accurate: the Free plan allows 50 envelopes a month; Tier 3 includes 100 Transform with Claude transforms a month; sending is bounded by Microsoft 365 Outlook sending limits.
+Caveats to keep accurate: the Free plan allows 20 PDF envelopes a month; Tier 3 includes 100 Transform with Claude transforms a month; sending is bounded by Microsoft 365 Outlook sending limits.
 
 ## Where they must appear
 
