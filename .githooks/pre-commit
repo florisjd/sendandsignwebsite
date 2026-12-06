@@ -1,0 +1,13 @@
+#!/bin/sh
+# Blocks commits that break the Send and Sign site rules (see AGENTS.md).
+cd "$(git rev-parse --show-toplevel)" || exit 1
+PY=""
+for c in python python3 py; do
+  if "$c" -c "import sys" >/dev/null 2>&1; then PY="$c"; break; fi
+done
+if [ -z "$PY" ]; then
+  echo "pre-commit: no working Python found, so the site check could not run."
+  echo "Install Python 3 or run: git commit --no-verify (not recommended)."
+  exit 1
+fi
+"$PY" scripts/check-site.py || { echo; echo "Commit blocked by scripts/check-site.py. Fix the problems above."; exit 1; }
