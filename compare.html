@@ -148,7 +148,7 @@
       <div class="hero-panel">
         <p class="eyebrow">SharePoint E-Signature Comparison &middot; Australia</p>
         <h1 class="display-xl">E‑signatures built into SharePoint.</h1>
-        <p class="lead">Staff work in SharePoint, Teams and mobile, with delegated permissions and no Power Automate flows. Signers use our secure signing page. One flat price covers your whole organisation, instead of per-seat or per-envelope fees.</p>
+        <p class="lead">Staff work in SharePoint, Teams and mobile, with limited permissions and no Power Automate flows to build. Signers use our secure signing page. One flat price covers your whole organisation, instead of per-seat or per-envelope fees.</p>
         <div class="btn-row">
           <a class="btn btn-primary" href="/contact">Book a 20-minute demo</a>
           <a class="btn btn-secondary" href="/contact?intent=pilot">Start a pilot</a>
@@ -184,7 +184,7 @@
           <tbody>
             <tr>
               <td>Where your staff work</td>
-              <td class="col-sas"><span class="mark m-win" aria-hidden="true"></span><strong>100% inside SharePoint, Teams &amp; SharePoint Mobile</strong> (native SPFx web part)</td>
+              <td class="col-sas"><span class="mark m-win" aria-hidden="true"></span><strong>100% inside SharePoint, Teams &amp; SharePoint Mobile</strong> (built as a native SharePoint app)</td>
               <td class="m-p"><span class="mark" aria-hidden="true"></span><span class="vh">Partly: </span>SharePoint &amp; Word desktop</td>
               <td class="m-n"><span class="mark" aria-hidden="true"></span><span class="vh">No: </span>External FuseSign web app (with SharePoint file picker)</td>
               <td class="m-n"><span class="mark" aria-hidden="true"></span><span class="vh">No: </span>External Annature web portal</td>
@@ -200,14 +200,14 @@
             </tr>
             <tr>
               <td>SharePoint / Graph permissions required</td>
-              <td class="col-sas"><span class="mark m-win" aria-hidden="true"></span><strong>Least privilege:</strong> 4 delegated permissions; signing service holds zero SharePoint/Graph permissions</td>
+              <td class="col-sas"><span class="mark m-win" aria-hidden="true"></span><strong>Minimal access:</strong> 4 limited permissions that only act as the signed-in user; our signing service has no SharePoint or Microsoft Graph access</td>
               <td class="m-y"><span class="mark" aria-hidden="true"></span><span class="vh">Yes: </span>Native M365 tenant service</td>
               <td class="m-n"><span class="mark" aria-hidden="true"></span><span class="vh">No: </span>Requires tenant-wide <code>Sites.ReadWrite.All</code> Application permission</td>
               <td class="m-p"><span class="mark" aria-hidden="true"></span><span class="vh">Partly: </span>API keys + Power Automate connector credentials</td>
               <td class="m-p"><span class="mark" aria-hidden="true"></span><span class="vh">Partly: </span>External SaaS connector permissions</td>
             </tr>
             <tr>
-              <td>Azure PAYG or Power Automate required?</td>
+              <td>Azure pay-as-you-go or Power Automate required?</td>
               <td class="col-sas"><span class="mark m-win" aria-hidden="true"></span><strong>No</strong> — zero Azure billing, zero Power Automate, zero PowerShell</td>
               <td class="m-n"><span class="mark" aria-hidden="true"></span><span class="vh">No: </span>Yes — requires Azure Pay-As-You-Go subscription (metered per request)</td>
               <td class="m-y"><span class="mark" aria-hidden="true"></span><span class="vh">Yes: </span>No (external SaaS subscription)</td>
@@ -216,7 +216,7 @@
             </tr>
             <tr>
               <td>External signer experience</td>
-              <td class="col-sas"><span class="mark m-win" aria-hidden="true"></span><strong>Zero login:</strong> single-use link + 6-digit email OTP, mobile dark mode</td>
+              <td class="col-sas"><span class="mark m-win" aria-hidden="true"></span><strong>Zero login:</strong> a link that works once + a 6-digit email code, mobile dark mode</td>
               <td class="m-y"><span class="mark" aria-hidden="true"></span><span class="vh">Yes: </span>External email link (M365 signing portal)</td>
               <td class="m-y"><span class="mark" aria-hidden="true"></span><span class="vh">Yes: </span>No login (SMS / email verification code)</td>
               <td class="m-y"><span class="mark" aria-hidden="true"></span><span class="vh">Yes: </span>No login (email / SMS verification)</td>
@@ -232,15 +232,15 @@
             </tr>
             <tr>
               <td>Interactive AUD &amp; GST proposals</td>
-              <td class="col-sas"><span class="mark m-win" aria-hidden="true"></span><strong>Built in:</strong> clients tick options &amp; tiers with server-verified 10% GST + optional Transform with Claude</td>
+              <td class="col-sas"><span class="mark m-win" aria-hidden="true"></span><strong>Built in:</strong> clients tick options &amp; tiers with 10% GST checked on our server + optional Transform with Claude</td>
               <td class="m-n"><span class="mark" aria-hidden="true"></span><span class="vh">No: </span>No (static PDF / Word only)</td>
               <td class="m-n"><span class="mark" aria-hidden="true"></span><span class="vh">No: </span>No (static PDF bundles)</td>
               <td class="m-n"><span class="mark" aria-hidden="true"></span><span class="vh">No: </span>No (static documents)</td>
               <td class="m-p"><span class="mark" aria-hidden="true"></span><span class="vh">Partly: </span>Separate CPQ / proposal add-on</td>
             </tr>
             <tr>
-              <td>Audit trail &amp; cryptographic proof</td>
-              <td class="col-sas"><span class="mark m-win" aria-hidden="true"></span><strong>Multi-page certificate + Original &amp; Signed SHA-256</strong> + signer-downloadable RFC 8785 JSON evidence pack</td>
+              <td>Audit trail &amp; proof of integrity</td>
+              <td class="col-sas"><span class="mark m-win" aria-hidden="true"></span><strong>Multi-page certificate + digital fingerprints of the original and signed files</strong> + an evidence file signers can download</td>
               <td class="m-y"><span class="mark" aria-hidden="true"></span><span class="vh">Yes: </span>Standard PDF audit log</td>
               <td class="m-y"><span class="mark" aria-hidden="true"></span><span class="vh">Yes: </span>PDF signing certificate</td>
               <td class="m-y"><span class="mark" aria-hidden="true"></span><span class="vh">Yes: </span>PDF audit certificate</td>
@@ -248,7 +248,7 @@
             </tr>
             <tr>
               <td>Setup time for IT admins</td>
-              <td class="col-sas"><span class="mark m-win" aria-hidden="true"></span><strong>3–5 minutes:</strong> connect Microsoft 365, upload <code>.sppkg</code>, approve 4 delegated permissions, inspectable zip</td>
+              <td class="col-sas"><span class="mark m-win" aria-hidden="true"></span><strong>3–5 minutes:</strong> connect Microsoft 365, upload the app package (<code>.sppkg</code>), approve 4 permissions; IT can inspect every file</td>
               <td class="m-p"><span class="mark" aria-hidden="true"></span><span class="vh">Partly: </span>Enable Syntex PAYG &amp; link Azure billing</td>
               <td class="m-p"><span class="mark" aria-hidden="true"></span><span class="vh">Partly: </span>Entra admin consent + FuseSign workspace setup</td>
               <td class="m-n"><span class="mark" aria-hidden="true"></span><span class="vh">No: </span>Create API keys + build 2 Power Automate flows</td>
@@ -266,28 +266,28 @@
     <div class="container">
       <div class="section-head">
         <p class="eyebrow">Why teams choose Send &amp; Sign</p>
-        <h2 id="pillars-heading" class="display-lg">Four reasons Send &amp; Sign is the cleanest SharePoint-native offering.</h2>
+        <h2 id="pillars-heading" class="display-lg">Four reasons teams choose Send &amp; Sign for SharePoint e-signatures.</h2>
       </div>
       <div class="grid grid-4">
         <article class="feature-card card-terracotta reveal">
           <span class="pillar-letter">1</span>
           <h3 class="title-lg" style="color:#fff">Truly native — not an external portal</h3>
-          <p>Your team browses existing SharePoint libraries, launches the 2-step New Envelope wizard, tracks live <em>Viewed by signer</em> updates, and inspects audit trails inside SharePoint, Microsoft Teams, or the SharePoint Mobile App.</p>
+          <p>Your team browses existing SharePoint libraries, sends a document in two steps, sees when a signer has viewed it (refreshed every 30 seconds), and inspects audit trails inside SharePoint, Microsoft Teams, or the SharePoint Mobile App.</p>
         </article>
         <article class="feature-card card-teal reveal">
           <span class="pillar-letter">2</span>
-          <h3 class="title-lg" style="color:#fff">Built for least-privilege IT approval</h3>
+          <h3 class="title-lg" style="color:#fff">Built to pass IT review easily</h3>
           <p>IT admins can rename the <code>.sppkg</code> to <code>.zip</code> and inspect every file. Site access is read-only and limited to what the signed-in user can already open. There is no server-side code in your tenant, no PowerShell script, and no blanket <code>Sites.ReadWrite.All</code> application permission handed to a third-party cloud.</p>
         </article>
         <article class="feature-card card-sage reveal">
           <span class="pillar-letter">3</span>
-          <h3 class="title-lg">Zero metering anxiety or plumbing</h3>
-          <p>Skip Azure Pay-As-You-Go meters, Power Automate Premium licences, and fragile webhook flows. Your staff's invitations go out from their own Microsoft 365 mailbox (codes, automatic reminders and completion emails come from our mail service), and completed PDFs are saved next to the untouched original when your dashboard next syncs.</p>
+          <h3 class="title-lg">No usage meters and no plumbing to maintain</h3>
+          <p>Skip Azure Pay-As-You-Go meters, Power Automate Premium licences, and fragile automation flows. Your staff's invitations go out from their own Microsoft 365 mailbox (codes, automatic reminders and completion emails come from our mail service), and completed PDFs are saved next to the untouched original when your dashboard next syncs.</p>
         </article>
         <article class="feature-card card-ochre reveal">
           <span class="pillar-letter">4</span>
           <h3 class="title-lg">Designed for Australian commercial law</h3>
-          <p>Built around section 10 of the <em>Electronic Transactions Act 1999</em> (Cth): explicit electronic-signature consent (or paper request), 6-digit email OTP verification, SHA-256 fingerprints, and interactive proposals with server-verified 10% GST.</p>
+          <p>Built around section 10 of the <em>Electronic Transactions Act 1999</em> (Cth): explicit electronic-signature consent (or paper request), 6-digit email code verification, digital fingerprints, and interactive proposals with 10% GST checked on our server.</p>
         </article>
       </div>
     </div>
@@ -303,7 +303,7 @@
       <div class="grid grid-2">
         <article class="content-card reveal">
           <h3 class="title-md">Send &amp; Sign vs. Microsoft 365 eSignature</h3>
-          <p>Microsoft's built-in eSignature keeps files inside SharePoint, but requires linking an <strong>Azure Pay-As-You-Go subscription</strong> and bills per signature request. Send &amp; Sign gives you a dedicated live KPI dashboard in SharePoint and Teams, full mobile sending via the SharePoint Mobile App, up to 20 signers, and interactive AUD/GST proposals — with zero Azure billing setup.</p>
+          <p>Microsoft's built-in eSignature keeps files inside SharePoint, but requires linking an <strong>Azure Pay-As-You-Go subscription</strong> and bills per signature request. Send &amp; Sign gives you a dedicated status dashboard in SharePoint and Teams, full mobile sending via the SharePoint Mobile App, up to 20 signers, and interactive AUD/GST proposals — with zero Azure billing setup.</p>
         </article>
         <article class="content-card reveal">
           <h3 class="title-md">Send &amp; Sign vs. FuseSign</h3>
@@ -315,7 +315,7 @@
         </article>
         <article class="content-card reveal">
           <h3 class="title-md">Send &amp; Sign vs. DocuSign &amp; Adobe Sign</h3>
-          <p>Enterprise SaaS platforms bring per-user seat fees, envelope caps, and permanent storage of your client contracts in external clouds. With Send &amp; Sign, a document passes through our signing bridge only while it is out for signature — encrypted with AES-256-GCM and deleted on a fixed schedule once the signed copy is saved back. Your team never leaves SharePoint, and the permanent record is filed in the folder the document came from.</p>
+          <p>Enterprise SaaS platforms bring per-user seat fees, envelope caps, and permanent storage of your client contracts in external clouds. With Send &amp; Sign, a document passes through our signing service only while it is out for signature — encrypted and deleted on a fixed schedule once the signed copy is saved back. Your team never leaves SharePoint, and the permanent record is filed in the folder the document came from.</p>
         </article>
       </div>
     </div>

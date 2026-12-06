@@ -60,7 +60,7 @@
         },
         {
           "@type": "Question",
-          "name": "Does Send & Sign store fingerprints or Face ID data?",
+          "name": "Does Send & Sign store fingerprints or face data?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Never. Biometric checks happen inside the secure hardware of the signer's own device. We store only a public key and a signature counter, keyed by a one-way SHA-256 hash of the sending organisation and the signer's email address."
@@ -165,14 +165,14 @@
       <div class="section-head">
         <p class="eyebrow">Signer verification</p>
         <h2 id="layers-title" class="display-lg">Three layers, chosen per envelope.</h2>
-        <p class="lead">Most e-signature tools send the signing link and the code to the same inbox, so whoever controls that inbox, whether an attacker, an assistant or a shared <code>accounts@</code> team, can sign. Every Send &amp; Sign envelope starts with a single-use link and an emailed code. For agreements where email alone isn't enough, add an access code sent another way. Returning signers can verify with Face ID, Touch ID or Windows Hello.</p>
+        <p class="lead">Most e-signature tools send the signing link and the code to the same inbox, so whoever controls that inbox, whether an attacker, an assistant or a shared <code>accounts@</code> team, can sign. Every Send &amp; Sign envelope starts with a link that works once and an emailed code. For agreements where email alone isn't enough, add an access code sent another way. Returning signers can verify with Face ID, Touch ID or Windows Hello.</p>
       </div>
       <div class="data-table-wrap reveal" tabindex="0" role="region" aria-label="Verification layers">
         <table class="data-table">
           <thead><tr><th scope="col">Layer</th><th scope="col">What it protects against</th><th scope="col">Cost per signer</th><th scope="col">Availability</th></tr></thead>
           <tbody>
-            <tr><td>1. Single-use link + 6-digit email code<br><span class="body-sm muted">Always on</span></td><td>Forwarded links and anyone viewing the document without verifying</td><td><strong>$0</strong></td><td>Every plan</td></tr>
-            <tr><td>2. Out-of-band access code (2FA)<br><span class="body-sm muted">Optional, per envelope</span></td><td>Compromised email accounts and shared or monitored inboxes</td><td><strong>$0</strong></td><td>Every plan</td></tr>
+            <tr><td>1. A link that works once + 6-digit email code<br><span class="body-sm muted">Always on</span></td><td>Forwarded links and anyone viewing the document without verifying</td><td><strong>$0</strong></td><td>Every plan</td></tr>
+            <tr><td>2. Separate access code (2FA)<br><span class="body-sm muted">Optional, per envelope</span></td><td>Compromised email accounts and shared or monitored inboxes</td><td><strong>$0</strong></td><td>Every plan</td></tr>
             <tr><td>3. Device passkeys (WebAuthn)<br><span class="body-sm muted">Face ID, Touch ID, Windows Hello</span></td><td>A faster, phishing-resistant alternative to the email code. Optional: the email code still works</td><td><strong>$0</strong></td><td>Every plan</td></tr>
           </tbody>
         </table>
@@ -185,12 +185,12 @@
     <div class="container split" style="align-items:start">
       <div class="reveal">
         <p class="eyebrow">Layer 1 · Always on</p>
-        <h2 id="l1-title" class="display-md">Single-use link and 6-digit email code.</h2>
-        <p class="lead mt-md">Every envelope uses a 256-bit single-use link, stored only as a SHA-256 hash, together with a mandatory 6-digit code emailed to the signer.</p>
+        <h2 id="l1-title" class="display-md">A link that works once, and a 6-digit email code.</h2>
+        <p class="lead mt-md">Every envelope uses a link that works once (a long random 256-bit code, stored only as a one-way SHA-256 hash), together with a mandatory 6-digit code emailed to the signer.</p>
       </div>
       <div class="grid" style="gap:16px">
-        <div class="content-card reveal"><h3 class="title-md">Nothing shown before the code</h3><p>The signing bridge withholds the PDF or interactive proposal until the signer has entered their code. Opening a link again, or on another device, asks for the checks again. Each emailed code works once.</p></div>
-        <div class="content-card reveal"><h3 class="title-md">Brute-force lockout</h3><p>Five wrong codes lock verification for that link (<code>HTTP 423</code>) and alert our operations team. The sender can issue a new link. Resends have a 30-second cooldown.</p></div>
+        <div class="content-card reveal"><h3 class="title-md">Nothing shown before the code</h3><p>Our signing service withholds the PDF or interactive proposal until the signer has entered their code. Opening a link again, or on another device, asks for the checks again. Each emailed code works once.</p></div>
+        <div class="content-card reveal"><h3 class="title-md">Lockout after wrong guesses</h3><p>Five wrong codes lock verification for that link and alert our operations team. The sender can issue a new link. Resends have a 30-second cooldown.</p></div>
       </div>
     </div>
   </section>
@@ -204,9 +204,9 @@
       </div>
       <div class="grid grid-4">
         <div class="step-card reveal"><span class="step-num">1</span><h3 class="title-md">Generate or set a code</h3><p>Click <strong>Generate PIN</strong> for a random 6-digit code (for example <code>482-915</code>), or enter a private reference of 4–32 characters such as a matter or account number. Add an optional hint that isn't secret.</p></div>
-        <div class="step-card reveal"><span class="step-num">2</span><h3 class="title-md">Kept out of email</h3><p>The code is never put in the invitation, reminders or your SharePoint tracking list. The signing bridge hashes it straight away with <code>scrypt</code> and a random per-recipient salt, inside the AES-256-GCM encrypted envelope.</p></div>
+        <div class="step-card reveal"><span class="step-num">2</span><h3 class="title-md">Kept out of email</h3><p>The code is never put in the invitation, reminders or your SharePoint tracking list. Our signing service scrambles it straight away with a one-way hash (<code>scrypt</code>, with a random per-recipient salt), inside the encrypted envelope.</p></div>
         <div class="step-card reveal"><span class="step-num">3</span><h3 class="title-md">Share it another way</h3><p>Right after sending, SharePoint shows a share card: copy the message, open a pre-filled Microsoft Teams chat, or send it by SMS or WhatsApp.</p></div>
-        <div class="step-card reveal"><span class="step-num">4</span><h3 class="title-md">Locked until verified</h3><p>Even someone with full access to the signer's inbox who passes the email code can't view or sign (<code>HTTP 403</code>) without the access code. Five wrong attempts lock it (<code>HTTP 423</code>) and raise an alert.</p></div>
+        <div class="step-card reveal"><span class="step-num">4</span><h3 class="title-md">Locked until verified</h3><p>Even someone with full access to the signer's inbox who passes the email code can't view or sign without the access code. Five wrong attempts lock it and raise an alert.</p></div>
       </div>
       <div class="grid grid-2 mt-lg">
         <div class="feature-card card-ochre reveal"><h3>Hints that can't leak the code</h3><p>Send &amp; Sign blocks any hint that contains the code itself.</p></div>
@@ -244,8 +244,8 @@
     <div class="container">
       <div class="section-head">
         <p class="eyebrow">Audit trail and certificate</p>
-        <h2 id="evidence-title" class="display-lg">Every check, recorded and chained.</h2>
-        <p class="lead">Each verification event is hash-chained with RFC 8785 (JCS) canonical JSON and SHA-256, and printed on the sealed A4 Certificate of Electronic Signature &amp; Audit Trail (and the sealed HTML certificate), with times in UTC and the envelope’s Australian time zone, and dates in DD/MM/YYYY format.</p>
+        <h2 id="evidence-title" class="display-lg">Every check is recorded.</h2>
+        <p class="lead">Each verification event is linked to the one before it (RFC 8785 canonical JSON with SHA-256), so any change can be detected, and printed on the sealed A4 Certificate of Electronic Signature &amp; Audit Trail (and the sealed HTML certificate), with times in UTC and the envelope’s Australian time zone, and dates in DD/MM/YYYY format.</p>
       </div>
       <div class="data-table-wrap reveal" tabindex="0" role="region" aria-label="Verification events">
         <table class="data-table">
@@ -269,7 +269,7 @@
       </div>
       <div class="faq">
         <details><summary>Do signers need a Microsoft 365 account or an app for the access code or passkeys?</summary><p>No. Both work in Safari, Chrome, Edge and Firefox on phones and computers, with no guest accounts and nothing to install.</p></details>
-        <details><summary>Does Send &amp; Sign store fingerprints or Face ID data?</summary><p>Never. Biometric checks happen inside the secure hardware of the signer's own device. We store only a public key and a signature counter, keyed by a one-way SHA-256 hash of the sending organisation and the signer's email address.</p></details>
+        <details><summary>Does Send &amp; Sign store fingerprints or face data?</summary><p>Never. Biometric checks happen inside the secure hardware of the signer's own device. We store only a public key and a signature counter, keyed by a one-way SHA-256 hash of the sending organisation and the signer's email address.</p></details>
         <details><summary>Do the access code or passkeys cost extra per envelope?</summary><p>No. Both are included at $0 per envelope on every Send &amp; Sign plan.</p></details>
         <details><summary>What if a signer uses an office PC without a fingerprint reader or camera?</summary><p>The browser shows a passkey QR code they can scan with their iPhone or Android phone. Or they can verify with the email code and the out-of-band access code.</p></details>
         <details><summary>What if a signer gets a new phone and loses their passkey?</summary><p>They verify with the emailed code, plus the access code if one is required.</p></details>

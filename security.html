@@ -100,7 +100,7 @@
       <div class="hero-panel dark">
         <p class="eyebrow">Security &amp; architecture</p>
         <h1 class="display-xl">Your team stays in SharePoint. Your signers stay out of it.</h1>
-        <p class="lead">While a document is out for signature, a copy passes through our encrypted signing bridge, so external signers can verify and sign without ever touching your tenant. Then it's deleted on a fixed schedule.</p>
+        <p class="lead">While a document is out for signature, a copy passes through our encrypted signing bridge, so external signers can verify and sign without ever touching your Microsoft 365 or SharePoint. Then it's deleted on a fixed schedule.</p>
         <div class="btn-row">
           <a class="btn btn-on-color" href="#data-flow">What passes through the bridge</a>
           <a class="btn btn-secondary" href="#permissions">Review the permissions</a>
@@ -112,23 +112,23 @@
   <section class="section" style="padding-top:32px" aria-labelledby="arch-title">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow">Two-tier architecture</p>
+        <p class="eyebrow">Two-part design</p>
         <h2 id="arch-title" class="display-lg">Why there's a bridge — and why it's safe.</h2>
         <p class="lead">SharePoint Online doesn't let anonymous outsiders view a contract and write a signed copy into a private library without either a guest account or a risky anonymous write link. The signing bridge removes both.</p>
       </div>
       <div class="arch reveal">
         <div class="arch-node card-cream">
-          <p class="eyebrow" style="margin:0">Tier 1 · Inside Microsoft 365</p>
-          <h3>Your SharePoint tenant</h3>
+          <p class="eyebrow" style="margin:0">Part 1 · Inside Microsoft 365</p>
+          <h3>Your SharePoint</h3>
           <ul>
             <li>Staff send and track from the web part</li>
-            <li>Tracking lists, hashes and audit logs live here</li>
+            <li>Tracking lists, document fingerprints and audit logs live here</li>
             <li>Originals and signed copies are filed here, permanently</li>
           </ul>
         </div>
         <div class="arch-arrow" aria-hidden="true">⇄</div>
         <div class="arch-node card-teal">
-          <p class="eyebrow" style="margin:0;color:var(--on-dark-soft)">Tier 2 · Signing bridge</p>
+          <p class="eyebrow" style="margin:0;color:var(--on-dark-soft)">Part 2 · Signing bridge</p>
           <h3>Encrypted, temporary courier</h3>
           <ul>
             <li>Holds a copy of the document only while it's out for signature, encrypted with AES-256-GCM</li>
@@ -171,7 +171,7 @@
         </table>
       </div>
       <div class="grid grid-3 mt-lg">
-        <div class="content-card reveal"><h3 class="title-md">Encrypted at rest, always</h3><p>Every document and signer detail on the bridge is encrypted with AES-256-GCM, bound to its envelope. The bridge refuses to start without encryption.</p></div>
+        <div class="content-card reveal"><h3 class="title-md">Encrypted while stored, always</h3><p>Every document and signer detail on the bridge is encrypted with AES-256-GCM, bound to its envelope. The bridge refuses to start without encryption.</p></div>
         <div class="content-card reveal"><h3 class="title-md">No way back into SharePoint</h3><p>For SharePoint users, the bridge holds no SharePoint or Microsoft Graph permissions. Signed copies are saved back by your own web part, as the signed-in user.</p></div>
         <div class="content-card reveal"><h3 class="title-md">Want it inside your own cloud?</h3><p>Regulated teams can run the signing bridge in their own Azure subscription. <a href="/custom-implementation">See Custom Implementation.</a></p></div>
       </div>
@@ -182,16 +182,16 @@
     <div class="container">
       <div class="section-head">
         <p class="eyebrow">Protections</p>
-        <h2 class="display-md">Defence in depth, end to end.</h2>
+        <h2 class="display-md">Layered protection, end to end.</h2>
       </div>
       <div class="grid grid-3">
         <div class="content-card reveal"><h3 class="title-md">Documents and signer details encrypted</h3><p>Documents and signer details are encrypted with AES-256-GCM, each record bound to its envelope. The key is held on the same server, so this protects backups and disk copies, not a server someone fully controls. <a class="text-link" href="/signing-bridge#protection">Details</a>.</p></div>
         <div class="content-card reveal"><h3 class="title-md">Links that can't be guessed or replayed</h3><p>256-bit single-use links are stored only as SHA-256 hashes — even in your SharePoint lists. After signing, declining or revoking, a link is permanently dead (<code>410 Gone</code>).</p></div>
-        <div class="content-card reveal"><h3 class="title-md">Brute-force lockout</h3><p>Five wrong codes lock the challenge, with a 30-second resend cooldown. A forwarded link alone reveals neither the contract nor the other parties.</p></div>
-        <div class="content-card reveal"><h3 class="title-md">Two-factor signing &amp; passkeys</h3><p>Add an access code shared outside email, so a compromised inbox isn't enough. Returning signers can verify with Face ID, Touch ID or Windows Hello. <a class="text-link" href="/signer-verification">How it works</a>.</p></div>
-        <div class="content-card reveal"><h3 class="title-md">Tenant-isolated, keyless API</h3><p>Every call from the web part carries the user's Microsoft Entra token. The bridge checks signature, audience, issuer, tenant and scope, and accepts only onboarded tenants. The web part uses no shared API keys.</p></div>
-        <div class="content-card reveal"><h3 class="title-md">Fail-closed by design</h3><p>If stamping or saving fails, nothing is marked signed. The failure is recorded, surfaced on the dashboard, and retried — and the saved file must match its SHA-256 hash.</p></div>
-        <div class="content-card reveal"><h3 class="title-md">Hardened transport &amp; logs</h3><p>HTTPS with HSTS, no-referrer and anti-framing headers, a strict CORS allowlist, and logs that never contain signing links, codes or document contents.</p></div>
+        <div class="content-card reveal"><h3 class="title-md">Lockout after wrong guesses</h3><p>Five wrong codes lock the challenge, with a 30-second resend cooldown. A forwarded link alone reveals neither the contract nor the other parties.</p></div>
+        <div class="content-card reveal"><h3 class="title-md">Extra security: access codes &amp; passkeys</h3><p>Add an access code shared outside email, so a compromised inbox isn't enough. Returning signers can verify with Face ID, Touch ID or Windows Hello. <a class="text-link" href="/signer-verification">How it works</a>.</p></div>
+        <div class="content-card reveal"><h3 class="title-md">Each organisation kept separate, no shared keys</h3><p>Every call from the web part carries the user's Microsoft Entra token. The bridge checks signature, audience, issuer, tenant and scope, and accepts only onboarded tenants. The web part uses no shared API keys.</p></div>
+        <div class="content-card reveal"><h3 class="title-md">If something fails, nothing is marked signed</h3><p>If stamping or saving fails, nothing is marked signed. The failure is recorded, surfaced on the dashboard, and retried — and the saved file must match its SHA-256 hash.</p></div>
+        <div class="content-card reveal"><h3 class="title-md">Secure connections and clean logs</h3><p>HTTPS with HSTS, no-referrer and anti-framing headers, a strict CORS allowlist, and logs that never contain signing links, codes or document contents.</p></div>
       </div>
     </div>
   </section>
@@ -208,7 +208,7 @@
           <thead><tr><th>Permission</th><th>Why it's needed</th><th>What it can't do</th></tr></thead>
           <tbody>
             <tr><td>Microsoft Graph · <code>User.Read</code></td><td>Reads the sender's name, title and email for invitations and the audit trail.</td><td>Can't read other users' data or directory objects.</td></tr>
-            <tr><td>Microsoft Graph · <code>Mail.Send</code></td><td>Sends the sender's invitations and manual reminders from their own mailbox, so clients recognise them. Codes, automatic reminders, later sequential turns and completion emails are sent by the <a class="text-link" href="/signing-bridge#processing">signing bridge</a> mail service.</td><td>Can't read any inbox or send without a user action.</td></tr>
+            <tr><td>Microsoft Graph · <code>Mail.Send</code></td><td>Sends the sender's invitations and manual reminders from their own mailbox, so clients recognise them. Codes, automatic reminders, later signers' invitations and completion emails are sent by the <a class="text-link" href="/signing-bridge#processing">signing bridge</a> mail service.</td><td>Can't read any inbox or send without a user action.</td></tr>
             <tr><td>Microsoft Graph · <code>Sites.Read.All</code></td><td>Read-only browsing of sites, libraries and folders the user can already see in SharePoint.</td><td>Can't write, overwrite or delete anything via Graph, or bypass SharePoint permissions.</td></tr>
             <tr><td>esign-api · <code>Envelope.ReadWrite</code></td><td>Authenticates the web part to the signing bridge — no stored secrets or API keys.</td><td>Grants no SharePoint or Graph access; works only on your own tenant's envelopes.</td></tr>
           </tbody>
@@ -218,7 +218,7 @@
         <div class="feature-card card-sage reveal"><h3>$0 per API call</h3><p>Everything used is standard Microsoft 365 API, included in your licences. No metered APIs.</p></div>
         <div class="feature-card card-ochre reveal"><h3>Can't crash SharePoint</h3><p>Pure client-side SPFx — no server-side code, no farm solutions, no changes to the host page.</p></div>
         <div class="feature-card card-ochre reveal"><h3>Originals untouched</h3><p>Signed output is always a separate copy. Only PDFs, interactive HTML proposals and Word files (converted to PDF in an <a href="/features#word" style="color:inherit;text-decoration:underline">isolated converter</a>) are accepted.</p></div>
-        <div class="feature-card card-cream reveal"><h3>Zero-impact removal</h3><p>Remove the app and it stops instantly. Every file, list and audit ledger stays in SharePoint.</p></div>
+        <div class="feature-card card-cream reveal"><h3>Zero-impact removal</h3><p>Remove the app and it stops instantly. Every file, list and audit archive stays in SharePoint.</p></div>
       </div>
     </div>
   </section>

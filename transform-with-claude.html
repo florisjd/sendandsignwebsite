@@ -111,7 +111,7 @@
     <div class="container">
       <div class="hero-panel">
         <span class="badge-pill"><span class="dot"></span> Optional · Included in Tier 3</span>
-        <h1 class="display-xl">Transform with Claude.</h1>
+        <h1 class="display-xl">Turn a PDF quote into an interactive proposal, with Claude.</h1>
         <p class="lead">Turn a static PDF proposal into an interactive, mobile-friendly document before you send it. It runs only when someone on your team chooses to use it, after an on-screen notice that the document goes to Anthropic in the United States.</p>
         <div class="btn-row">
           <a class="btn btn-primary" href="#data">What gets sent</a>
@@ -146,12 +146,12 @@
             <p class="eyebrow" style="color:var(--on-dark-soft)">Your choice</p>
             <h2 id="choice-title" class="display-md" style="color:#fff">It only runs when you choose it.</h2>
             <p class="mt-md">Transform with Claude is <strong>optional and included in Tier 3</strong>. It runs only when someone on your team chooses to use it, after an on-screen notice that the document goes to Anthropic in the United States.</p>
-            <p class="mt-md">If nobody uses it, all your PDF and HTML signing works as normal with no AI involved.</p>
+            <p class="mt-md">If nobody uses it, all your signing works as normal, with no AI involved.</p>
           </div>
           <ul class="check-list" style="margin-top:8px">
             <li><strong>Tier 3:</strong> up to 100 transforms a month, with up to 5 refinements for each transform</li>
             <li><strong>Custom plans:</strong> allowance set in your agreement</li>
-            <li><strong>Tier 1, Tier 2 and the 14-day trial:</strong> not included</li>
+            <li><strong>Free, Tier 1, Tier 2 and the 14-day trial:</strong> not included</li>
             <li>No background, automatic or bulk scanning of your SharePoint libraries</li>
           </ul>
         </div>
@@ -182,7 +182,7 @@
       <div class="section-head">
         <p class="eyebrow">Your information</p>
         <h2 id="data-title" class="display-lg">What is sent to Claude, and what never is.</h2>
-        <p class="lead">Information is sent to Anthropic only when a user clicks <em>Transform with Claude</em> or asks for a change to the result. It travels over an encrypted HTTPS connection from our signing bridge.</p>
+        <p class="lead">Information is sent to Anthropic only when a user clicks <em>Transform with Claude</em> or asks for a change to the result. It travels over an encrypted HTTPS connection from our signing service.</p>
       </div>
       <div class="grid grid-2">
         <div class="feature-card card-cream reveal">
@@ -212,7 +212,7 @@
   <section class="section" style="padding-top:0" aria-labelledby="provider-title">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow">AI sub-processor</p>
+        <p class="eyebrow">The AI provider</p>
         <h2 id="provider-title" class="display-md">Where it goes and how long it is kept.</h2>
       </div>
       <div class="data-table-wrap">
@@ -222,7 +222,7 @@
             <tr><td>Location</td><td><strong>United States</strong></td></tr>
             <tr><td>Model training</td><td>None. Under Anthropic's Commercial Terms, your inputs and outputs are not used to train Claude or any other model</td></tr>
             <tr><td>Confidentiality</td><td>Confidential under Anthropic's Commercial Terms and Data Processing Addendum; never made public. You keep ownership of inputs and outputs</td></tr>
-            <tr><td>Retention by Anthropic</td><td>Deleted within 30 days, plus a short-lived cache of about 5 minutes while your document is being generated. Kept up to 2 years only if Anthropic's automated systems flag a Usage Policy breach, or where the law requires. Anthropic's Files API is not used, so nothing is left in file storage</td></tr>
+            <tr><td>Retention by Anthropic</td><td>Deleted within 30 days, plus a short-lived cache of about 5 minutes while your document is being generated. Kept up to 2 years only if Anthropic's automated systems flag a Usage Policy breach, or where the law requires. Anthropic's file storage service is not used, so nothing is left there</td></tr>
             <tr><td>Retention by us</td><td>Documents, instructions and results are not written to disk. The preview is held in memory for up to 30 minutes on our <a class="text-link" href="/signing-bridge">signing bridge</a>, which is not in Australia</td></tr>
             <tr><td>What we record</td><td>Monthly counts of transforms and refinements, to apply your plan's allowance. No file names, instructions or content</td></tr>
           </tbody>
@@ -238,8 +238,8 @@
         <h2 id="safe-title" class="display-md">Checks before anything is signed.</h2>
       </div>
       <div class="grid grid-3">
-        <article class="content-card reveal"><h3 class="title-md">Active content removed</h3><p>Scripts, embedded frames, event handlers and remote images are stripped from every result before it can be previewed or signed.</p></article>
-        <article class="content-card reveal"><h3 class="title-md">No AI in signing</h3><p>Once you approve a document, signing, email verification, AUD and GST totals, SHA-256 fingerprints and save-back to SharePoint never call an AI provider.</p></article>
+        <article class="content-card reveal"><h3 class="title-md">Active content removed</h3><p>Scripts, embedded frames, hidden triggers and remote images are removed from every result before it can be previewed or signed.</p></article>
+        <article class="content-card reveal"><h3 class="title-md">No AI in signing</h3><p>Once you approve a document, signing, email verification, AUD and GST totals, document fingerprints and save-back to SharePoint never call an AI provider.</p></article>
         <article class="content-card reveal"><h3 class="title-md">Careful error logs</h3><p>If Anthropic returns an error, we log only the status code, error type and request ID, never the response text.</p></article>
       </div>
     </div>

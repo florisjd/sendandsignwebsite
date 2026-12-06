@@ -20,7 +20,7 @@
         demo.style.setProperty('--brand', c);
         demo.style.setProperty('--brand-ink', ink);
         swatches.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
-        chip.textContent = 'Contrast ' + r.toFixed(1) + ':1 · ' + (r >= 4.5 ? 'meets WCAG AA' : 'below WCAG AA');
+        chip.textContent = 'Text contrast ' + r.toFixed(1) + ':1 · ' + (r >= 4.5 ? 'easy to read (meets WCAG AA)' : 'hard to read (below WCAG AA)');
         chip.className = 'chip ' + (r >= 4.5 ? 'chip-ok' : 'chip-wait');
       });
     });
