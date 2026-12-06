@@ -29,6 +29,10 @@
   # Merged into the compliance page
   RewriteRule ^compliance-eta(\.html)?/?$ /compliance [R=301,L]
 
+  # 1a. Serve the docs home at /docs (no trailing slash) so it matches the canonical URL.
+  #     /docs is a real folder, so without this the server redirects /docs -> /docs/.
+  RewriteRule ^docs$ docs/index.html [L]
+
   # 1b. Strip trailing slashes from page URLs (e.g. /pricing/ -> /pricing).
   #     Real directories such as /blog/ are left alone. Without this, relative
   #     asset paths resolved under /pricing/css/... and the page loaded unstyled.
