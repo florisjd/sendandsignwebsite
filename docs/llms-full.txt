@@ -377,6 +377,7 @@ Send & Sign uses **flat per-organisation pricing per Microsoft Entra tenant** wi
 | **Custom Branding & Profiles** | Included | Included | Included | Included | Included |
 | **`$0` OTP, Access Codes & Passkeys** | Included | Included | Included | Included | Included |
 | **Same-folder sync, Central Hub & Audit Archive** | Included | Included | Included | Included | Included |
+| **Reminders, link expiry & DD/MM/YYYY Australian time zones** | Included | Included | Included | Included | Included |
 | **Hosting** | Shared service | Shared service | Shared service | Shared service | Shared **or Dedicated AU Azure option** |
 
 ---
