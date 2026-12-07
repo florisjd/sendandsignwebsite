@@ -33,7 +33,7 @@
           if (p2) p2.innerHTML = m2;
           if (p3) p3.innerHTML = m3;
         }
-        // Replay the price-swap animation (styles.css)
+        // Replay the price-swap animation (base.css)
         [p1, p2, p3].forEach(function(el) {
           if (!el) return;
           el.classList.remove('price-swap');

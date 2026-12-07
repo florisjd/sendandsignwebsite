@@ -1,10 +1,8 @@
-"""Minify the site stylesheets: css/styles.css -> css/styles.min.css, css/blog.css -> css/blog.min.css.
+"""Minify helper (the minify() function is used by scripts/build-site.py).
 
-Edit the unminified files, then run from the repository root:
-
-    python docs/tools/minify-css.py
-
-and bump the ?v= on the .min.css links (see CSS_V in apply-solutions-nav.py).
+Do not run this by hand any more: python scripts/build-site.py minifies every css/*.css file,
+writes each page's <link> tags and sets the ?v= versions. Running this file directly still works
+for blog.css only and is not needed.
 
 Strings and url(...) contents are copied unchanged. Comments are dropped,
 whitespace runs collapse to one space, and spaces next to { } ; , > and after :
@@ -14,7 +12,7 @@ are removed. Whitespace *before* a colon is kept, because in a selector
 import os
 import sys
 
-FILES = [("css/styles.css", "css/styles.min.css"), ("css/blog.css", "css/blog.min.css")]
+FILES = [("css/blog.css", "css/blog.min.css")]
 TIGHT = set("{};,>")
 
 

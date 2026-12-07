@@ -18,7 +18,7 @@
   <link rel="icon" href="assets/favicon-48.png" type="image/png" sizes="48x48">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="stylesheet" href="css/styles.min.css?v=14e3b605">
+  <link rel="stylesheet" href="/css/base.min.css?v=9870afd5">
 <script src="/js/gtm.js?v=38d70c58"></script>
   <script type="application/ld+json">
 {
@@ -99,7 +99,7 @@
 
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5B7S4TZL"
-  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  height="0" width="0" class="gtm-ns"></iframe></noscript>
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav">
@@ -139,13 +139,13 @@
       <li><a href="/blog/">Blog</a></li>
       <li><a href="/contact?intent=pilot">Start a pilot</a></li>
     </ul>
-    <a class="btn btn-primary" href="/contact" style="width:100%">Book a demo</a>
+    <a class="btn btn-primary w-full" href="/contact">Book a demo</a>
   </div>
 </header>
 
 <main id="main">
 
-  <section class="photo-hero panel-edge is-banner" style="--focus: 100% center; --focus-mobile: 80% center">
+  <section class="photo-hero panel-edge is-banner hf-r100-m80">
     <picture><source type="image/webp" srcset="assets/hero/twofactor-960.webp 960w, assets/hero/twofactor-1440.webp 1440w, assets/hero/twofactor-1920.webp 1920w" sizes="100vw"><img class="photo-hero-img" src="assets/hero/twofactor-1920.jpg" srcset="assets/hero/twofactor-960.jpg 960w, assets/hero/twofactor-1440.jpg 1440w, assets/hero/twofactor-1920.jpg 1920w" sizes="100vw" alt="A smiling clay-animated woman holds up a phone showing a face scan and a green tick, beside a padlocked envelope and a separately delivered access code card, while a teal shield with two glowing keyholes blocks a hooked phishing envelope." width="1920" height="1080" fetchpriority="high"></picture>
     <div class="container">
       <div class="hero-panel">
@@ -160,7 +160,7 @@
     </div>
   </section>
 
-  <section class="section anchor-offset" id="layers" style="padding-top:32px" aria-labelledby="layers-title">
+  <section class="section anchor-offset pt-32" id="layers" aria-labelledby="layers-title">
     <div class="container">
       <div class="section-head">
         <p class="eyebrow">Signer verification</p>
@@ -181,21 +181,21 @@
     </div>
   </section>
 
-  <section class="section anchor-offset" id="email-code" style="padding-top:0" aria-labelledby="l1-title">
-    <div class="container split" style="align-items:start">
+  <section class="section anchor-offset pt-0" id="email-code" aria-labelledby="l1-title">
+    <div class="container split items-start">
       <div class="reveal">
         <p class="eyebrow">Layer 1 · Always on</p>
         <h2 id="l1-title" class="display-md">A link that works once, and a 6-digit email code.</h2>
         <p class="lead mt-md">Every envelope uses a link that works once (a long random 256-bit code, stored only as a one-way SHA-256 hash), together with a mandatory 6-digit code emailed to the signer.</p>
       </div>
-      <div class="grid" style="gap:16px">
+      <div class="grid gap-16">
         <div class="content-card reveal"><h3 class="title-md">Nothing shown before the code</h3><p>Our signing service withholds the PDF or interactive proposal until the signer has entered their code. Opening a link again, or on another device, asks for the checks again. Each emailed code works once.</p></div>
         <div class="content-card reveal"><h3 class="title-md">Lockout after wrong guesses</h3><p>Five wrong codes lock verification for that link and alert our operations team. The sender can issue a new link. Resends have a 30-second cooldown.</p></div>
       </div>
     </div>
   </section>
 
-  <section class="section anchor-offset" id="access-code" style="padding-top:0" aria-labelledby="l2-title">
+  <section class="section anchor-offset pt-0" id="access-code" aria-labelledby="l2-title">
     <div class="container">
       <div class="section-head">
         <p class="eyebrow">Layer 2 · Optional per envelope</p>
@@ -215,23 +215,23 @@
     </div>
   </section>
 
-  <section class="section anchor-offset" id="passkeys" style="padding-top:0" aria-labelledby="l3-title">
+  <section class="section anchor-offset pt-0" id="passkeys" aria-labelledby="l3-title">
     <div class="container">
       <div class="section-head">
         <p class="eyebrow">Layer 3 · Passkeys</p>
         <h2 id="l3-title" class="display-lg">Face ID, Touch ID and Windows Hello, bound to our signing site.</h2>
         <p class="lead">Send and Sign supports W3C WebAuthn / FIDO2 passkeys, so signers can verify with the biometrics already built into their iPhone, iPad, Android phone, Mac or Windows PC.</p>
       </div>
-      <div class="split" style="align-items:start">
+      <div class="split items-start">
         <div class="feature-card card-teal reveal">
-          <h3 class="title-lg" style="color:#fff">Verify once, then one tap</h3>
+          <h3 class="title-lg text-white">Verify once, then one tap</h3>
           <ul class="check-list">
             <li><strong>First document:</strong> the signer verifies with the email code (and the access code, if set), then clicks <strong>Save Passkey</strong>. A passkey can't be saved until verification succeeds.</li>
             <li><strong>Later documents from the same organisation:</strong> <strong>Verify with Passkey</strong> replaces the email code. It never replaces an access code.</li>
             <li><strong>Desktop without biometrics:</strong> the browser shows a QR code to scan with their phone, or they can use the email code and access code instead.</li>
           </ul>
         </div>
-        <div class="grid" style="gap:16px">
+        <div class="grid gap-16">
           <div class="content-card reveal"><h3 class="title-md">Phishing-resistant</h3><p>Every passkey is bound to <code>sign.sendandsign.com.au</code>, so a lookalike site cannot use it. Because the email code remains available, use an access code when an inbox may be compromised.</p></div>
           <div class="content-card reveal"><h3 class="title-md">No biometrics stored</h3><p>Fingerprints and face data never leave the signer's device. We store only a public key and a signature counter, keyed by a one-way SHA-256 hash of the sending organisation and the signer's email address. No plaintext emails are kept in the passkey store.</p></div>
           <div class="content-card reveal"><h3 class="title-md">Lost phone?</h3><p>If you lose your passkey, verify with the emailed code, plus the access code if one is required.</p></div>
@@ -240,7 +240,7 @@
     </div>
   </section>
 
-  <section class="section anchor-offset" id="evidence" style="padding-top:0" aria-labelledby="evidence-title">
+  <section class="section anchor-offset pt-0" id="evidence" aria-labelledby="evidence-title">
     <div class="container">
       <div class="section-head">
         <p class="eyebrow">Audit trail and certificate</p>
@@ -261,7 +261,7 @@
     </div>
   </section>
 
-  <section class="section anchor-offset" id="faq" style="padding-top:0" aria-labelledby="faq-title">
+  <section class="section anchor-offset pt-0" id="faq" aria-labelledby="faq-title">
     <div class="container">
       <div class="section-head">
         <p class="eyebrow">Questions from IT and legal</p>
@@ -277,7 +277,7 @@
     </div>
   </section>
 
-  <section class="container" style="padding-bottom:var(--s-section)" aria-labelledby="cta-title">
+  <section class="container pb-section" aria-labelledby="cta-title">
     <div class="cta-band reveal">
       <div>
         <h2 id="cta-title" class="display-md">See two-factor signing in your own SharePoint.</h2>
@@ -297,8 +297,8 @@
     <div class="footer-grid">
       <div>
         <a class="brand" href="/"><img src="/assets/sendandsign-mark-64.png" alt="" width="32" height="32"> Send and Sign</a>
-        <p class="mt-md" style="max-width:320px">Electronic signatures inside Microsoft 365 for Australian organisations, at one flat price.</p>
-        <p class="fine mt-md" style="max-width:340px"><strong>General information only — not legal advice.</strong> Send and Sign supports simple contracts under the <em>Electronic Transactions Act 1999</em> (Cth) s 10. It is not intended for deeds, witnessed instruments, wills or statutory declarations.</p>
+        <p class="mt-md mw-320">Electronic signatures inside Microsoft 365 for Australian organisations, at one flat price.</p>
+        <p class="fine mt-md mw-340"><strong>General information only — not legal advice.</strong> Send and Sign supports simple contracts under the <em>Electronic Transactions Act 1999</em> (Cth) s 10. It is not intended for deeds, witnessed instruments, wills or statutory declarations.</p>
       </div>
       <div>
         <h2>Product</h2>

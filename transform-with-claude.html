@@ -18,7 +18,7 @@
   <link rel="icon" href="assets/favicon-48.png" type="image/png" sizes="48x48">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="stylesheet" href="css/styles.min.css?v=14e3b605">
+  <link rel="stylesheet" href="/css/base.min.css?v=9870afd5">
 <script src="/js/gtm.js?v=38d70c58"></script>
   <style>
     @media (min-width: 901px) {
@@ -60,7 +60,7 @@
 
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5B7S4TZL"
-  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  height="0" width="0" class="gtm-ns"></iframe></noscript>
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav">
@@ -100,13 +100,13 @@
       <li><a href="/blog/">Blog</a></li>
       <li><a href="/contact?intent=pilot">Start a pilot</a></li>
     </ul>
-    <a class="btn btn-primary" href="/contact" style="width:100%">Book a demo</a>
+    <a class="btn btn-primary w-full" href="/contact">Book a demo</a>
   </div>
 </header>
 
 <main id="main">
 
-  <section class="photo-hero panel-edge is-banner claude-banner" style="--focus: 100% center; --focus-mobile: 100% center">
+  <section class="photo-hero panel-edge is-banner claude-banner hf-r100-m100">
     <picture><source type="image/webp" srcset="assets/hero/claude-960.webp 960w, assets/hero/claude-1440.webp 1440w, assets/hero/claude-1920.webp 1920w" sizes="100vw"><img class="photo-hero-img" src="assets/hero/claude-1920.jpg" srcset="assets/hero/claude-960.jpg 960w, assets/hero/claude-1440.jpg 1440w, assets/hero/claude-1920.jpg 1920w" sizes="100vw" alt="A smiling clay-animated man flips a desk switch on as a paper document unfolds into interactive panels with checkboxes, option tiles, a slider and a green tick." width="1920" height="1080" fetchpriority="high"></picture>
     <div class="container">
       <div class="hero-panel">
@@ -138,17 +138,17 @@
     </div>
   </section>
 
-  <section class="section" style="padding-top:48px" aria-labelledby="choice-title">
+  <section class="section pt-48" aria-labelledby="choice-title">
     <div class="container">
-      <div class="feature-card card-teal reveal" style="padding:48px">
-        <div class="split" style="align-items:start">
+      <div class="feature-card card-teal reveal p-48">
+        <div class="split items-start">
           <div>
-            <p class="eyebrow" style="color:var(--on-dark-soft)">Your choice</p>
-            <h2 id="choice-title" class="display-md" style="color:#fff">It only runs when you choose it.</h2>
+            <p class="eyebrow text-on-dark-soft">Your choice</p>
+            <h2 id="choice-title" class="display-md text-white">It only runs when you choose it.</h2>
             <p class="mt-md">Transform with Claude is <strong>optional and included in Tier 3</strong>. It runs only when someone on your team chooses to use it, after an on-screen notice that the document goes to Anthropic in the United States.</p>
             <p class="mt-md">If nobody uses it, all your signing works as normal, with no AI involved.</p>
           </div>
-          <ul class="check-list" style="margin-top:8px">
+          <ul class="check-list mt-8">
             <li><strong>Tier 3:</strong> up to 100 transforms a month, with up to 5 refinements for each transform</li>
             <li><strong>Custom plans:</strong> allowance set in your agreement</li>
             <li><strong>Free, Tier 1, Tier 2 and the 14-day trial:</strong> not included</li>
@@ -159,7 +159,7 @@
     </div>
   </section>
 
-  <section class="section" style="padding-top:0" aria-labelledby="how-title">
+  <section class="section pt-0" aria-labelledby="how-title">
     <div class="container">
       <div class="section-head">
         <p class="eyebrow">How it works</p>
@@ -177,7 +177,7 @@
     </div>
   </section>
 
-  <section class="section anchor-offset" id="data" style="padding-top:0" aria-labelledby="data-title">
+  <section class="section anchor-offset pt-0" id="data" aria-labelledby="data-title">
     <div class="container">
       <div class="section-head">
         <p class="eyebrow">Your information</p>
@@ -195,8 +195,8 @@
             <li>For changes: the current draft and your edit request</li>
           </ul>
         </div>
-        <div class="content-card reveal" style="padding:32px;border-radius:24px">
-          <h3 class="title-lg" style="margin-bottom:16px">Never sent</h3>
+        <div class="content-card reveal p-32-r24">
+          <h3 class="title-lg mb-16">Never sent</h3>
           <ul class="x-list">
             <li>Your Microsoft 365 sign-in tokens, user names, user email addresses or tenant ID</li>
             <li>SharePoint site addresses, folder paths, tracking lists or any other files</li>
@@ -209,7 +209,7 @@
     </div>
   </section>
 
-  <section class="section" style="padding-top:0" aria-labelledby="provider-title">
+  <section class="section pt-0" aria-labelledby="provider-title">
     <div class="container">
       <div class="section-head">
         <p class="eyebrow">The AI provider</p>
@@ -231,7 +231,7 @@
     </div>
   </section>
 
-  <section class="section" style="padding-top:0" aria-labelledby="safe-title">
+  <section class="section pt-0" aria-labelledby="safe-title">
     <div class="container">
       <div class="section-head">
         <p class="eyebrow">Safeguards</p>
@@ -245,15 +245,15 @@
     </div>
   </section>
 
-  <section class="section" style="padding-top:0" aria-labelledby="law-title">
+  <section class="section pt-0" aria-labelledby="law-title">
     <div class="container">
       <div class="section-head">
         <p class="eyebrow">Australian privacy</p>
         <h2 id="law-title" class="display-md">Before you say yes.</h2>
       </div>
       <div class="grid grid-2">
-        <div class="content-card reveal" style="padding:32px;border-radius:24px">
-          <h3 class="title-lg" style="margin-bottom:16px">Overseas disclosure (APP 8)</h3>
+        <div class="content-card reveal p-32-r24">
+          <h3 class="title-lg mb-16">Overseas disclosure (APP 8)</h3>
           <p>If a document contains personal information, using Transform with Claude discloses it to Anthropic in the United States. This is a cross-border disclosure under Australian Privacy Principle 8 of the <em>Privacy Act 1988</em> (Cth).</p>
           <p class="mt-md">Make sure you have any consents you need before you submit a document.</p>
         </div>
@@ -273,7 +273,7 @@
     </div>
   </section>
 
-  <section class="container" style="margin-bottom:var(--s-section)" aria-labelledby="ask-title">
+  <section class="container mb-section" aria-labelledby="ask-title">
     <div class="cta-band reveal">
       <div>
         <h2 id="ask-title" class="display-md">Questions before you turn it on?</h2>
@@ -293,8 +293,8 @@
     <div class="footer-grid">
       <div>
         <a class="brand" href="/"><img src="/assets/sendandsign-mark-64.png" alt="" width="32" height="32"> Send and Sign</a>
-        <p class="mt-md" style="max-width:320px">Electronic signatures inside Microsoft 365 for Australian organisations, at one flat price.</p>
-        <p class="fine mt-md" style="max-width:340px"><strong>General information only — not legal advice.</strong> Send and Sign supports simple contracts under the <em>Electronic Transactions Act 1999</em> (Cth) s 10. It is not intended for deeds, witnessed instruments, wills or statutory declarations.</p>
+        <p class="mt-md mw-320">Electronic signatures inside Microsoft 365 for Australian organisations, at one flat price.</p>
+        <p class="fine mt-md mw-340"><strong>General information only — not legal advice.</strong> Send and Sign supports simple contracts under the <em>Electronic Transactions Act 1999</em> (Cth) s 10. It is not intended for deeds, witnessed instruments, wills or statutory declarations.</p>
       </div>
       <div>
         <h2>Product</h2>

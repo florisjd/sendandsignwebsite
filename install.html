@@ -18,7 +18,8 @@
   <link rel="icon" href="assets/favicon-48.png" type="image/png" sizes="48x48">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="stylesheet" href="css/styles.min.css?v=14e3b605">
+  <link rel="stylesheet" href="/css/base.min.css?v=9870afd5">
+  <link rel="stylesheet" href="/css/install.min.css?v=273d494b">
 <script src="/js/gtm.js?v=38d70c58"></script>
   <style>
     /* keep long code, scripts and tables inside the screen on phones */
@@ -59,7 +60,7 @@
 
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5B7S4TZL"
-  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  height="0" width="0" class="gtm-ns"></iframe></noscript>
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav">
@@ -99,13 +100,13 @@
       <li><a href="/blog/">Blog</a></li>
       <li><a href="/contact?intent=pilot">Start a pilot</a></li>
     </ul>
-    <a class="btn btn-primary" href="/contact" style="width:100%">Book a demo</a>
+    <a class="btn btn-primary w-full" href="/contact">Book a demo</a>
   </div>
 </header>
 
 <main id="main">
   <!-- HERO -->
-  <section class="photo-hero panel-right panel-edge is-banner" style="--focus: 0% center; --focus-mobile: 0% center">
+  <section class="photo-hero panel-right panel-edge is-banner hf-r0-m0">
     <picture><source type="image/webp" srcset="assets/hero/install-960.webp 960w, assets/hero/install-1440.webp 1440w, assets/hero/install-1920.webp 1920w" sizes="100vw"><img class="photo-hero-img" src="assets/hero/install-1920.jpg"
       srcset="assets/hero/install-960.jpg 960w, assets/hero/install-1440.jpg 1440w, assets/hero/install-1920.jpg 1920w" sizes="100vw"
       alt="A smiling clay-animated IT administrator with a coffee gives a thumbs-up at his desk, beside a laptop showing an Enable app button, with floating icons for an app package, a ticked checklist, a stopwatch, a permissions shield and a crossed-out command line."
@@ -159,7 +160,7 @@
   </section>
 
   <!-- PREREQUISITES -->
-  <section class="section anchor-offset" id="prereqs" style="padding-top:0">
+  <section class="section anchor-offset pt-0" id="prereqs">
     <div class="container">
       <div class="ig-prereq">
         <div>
@@ -180,7 +181,7 @@
   </section>
 
   <!-- STEPS -->
-  <section class="section anchor-offset" id="steps" style="padding-top:0">
+  <section class="section anchor-offset pt-0" id="steps">
     <div class="container">
       <div class="section-head ig-steps-head">
         <div>
@@ -394,7 +395,7 @@ foreach ($req in $pending) {
   </section>
 
   <!-- PLANS -->
-  <section class="section anchor-offset" id="trial" style="padding-top:0">
+  <section class="section anchor-offset pt-0" id="trial">
     <div class="container">
       <div class="section-head"><p class="eyebrow">Licence &amp; billing</p><h2 class="display-md">Every tenant starts on a 14-day Tier 2 trial.</h2><p class="lead">The trial includes multi-signer routing for up to 20 signers per envelope. Pricing is a flat monthly or annual fee per Microsoft 365 tenant, not per user.</p></div>
       <div class="data-table-wrap" tabindex="0" role="region" aria-label="Plans">
@@ -418,7 +419,7 @@ foreach ($req in $pending) {
   </section>
 
   <!-- DATA -->
-  <section class="section anchor-offset" id="data" style="padding-top:0">
+  <section class="section anchor-offset pt-0" id="data">
     <div class="container">
       <div class="section-head"><p class="eyebrow">For your security review</p><h2 class="display-md">Data handling and location.</h2><p class="lead">Your SharePoint stays the permanent record. While an envelope is out for signature it passes through the Signing Bridge, which is <strong>not hosted in Australia</strong>.</p></div>
       <div class="data-table-wrap" tabindex="0" role="region" aria-label="Bridge deletion schedule">
@@ -442,7 +443,7 @@ foreach ($req in $pending) {
   </section>
 
   <!-- UPGRADE -->
-  <section class="section anchor-offset" id="upgrade" style="padding-top:0">
+  <section class="section anchor-offset pt-0" id="upgrade">
     <div class="container">
       <div class="section-head"><p class="eyebrow">Lifecycle</p><h2 class="display-md">Updating or removing</h2></div>
       <div class="grid grid-3">
@@ -454,7 +455,7 @@ foreach ($req in $pending) {
   </section>
 
   <!-- TROUBLESHOOTING -->
-  <section class="section anchor-offset" id="help" style="padding-top:0">
+  <section class="section anchor-offset pt-0" id="help">
     <div class="container">
       <div class="section-head"><p class="eyebrow">Troubleshooting</p><h2 class="display-md">Quick fixes</h2></div>
       <div class="faq">
@@ -489,8 +490,8 @@ foreach ($req in $pending) {
     <div class="footer-grid">
       <div>
         <a class="brand" href="/"><img src="/assets/sendandsign-mark-64.png" alt="" width="32" height="32"> Send and Sign</a>
-        <p class="mt-md" style="max-width:320px">Electronic signatures inside Microsoft 365 for Australian organisations, at one flat price.</p>
-        <p class="fine mt-md" style="max-width:340px"><strong>General information only — not legal advice.</strong> Send and Sign supports simple contracts under the <em>Electronic Transactions Act 1999</em> (Cth) s 10. It is not intended for deeds, witnessed instruments, wills or statutory declarations.</p>
+        <p class="mt-md mw-320">Electronic signatures inside Microsoft 365 for Australian organisations, at one flat price.</p>
+        <p class="fine mt-md mw-340"><strong>General information only — not legal advice.</strong> Send and Sign supports simple contracts under the <em>Electronic Transactions Act 1999</em> (Cth) s 10. It is not intended for deeds, witnessed instruments, wills or statutory declarations.</p>
       </div>
       <div>
         <h2>Product</h2>

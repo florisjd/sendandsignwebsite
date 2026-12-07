@@ -1,7 +1,7 @@
 /* Source stylesheet: edit this file, then run `python docs/tools/minify-css.py` to rebuild blog.min.css, and bump its ?v= on the blog pages. */
 /* =========================================================
    Send and Sign — Blog (index + articles)
-   Loaded only on /blog pages, after styles.css.
+   Loaded only on /blog pages, after base.css.
    ========================================================= */
 
 .visually-hidden {

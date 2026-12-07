@@ -27,7 +27,7 @@
   <link rel="icon" href="assets/favicon-48.png" type="image/png" sizes="48x48">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="stylesheet" href="css/styles.min.css?v=14e3b605">
+  <link rel="stylesheet" href="/css/base.min.css?v=9870afd5">
 
   <script type="application/ld+json">
   {
@@ -93,7 +93,7 @@
 </head>
 <body>
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5B7S4TZL"
-    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    height="0" width="0" class="gtm-ns"></iframe></noscript>
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav">
@@ -133,13 +133,13 @@
       <li><a href="/blog/">Blog</a></li>
       <li><a href="/contact?intent=pilot">Start a pilot</a></li>
     </ul>
-    <a class="btn btn-primary" href="/contact" style="width:100%">Book a demo</a>
+    <a class="btn btn-primary w-full" href="/contact">Book a demo</a>
   </div>
 </header>
 
 <main id="main">
 
-  <section class="photo-hero panel-edge is-banner" style="--focus: 100% center; --focus-mobile: 100% center">
+  <section class="photo-hero panel-edge is-banner hf-r100-m100">
     <picture>
       <source type="image/webp" srcset="assets/hero/compare-v2-960.webp 960w, assets/hero/compare-v2-1440.webp 1440w, assets/hero/compare-v2-1920.webp 1920w" sizes="100vw">
       <img class="photo-hero-img" src="assets/hero/compare-v2-1920.jpg" srcset="assets/hero/compare-v2-960.jpg 960w, assets/hero/compare-v2-1440.jpg 1440w, assets/hero/compare-v2-1920.jpg 1920w" sizes="100vw" alt="A smiling clay-animated IT manager holds up a neat Send and Sign tile beside a tidy board where it clicks into place, next to a comically tangled contraption of pipes, keys, cogs and a conveyor carrying documents out through the wall." width="1920" height="896" fetchpriority="high">
@@ -158,7 +158,7 @@
   </section>
 
   <!-- Feature Comparison Matrix -->
-  <section class="section" style="padding-top:32px" aria-labelledby="matrix-heading">
+  <section class="section pt-32" aria-labelledby="matrix-heading">
     <div class="container">
       <div class="section-head">
         <p class="eyebrow">Side-by-side matrix</p>
@@ -262,7 +262,7 @@
   </section>
 
   <!-- Four Pillars -->
-  <section class="section" style="padding-top:0" aria-labelledby="pillars-heading">
+  <section class="section pt-0" aria-labelledby="pillars-heading">
     <div class="container">
       <div class="section-head">
         <p class="eyebrow">Why teams choose Send and Sign</p>
@@ -271,12 +271,12 @@
       <div class="grid grid-4">
         <article class="feature-card card-terracotta reveal">
           <span class="pillar-letter">1</span>
-          <h3 class="title-lg" style="color:#fff">Truly native — not an external portal</h3>
+          <h3 class="title-lg text-white">Truly native — not an external portal</h3>
           <p>Your team browses existing SharePoint libraries, sends a document in two steps, sees when a signer has viewed it (refreshed every 30 seconds), and inspects audit trails inside SharePoint, Microsoft Teams, or the SharePoint Mobile App.</p>
         </article>
         <article class="feature-card card-teal reveal">
           <span class="pillar-letter">2</span>
-          <h3 class="title-lg" style="color:#fff">Built to pass IT review easily</h3>
+          <h3 class="title-lg text-white">Built to pass IT review easily</h3>
           <p>IT admins can rename the <code>.sppkg</code> to <code>.zip</code> and inspect every file. Site access is read-only and limited to what the signed-in user can already open. There is no server-side code in your tenant, no PowerShell script, and no blanket <code>Sites.ReadWrite.All</code> application permission handed to a third-party cloud.</p>
         </article>
         <article class="feature-card card-sage reveal">
@@ -294,7 +294,7 @@
   </section>
 
   <!-- Head-to-Head Breakdowns -->
-  <section class="section" style="padding-top:0" aria-labelledby="head-to-head-heading">
+  <section class="section pt-0" aria-labelledby="head-to-head-heading">
     <div class="container">
       <div class="section-head">
         <p class="eyebrow">Head-to-head</p>
@@ -322,7 +322,7 @@
   </section>
 
   <!-- Honest Fit Callout -->
-  <section class="container" style="margin-bottom:var(--s-section)" aria-labelledby="honest-heading">
+  <section class="container mb-section" aria-labelledby="honest-heading">
     <div class="callout reveal">
       <span class="ico" aria-hidden="true">!</span>
       <div>
@@ -378,8 +378,8 @@
     <div class="footer-grid">
       <div>
         <a class="brand" href="/"><img src="/assets/sendandsign-mark-64.png" alt="" width="32" height="32"> Send and Sign</a>
-        <p class="mt-md" style="max-width:320px">Electronic signatures inside Microsoft 365 for Australian organisations, at one flat price.</p>
-        <p class="fine mt-md" style="max-width:340px"><strong>General information only — not legal advice.</strong> Send and Sign supports simple contracts under the <em>Electronic Transactions Act 1999</em> (Cth) s 10. It is not intended for deeds, witnessed instruments, wills or statutory declarations.</p>
+        <p class="mt-md mw-320">Electronic signatures inside Microsoft 365 for Australian organisations, at one flat price.</p>
+        <p class="fine mt-md mw-340"><strong>General information only — not legal advice.</strong> Send and Sign supports simple contracts under the <em>Electronic Transactions Act 1999</em> (Cth) s 10. It is not intended for deeds, witnessed instruments, wills or statutory declarations.</p>
       </div>
       <div>
         <h2>Product</h2>

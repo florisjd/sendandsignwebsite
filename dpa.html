@@ -18,7 +18,7 @@
   <link rel="icon" href="assets/favicon-48.png" type="image/png" sizes="48x48">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="stylesheet" href="css/styles.min.css?v=14e3b605">
+  <link rel="stylesheet" href="/css/base.min.css?v=9870afd5">
 <script src="/js/gtm.js?v=38d70c58"></script>
   <script type="application/ld+json">
 {
@@ -54,7 +54,7 @@
 
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5B7S4TZL"
-  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  height="0" width="0" class="gtm-ns"></iframe></noscript>
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav">
@@ -94,7 +94,7 @@
       <li><a href="/blog/">Blog</a></li>
       <li><a href="/contact?intent=pilot">Start a pilot</a></li>
     </ul>
-    <a class="btn btn-primary" href="/contact" style="width:100%">Book a demo</a>
+    <a class="btn btn-primary w-full" href="/contact">Book a demo</a>
   </div>
 </header>
 
@@ -112,20 +112,20 @@
     </div>
   </section>
 
-  <section class="section anchor-offset" id="roles" style="padding-top:0" aria-labelledby="roles-title">
+  <section class="section anchor-offset pt-0" id="roles" aria-labelledby="roles-title">
     <div class="container">
       <div class="section-head">
         <p class="eyebrow">1 · Roles and scope</p>
         <h2 id="roles-title" class="display-md">You decide. We process on your instructions.</h2>
       </div>
       <div class="grid grid-2">
-        <article class="feature-card card-teal reveal"><p class="eyebrow" style="color:var(--on-dark-soft)">You · APP entity and controller</p><h3 class="title-lg" style="color:#fff">The customer</h3><p>You choose which documents are sent and to whom, your retention rules inside SharePoint Online, and whether the optional Tier 3 AI layout conversion is used.</p></article>
-        <article class="feature-card card-sage reveal"><p class="eyebrow" style="color:var(--ink)">Us · Service provider and processor</p><h3 class="title-lg">Send and Sign</h3><p>We process envelopes and signing evidence only on your instructions: to let outside signers sign without logging in, seal the PDF or HTML, and save it back to SharePoint. We hold <strong>no stored SharePoint or Microsoft Graph credentials</strong> for your tenant.</p></article>
+        <article class="feature-card card-teal reveal"><p class="eyebrow text-on-dark-soft">You · APP entity and controller</p><h3 class="title-lg text-white">The customer</h3><p>You choose which documents are sent and to whom, your retention rules inside SharePoint Online, and whether the optional Tier 3 AI layout conversion is used.</p></article>
+        <article class="feature-card card-sage reveal"><p class="eyebrow text-ink">Us · Service provider and processor</p><h3 class="title-lg">Send and Sign</h3><p>We process envelopes and signing evidence only on your instructions: to let outside signers sign without logging in, seal the PDF or HTML, and save it back to SharePoint. We hold <strong>no stored SharePoint or Microsoft Graph credentials</strong> for your tenant.</p></article>
       </div>
     </div>
   </section>
 
-  <section class="section anchor-offset" id="retention" style="padding-top:0" aria-labelledby="retention-title">
+  <section class="section anchor-offset pt-0" id="retention" aria-labelledby="retention-title">
     <div class="container">
       <div class="section-head">
         <p class="eyebrow">2 · Data minimisation (APP 11.2)</p>
@@ -148,7 +148,7 @@
     </div>
   </section>
 
-  <section class="section anchor-offset" id="security" style="padding-top:0" aria-labelledby="sec-title">
+  <section class="section anchor-offset pt-0" id="security" aria-labelledby="sec-title">
     <div class="container">
       <div class="section-head">
         <p class="eyebrow">3 · Security measures (APP 11.1)</p>
@@ -160,12 +160,12 @@
         <article class="feature-card card-sage reveal"><h3 class="title-md">Hardened servers</h3><p>Read-only containers running without root or extra Linux capabilities, slow-connection timeouts, strict security headers, key-only SSH, fail2ban and a firewall, and automatic security updates.</p></article>
         <article class="feature-card card-ochre reveal"><h3 class="title-md">Tamper detection</h3><p>Daily checks of the database, every envelope's encryption and every audit chain, plus daily file-integrity monitoring. Code lockouts and rate limits raise real-time security alerts.</p></article>
         <article class="feature-card card-cream reveal"><h3 class="title-md">Email authentication</h3><p>SPF, DKIM and DMARC are enforced on our sending domain, and CAA records limit who can issue its certificates.</p></article>
-        <article class="feature-card card-teal reveal"><h3 class="title-md">Full detail</h3><p>See <a href="/security" style="color:inherit;text-decoration:underline">Security &amp; architecture</a> and <a href="/signing-bridge" style="color:inherit;text-decoration:underline">Signing bridge &amp; data</a> for permissions, data flows and the package contents.</p></article>
+        <article class="feature-card card-teal reveal"><h3 class="title-md">Full detail</h3><p>See <a href="/security" class="link-inherit-underline">Security &amp; architecture</a> and <a href="/signing-bridge" class="link-inherit-underline">Signing bridge &amp; data</a> for permissions, data flows and the package contents.</p></article>
       </div>
     </div>
   </section>
 
-  <section class="section anchor-offset" id="subprocessors" style="padding-top:0" aria-labelledby="sub-title">
+  <section class="section anchor-offset pt-0" id="subprocessors" aria-labelledby="sub-title">
     <div class="container">
       <div class="section-head">
         <p class="eyebrow">4 · Sub-processors and overseas disclosure (APP 8)</p>
@@ -189,7 +189,7 @@
     </div>
   </section>
 
-  <section class="section anchor-offset" id="breach" style="padding-top:0" aria-labelledby="breach-title">
+  <section class="section anchor-offset pt-0" id="breach" aria-labelledby="breach-title">
     <div class="container">
       <div class="section-head">
         <p class="eyebrow">5 · Data breaches (Privacy Act Part IIIC)</p>
@@ -204,10 +204,10 @@
     </div>
   </section>
 
-  <section class="section anchor-offset" id="offboarding" style="padding-top:0" aria-labelledby="off-title">
+  <section class="section anchor-offset pt-0" id="offboarding" aria-labelledby="off-title">
     <div class="container">
-      <div class="feature-card card-cream reveal" style="padding:48px">
-        <div class="split" style="align-items:start">
+      <div class="feature-card card-cream reveal p-48">
+        <div class="split items-start">
           <div>
             <p class="eyebrow">6 · Leaving Send and Sign</p>
             <h2 id="off-title" class="display-md">Your records stay with you.</h2>
@@ -222,7 +222,7 @@
     </div>
   </section>
 
-  <section class="container" style="padding-bottom:var(--s-section)" aria-labelledby="cta-title">
+  <section class="container pb-section" aria-labelledby="cta-title">
     <div class="cta-band reveal">
       <div>
         <h2 id="cta-title" class="display-md">Doing vendor due diligence?</h2>
@@ -242,8 +242,8 @@
     <div class="footer-grid">
       <div>
         <a class="brand" href="/"><img src="/assets/sendandsign-mark-64.png" alt="" width="32" height="32"> Send and Sign</a>
-        <p class="mt-md" style="max-width:320px">Electronic signatures inside Microsoft 365 for Australian organisations, at one flat price.</p>
-        <p class="fine mt-md" style="max-width:340px"><strong>General information only — not legal advice.</strong> Send and Sign supports simple contracts under the <em>Electronic Transactions Act 1999</em> (Cth) s 10. It is not intended for deeds, witnessed instruments, wills or statutory declarations.</p>
+        <p class="mt-md mw-320">Electronic signatures inside Microsoft 365 for Australian organisations, at one flat price.</p>
+        <p class="fine mt-md mw-340"><strong>General information only — not legal advice.</strong> Send and Sign supports simple contracts under the <em>Electronic Transactions Act 1999</em> (Cth) s 10. It is not intended for deeds, witnessed instruments, wills or statutory declarations.</p>
       </div>
       <div>
         <h2>Product</h2>
