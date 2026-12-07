@@ -17,7 +17,7 @@ What it does, for every root page, blog page and docs/index.html:
      so a file's version changes only when its content does. Never edit a ?v= by hand.
 Add --check to only report what is out of date (scripts/check-site.py runs this).
 """
-import glob, hashlib, importlib.util, os, re, sys
+import glob, hashlib, importlib.util, os, re, shutil, subprocess, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 PARTIAL = os.path.join(ROOT, 'scripts', 'footer.html')
@@ -105,7 +105,9 @@ PRECONNECT = ('<link rel="preconnect" href="https://www.googletagmanager.com">',
 def head_tweaks(html, nl):
     """Make the analytics loaders non-blocking and add preconnect hints (idempotent)."""
     # defer: the loaders only queue events / inject an async script, so running after parse is safe
-    html = re.sub(r'<script src="(/js/(?:gtm|analytics)\.js[^"]*)"></script>', r'<script src="\1" defer></script>', html)
+    html = re.sub(r'<script src="(/js/(?:gtm|analytics)\.(?:min\.)?js[^"]*)"></script>', r'<script src="\1" defer></script>', html)
+    # pages load the minified build of each local script (js/X.js is the source)
+    html = re.sub(r'(<script\b[^>]*?\bsrc="/?js/[\w-]+)\.js(["?])', r'\1.min.js\2', html)
     if 'rel="preconnect"' not in html:
         m = re.search(r'([ \t]*)<link rel="stylesheet"', html)
         if m:
@@ -119,6 +121,25 @@ def load_minify():
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
+
+
+ESBUILD = 'esbuild@0.28.2'  # pinned so the minified output is reproducible
+
+
+def minify_js(source):
+    """Minify one script with esbuild (via npx). Returns None if Node/esbuild is unavailable."""
+    npx = shutil.which('npx')
+    if not npx:
+        return None
+    try:
+        r = subprocess.run([npx, '--yes', ESBUILD, '--minify', '--charset=utf8', '--legal-comments=none'],
+                           input=source.encode('utf-8'), capture_output=True, timeout=180)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    if r.returncode != 0:
+        sys.stderr.write(r.stderr.decode('utf-8', 'replace'))
+        return None
+    return r.stdout.decode('utf-8').replace('\r\n', '\n')
 
 
 def file_hash(path):
@@ -254,6 +275,23 @@ def main():
         if src.endswith('.min.css'):
             continue
         pending[src[:-4] + '.min.css'] = minify(open(src, encoding='utf-8', newline='').read().replace('\r\n', '\n'))
+    # minified scripts: js/X.js -> js/X.min.js
+    js_ok = True
+    for src in sorted(glob.glob(os.path.join(ROOT, 'js', '*.js'))):
+        if src.endswith('.min.js'):
+            continue
+        dest = src[:-3] + '.min.js'
+        out = minify_js(open(src, encoding='utf-8', newline='').read().replace('\r\n', '\n'))
+        if out is None:
+            if os.path.exists(dest):
+                # no Node/esbuild here: keep the committed .min.js and use it for hashing
+                pending[dest] = open(dest, encoding='utf-8', newline='').read()
+                js_ok = False
+                continue
+            print('cannot minify', os.path.relpath(src, ROOT), '(needs Node.js with npx)'); return 1
+        pending[dest] = out
+    if not js_ok:
+        print('warning: Node/esbuild not available; JS minification not verified' + ('' if check else ' (kept existing js/*.min.js)'))
     for path, content in pending.items():
         write_if_changed(path, content, check, stale, os.path.relpath(path, ROOT))
 

@@ -69,8 +69,8 @@ for p, rel in files:
 # Docs shell must keep analytics, canonical, clean URLs and cache-busted assets.
 d = read(os.path.join('docs', 'index.html'))
 for needle, why in [
-    ('/js/gtm.js', 'Google Tag Manager loader is missing'),
-    ('/js/analytics.js', 'Google Analytics config is missing'),
+    ('/js/gtm.min.js', 'Google Tag Manager loader is missing'),
+    ('/js/analytics.min.js', 'Google Analytics config is missing'),
     ('<link rel="canonical" href="https://sendandsign.com.au/docs"', 'canonical tag is missing or wrong'),
     ('href="/docs"', 'brand link must be the clean /docs URL'),
     ('/docs/styles.css?v=', 'styles.css needs a ?v= cache-busting version'),
