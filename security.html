@@ -18,7 +18,7 @@
   <link rel="icon" href="assets/favicon-48.png" type="image/png" sizes="48x48">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="stylesheet" href="css/styles.min.css?v=20261212">
+  <link rel="stylesheet" href="css/styles.min.css?v=20261213">
 <script src="/js/gtm.js"></script>
   <script type="application/ld+json">
 {
@@ -160,116 +160,88 @@
         <h2 id="flow-title" class="display-lg">What passes through the bridge, and when it's deleted.</h2>
         <p class="lead">Your team works entirely in SharePoint, but a document can't reach an outside signer without leaving your tenant. So while an envelope is out for signature, the signing bridge holds exactly what it needs to verify the signer and stamp the document, for no longer than it needs to.</p>
       </div>
-      <div class="data-table-wrap reveal">
-        <table class="data-table">
-          <thead><tr><th>What the bridge holds</th><th>Why</th><th>When it's deleted</th></tr></thead>
-          <tbody>
-            <tr><td>The document being signed</td><td>So the signer can read it and the bridge can stamp the signature and certificate onto it.</td><td>As soon as your SharePoint confirms it holds the signed copy, checked against its SHA-256 fingerprint. Declined, cancelled or expired envelopes: within the hour.</td></tr>
-            <tr><td>The signed copy</td><td>Gives signers a short download window in addition to their emailed copy.</td><td>7 days after SharePoint confirms the save-back.</td></tr>
-            <tr><td>Envelope record: signer names and emails, routing, fingerprints and audit events</td><td>Verifies each signer's one-time code, enforces signing order and builds the audit trail.</td><td>After 90 days. Your copy of the audit trail and fingerprints stays in SharePoint for as long as you keep it.</td></tr>
-          </tbody>
-        </table>
+      <div class="vp-scoreboard reveal" role="list" aria-label="Verification headline results">
+        <div class="vp-stat" role="listitem"><span class="vp-num">A<small>+</small></span><span class="vp-label">Marketing site headers (Observatory)</span></div>
+        <div class="vp-stat" role="listitem"><span class="vp-num">A<small>+</small></span><span class="vp-label">TLS grade on all 3 hosts (SSL Labs)</span></div>
+        <div class="vp-stat" role="listitem"><span class="vp-num">0</span><span class="vp-label">Open SAST findings and runtime advisories</span></div>
+        <div class="vp-stat" role="listitem"><span class="vp-num">0</span><span class="vp-label">High / Medium ZAP alerts</span></div>
+        <div class="vp-stat" role="listitem"><span class="vp-num">6<small>/6</small></span><span class="vp-label">Business-logic checks passed</span></div>
+        <div class="vp-stat" role="listitem"><span class="vp-num">283</span><span class="vp-label">CSA STAR controls answered</span></div>
       </div>
-      <div class="grid grid-3 mt-lg">
-        <div class="content-card reveal"><h3 class="title-md">Encrypted while stored, always</h3><p>Every document and signer detail on the bridge is encrypted with AES-256-GCM, bound to its envelope. The bridge refuses to start without encryption.</p></div>
-        <div class="content-card reveal"><h3 class="title-md">No way back into SharePoint</h3><p>For SharePoint users, the bridge holds no SharePoint or Microsoft Graph permissions. Signed copies are saved back by your own web part, as the signed-in user.</p></div>
-        <div class="content-card reveal"><h3 class="title-md">Want it inside your own cloud?</h3><p>Regulated teams can run the signing bridge in their own Azure subscription. <a href="/custom-implementation">See Custom Implementation.</a></p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" style="padding-top:0">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">Protections</p>
-        <h2 class="display-md">Layered protection, end to end.</h2>
-      </div>
-      <div class="grid grid-3">
-        <div class="content-card reveal"><h3 class="title-md">Documents and signer details encrypted</h3><p>Documents and signer details are encrypted with AES-256-GCM, each record bound to its envelope. The key is held on the same server, so this protects backups and disk copies, not a server someone fully controls. <a class="text-link" href="/signing-bridge#protection">Details</a>.</p></div>
-        <div class="content-card reveal"><h3 class="title-md">Links that can't be guessed or replayed</h3><p>256-bit single-use links are stored only as SHA-256 hashes — even in your SharePoint lists. After signing, declining or revoking, a link is permanently dead (<code>410 Gone</code>).</p></div>
-        <div class="content-card reveal"><h3 class="title-md">Lockout after wrong guesses</h3><p>Five wrong codes lock the challenge, with a 30-second resend cooldown. A forwarded link alone reveals neither the contract nor the other parties.</p></div>
-        <div class="content-card reveal"><h3 class="title-md">Extra security: access codes &amp; passkeys</h3><p>Add an access code shared outside email, so a compromised inbox isn't enough. Returning signers can verify with Face ID, Touch ID or Windows Hello. <a class="text-link" href="/signer-verification">How it works</a>.</p></div>
-        <div class="content-card reveal"><h3 class="title-md">Each organisation kept separate, no shared keys</h3><p>Every call from the web part carries the user's Microsoft Entra token. The bridge checks signature, audience, issuer, tenant and scope, and accepts only onboarded tenants. The web part uses no shared API keys.</p></div>
-        <div class="content-card reveal"><h3 class="title-md">If something fails, nothing is marked signed</h3><p>If stamping or saving fails, nothing is marked signed. The failure is recorded, surfaced on the dashboard, and retried — and the saved file must match its SHA-256 hash.</p></div>
-        <div class="content-card reveal"><h3 class="title-md">Secure connections and clean logs</h3><p>HTTPS with HSTS, no-referrer and anti-framing headers, a strict CORS allowlist, and logs that never contain signing links, codes or document contents.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section anchor-offset" id="permissions" style="padding-top:0" aria-labelledby="perm-title">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">For SharePoint administrators</p>
-        <h2 id="perm-title" class="display-lg">Four delegated permissions. Nothing more.</h2>
-        <p class="lead">Every permission runs as the signed-in user — Send and Sign can never see a site or mailbox that user can't already access.</p>
-      </div>
-      <div class="data-table-wrap reveal">
-        <table class="data-table">
-          <thead><tr><th>Permission</th><th>Why it's needed</th><th>What it can't do</th></tr></thead>
-          <tbody>
-            <tr><td>Microsoft Graph · <code>User.Read</code></td><td>Reads the sender's name, title and email for invitations and the audit trail.</td><td>Can't read other users' data or directory objects.</td></tr>
-            <tr><td>Microsoft Graph · <code>Mail.Send</code></td><td>Sends the sender's invitations and manual reminders from their own mailbox, so clients recognise them. Codes, automatic reminders, later signers' invitations and completion emails are sent by the <a class="text-link" href="/signing-bridge#processing">signing bridge</a> mail service.</td><td>Can't read any inbox or send without a user action.</td></tr>
-            <tr><td>Microsoft Graph · <code>Sites.Read.All</code></td><td>Read-only browsing of sites, libraries and folders the user can already see in SharePoint.</td><td>Can't write, overwrite or delete anything via Graph, or bypass SharePoint permissions.</td></tr>
-            <tr><td>esign-api · <code>Envelope.ReadWrite</code></td><td>Authenticates the web part to the signing bridge — no stored secrets or API keys.</td><td>Grants no SharePoint or Graph access; works only on your own tenant's envelopes.</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="grid grid-4 mt-lg">
-        <div class="feature-card card-sage reveal"><h3>$0 per API call</h3><p>Everything used is standard Microsoft 365 API, included in your licences. No metered APIs.</p></div>
-        <div class="feature-card card-ochre reveal"><h3>Can't crash SharePoint</h3><p>Pure client-side SPFx — no server-side code, no farm solutions, no changes to the host page.</p></div>
-        <div class="feature-card card-ochre reveal"><h3>Originals untouched</h3><p>Signed output is always a separate copy. Only PDFs, interactive HTML proposals and Word files (converted to PDF in an <a href="/features#word" style="color:inherit;text-decoration:underline">isolated converter</a>) are accepted.</p></div>
-        <div class="feature-card card-cream reveal"><h3>Zero-impact removal</h3><p>Remove the app and it stops instantly. Every file, list and audit archive stays in SharePoint.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section anchor-offset" id="package" style="padding-top:0">
-    <div class="container split" style="align-items:start">
-      <div class="reveal">
-        <p class="eyebrow">Package transparency</p>
-        <h2 class="display-md">Don't take our word for it. Unzip it.</h2>
-        <p class="lead mt-md">A <code>.sppkg</code> is a standard ZIP archive built with Microsoft's official SPFx toolchain. Rename it to <code>.zip</code> and inspect every file before you upload.</p>
-        <ul class="check-list mt-lg">
-          <li>App manifest declaring exactly the four permissions above</li>
-          <li>The web part registration and its compiled React bundle</li>
-          <li>Localised labels, icons and open-source licence notices</li>
-        </ul>
-      </div>
-      <div class="feature-card card-teal reveal">
-        <h3 class="title-lg" style="color:#fff">What's not inside</h3>
-        <ul class="check-list">
-          <li>No server-side executables, DLLs or farm solutions</li>
-          <li>No external runtime script downloads — compliant with SharePoint's 2026 Content Security Policy</li>
-          <li>No embedded secrets, API keys or passwords</li>
-          <li>No telemetry trackers or third-party analytics</li>
-        </ul>
-        <p class="mt-md">Our build pipeline runs strict Opengrep SAST, OSV-Scanner runtime dependency checks, Gitleaks secret scanning, npm licence checks and produces a CycloneDX software bill of materials.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section anchor-offset" id="verification" style="padding-top:0" aria-labelledby="verify-title">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">Independent &amp; automated verification</p>
-        <h2 id="verify-title" class="display-lg">Verified security posture.</h2>
-        <p class="lead">Every control below is live and independently verifiable today. Detailed audit artefacts (CycloneDX SBOM, SARIF summaries and architecture notes) are available to IT and procurement teams under NDA.</p>
-      </div>
-      <div class="data-table-wrap reveal">
-        <table class="data-table">
-          <thead><tr><th>Check</th><th>Scope</th><th>Tool / Standard</th><th>Verified status</th><th>Last verified</th></tr></thead>
-          <tbody>
-            <tr><td>Marketing site HTTP headers</td><td><code>sendandsign.com.au</code></td><td>MDN HTTP Observatory</td><td><strong>Grade A+ (130 / 100)</strong> — enforced CSP (no inline scripts, <code>frame-ancestors 'none'</code>), HSTS, <code>X-Frame-Options: DENY</code>, COOP, CORP</td><td>6 Dec 2026</td></tr>
-            <tr><td>Signing portal HTTP headers</td><td><code>sign.sendandsign.com.au</code></td><td>MDN HTTP Observatory</td><td><strong>Grade A+ (120 / 100)</strong> — HSTS <code>preload</code>, strict CSP, <code>X-Frame-Options: DENY</code>, <code>Referrer-Policy: no-referrer</code></td><td>6 Dec 2026</td></tr>
-            <tr><td>TLS / HTTPS transport</td><td><code>sendandsign.com.au</code>, <code>sign.</code>, <code>bridge.</code></td><td>Qualys SSL Labs</td><td><strong>Grade A+ across all 3 hosts</strong> — TLS 1.2 &amp; 1.3 only, hybrid post-quantum <code>X25519MLKEM768</code>, DNS CAA, Certificate Transparency, robust forward secrecy</td><td>6 Dec 2026</td></tr>
-            <tr><td>Email anti-spoofing &amp; routing</td><td><code>sendandsign.com.au</code></td><td>DNS (SPF <code>-all</code>, DKIM, DMARC) &amp; RPKI</td><td><strong>Passed</strong> — <code>DMARC p=quarantine; sp=reject; pct=100</code>, valid RPKI across DNS, web, VPS and mail routes</td><td>6 Dec 2026</td></tr>
-            <tr><td>Vulnerability disclosure</td><td><code>sendandsign.com.au</code> &amp; <code>sign.</code></td><td>RFC 9116 (<code>/.well-known/security.txt</code>)</td><td><strong>Published (HTTP 200)</strong> — monitored <code>security@sendandsign.com.au</code> contact</td><td>6 Dec 2026</td></tr>
-            <tr><td>SAST, runtime SCA, secrets &amp; SBOM</td><td>Monorepo (<code>ci-cd.yml</code>)</td><td>Opengrep (<code>strict</code>), OSV-Scanner (runtime), Gitleaks, <code>npm audit</code>, CycloneDX SBOM</td><td><strong>0 open SAST findings / 0 runtime advisories</strong> — enforced on every PR and weekly schedule</td><td>6 Dec 2026</td></tr>
-            <tr><td>Staging API DAST &amp; business logic</td><td>Signing Bridge API</td><td>OWASP ZAP (active) &amp; 6 logic tests</td><td><strong>Passed</strong> — 0 High/Medium ZAP alerts; 6 / 6 business-logic checks passed (cross-tenant isolation, JWT/OTP gating, HTML/GST &amp; DOCX sandbox)</td><td>6 Dec 2026</td></tr>
-            <tr><td>Linux server hardening</td><td>Production VPS (Ubuntu 24.04 LTS)</td><td>OpenSCAP CIS Level 1 &amp; Lynis</td><td><strong>Hardened baseline</strong> — key-only SSH, UFW firewall, <code>fail2ban</code>, <code>auditd</code>, automated OS security updates &amp; monthly Lynis drift checks</td><td>6 Dec 2026</td></tr>
-            <tr><td>Cloud security self-assessment</td><td>Send and Sign SaaS</td><td>CSA STAR Level 1 (CAIQ v4.1.0)</td><td><strong>Published (Self-Assessment)</strong> — 283 controls answered across all 17 CCM v4.1 domains &middot; <a href="https://cloudsecurityalliance.org/star/registry/send-and-sign" target="_blank" rel="noopener noreferrer">View CSA STAR Registry entry</a></td><td>7 Dec 2026</td></tr>
-          </tbody>
-        </table>
+      <div class="vp-grid">
+        <article class="vp-card reveal">
+          <div class="vp-head"><span class="vp-tag">Web headers</span><span class="vp-pass">Verified</span></div>
+          <h3>Marketing site HTTP headers</h3>
+          <div class="vp-grade"><strong>A+</strong><span>130 / 100</span></div>
+          <p>Enforced CSP (no inline scripts, <code>frame-ancestors 'none'</code>), HSTS, <code>X-Frame-Options: DENY</code>, COOP and CORP on <code>sendandsign.com.au</code>.</p>
+          <p class="vp-tool">MDN HTTP Observatory</p>
+          <div class="vp-foot"><span>Last verified</span><span>6 Dec 2026</span></div>
+        </article>
+        <article class="vp-card reveal">
+          <div class="vp-head"><span class="vp-tag">Web headers</span><span class="vp-pass">Verified</span></div>
+          <h3>Signing portal HTTP headers</h3>
+          <div class="vp-grade"><strong>A+</strong><span>120 / 100</span></div>
+          <p>HSTS <code>preload</code>, strict CSP, <code>X-Frame-Options: DENY</code> and <code>Referrer-Policy: no-referrer</code> on <code>sign.sendandsign.com.au</code>.</p>
+          <p class="vp-tool">MDN HTTP Observatory</p>
+          <div class="vp-foot"><span>Last verified</span><span>6 Dec 2026</span></div>
+        </article>
+        <article class="vp-card vp-teal reveal">
+          <div class="vp-head"><span class="vp-tag">Transport</span><span class="vp-pass">Verified</span></div>
+          <h3>TLS / HTTPS transport</h3>
+          <div class="vp-grade"><strong>A+</strong><span>all 3 hosts</span></div>
+          <p>TLS 1.2 &amp; 1.3 only, hybrid post-quantum <code>X25519MLKEM768</code>, DNS CAA, Certificate Transparency and robust forward secrecy.</p>
+          <p class="vp-tool">Qualys SSL Labs &middot; <code>sendandsign.com.au</code>, <code>sign.</code>, <code>bridge.</code></p>
+          <div class="vp-foot"><span>Last verified</span><span>6 Dec 2026</span></div>
+        </article>
+        <article class="vp-card vp-ochre reveal">
+          <div class="vp-head"><span class="vp-tag">Email</span><span class="vp-pass">Verified</span></div>
+          <h3>Email anti-spoofing &amp; routing</h3>
+          
+          <p><code>DMARC p=quarantine; sp=reject; pct=100</code> with SPF <code>-all</code> and DKIM. Valid RPKI across DNS, web, VPS and mail routes.</p><div class="chip-row"><span class="chip chip-ok">Passed</span></div>
+          <p class="vp-tool">SPF, DKIM, DMARC &amp; RPKI</p>
+          <div class="vp-foot"><span>Last verified</span><span>6 Dec 2026</span></div>
+        </article>
+        <article class="vp-card vp-ochre reveal">
+          <div class="vp-head"><span class="vp-tag">Disclosure</span><span class="vp-pass">Verified</span></div>
+          <h3>Vulnerability disclosure</h3>
+          
+          <p>Published at <code>/.well-known/security.txt</code> (HTTP 200) with a monitored <code>security@sendandsign.com.au</code> contact.</p><div class="chip-row"><span class="chip chip-ok">Published</span></div>
+          <p class="vp-tool">RFC 9116 &middot; <code>sendandsign.com.au</code> &amp; <code>sign.</code></p>
+          <div class="vp-foot"><span>Last verified</span><span>6 Dec 2026</span></div>
+        </article>
+        <article class="vp-card vp-terracotta reveal">
+          <div class="vp-head"><span class="vp-tag">Code</span><span class="vp-pass">Verified</span></div>
+          <h3>SAST, runtime SCA, secrets &amp; SBOM</h3>
+          <div class="vp-grade"><strong>0</strong><span>open findings</span></div>
+          <p>0 open SAST findings and 0 runtime advisories, enforced on every PR and a weekly schedule in <code>ci-cd.yml</code>.</p>
+          <p class="vp-tool">Opengrep (strict), OSV-Scanner, Gitleaks, <code>npm audit</code>, CycloneDX SBOM</p>
+          <div class="vp-foot"><span>Last verified</span><span>6 Dec 2026</span></div>
+        </article>
+        <article class="vp-card vp-terracotta reveal">
+          <div class="vp-head"><span class="vp-tag">API</span><span class="vp-pass">Verified</span></div>
+          <h3>Staging API DAST &amp; business logic</h3>
+          <div class="vp-grade"><strong>6/6</strong><span>logic checks</span></div>
+          <p>0 High/Medium ZAP alerts. Cross-tenant isolation, JWT/OTP gating and HTML/GST &amp; DOCX sandbox all passed.</p>
+          <p class="vp-tool">OWASP ZAP (active) &middot; Signing Bridge API</p>
+          <div class="vp-foot"><span>Last verified</span><span>6 Dec 2026</span></div>
+        </article>
+        <article class="vp-card vp-teal reveal">
+          <div class="vp-head"><span class="vp-tag">Infrastructure</span><span class="vp-pass">Verified</span></div>
+          <h3>Linux server hardening</h3>
+          
+          <p>Key-only SSH, UFW firewall, <code>fail2ban</code>, <code>auditd</code>, automated OS security updates and monthly Lynis drift checks.</p><div class="chip-row"><span class="chip chip-ok">Hardened baseline</span></div>
+          <p class="vp-tool">OpenSCAP CIS Level 1 &amp; Lynis &middot; Ubuntu 24.04 LTS</p>
+          <div class="vp-foot"><span>Last verified</span><span>6 Dec 2026</span></div>
+        </article>
+        <article class="vp-card vp-wide reveal">
+          <div class="vp-grade"><strong>283</strong></div>
+          <div class="vp-wide-body">
+            <div class="vp-head"><span class="vp-tag" style="color:var(--ochre)">Cloud security self-assessment</span><span class="vp-pass">Published</span></div>
+            <h3>CSA STAR Level 1 (CAIQ v4.1.0)</h3>
+            <p>283 controls answered across all 17 CCM v4.1 domains for the Send and Sign SaaS. <a href="https://cloudsecurityalliance.org/star/registry/send-and-sign" target="_blank" rel="noopener noreferrer">View CSA STAR Registry entry &#8599;</a></p>
+            <div class="vp-foot"><span>Last verified</span><span>7 Dec 2026</span></div>
+          </div>
+        </article>
       </div>
       <p class="mt-md" style="font-size:.95rem;color:var(--muted)">Public trust links: <a href="https://cloudsecurityalliance.org/star/registry/send-and-sign" target="_blank" rel="noopener noreferrer">CSA STAR Registry (Level 1 Self-Assessment)</a>, <a href="https://sendandsign.com.au/.well-known/security.txt">sendandsign.com.au/.well-known/security.txt</a> and <a href="https://sign.sendandsign.com.au/.well-known/security.txt">sign.sendandsign.com.au/.well-known/security.txt</a>. Hosted on Hostinger infrastructure (vendor ISO/IEC 27001 details available on request).</p>
       <div class="btn-row mt-lg">
