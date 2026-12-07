@@ -1,0 +1,33 @@
+# Send and Sign
+
+> Send and Sign is an electronic signature app for Australian organisations that runs inside Microsoft 365. Staff send documents for signature from SharePoint, Microsoft Teams and the SharePoint Mobile App, the invitation comes from their own Outlook mailbox, and the signed copy is filed back in SharePoint next to the original. It costs one flat monthly price per organisation in AUD, with no per-user or per-envelope fees on paid plans.
+
+Key facts:
+
+- Clients sign in any browser on any device, with no Microsoft login or guest account.
+- Pricing (AUD, plus GST): Free plan ($0, 20 PDF envelopes a month, one signer per envelope); Tier 1 $30 a month (no monthly envelope cap, interactive HTML proposals); Tier 2 $60 a month (multi-party routing up to 20 signers); Tier 3 $240 a month (the optional Transform with Claude add-on, 100 transforms a month). Billed annually: $300, $600 or $2,400 a year. Unlimited users and no monthly envelope cap on paid plans, subject to a fair-use limit of 200 envelopes an hour per organisation.
+- 14-day free Tier 2 trial, no payment card needed.
+- Built for the Electronic Transactions Act 1999 (Cth): tamper-evident certificate and audit trail, signer two-factor codes and passkeys.
+- Installs in 3–5 minutes with four delegated Microsoft 365 permissions.
+- Australia only. To book a demo, use the form at https://sendandsign.com.au/contact.
+
+## Product
+
+{{section:Product}}
+
+## Solutions
+
+{{section:Solutions}}
+
+## Trust and compliance
+
+{{section:Trust and compliance}}
+
+## Blog
+
+{{section:Blog}}
+
+## Optional
+
+{{section:Optional}}
+- [Blog feed](https://sendandsign.com.au/blog/feed.xml)

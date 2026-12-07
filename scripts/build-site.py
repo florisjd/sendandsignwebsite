@@ -18,6 +18,7 @@ What it does, for every root page, blog page and docs/index.html:
 Add --check to only report what is out of date (scripts/check-site.py runs this).
 """
 import glob, hashlib, importlib.util, os, re, shutil, subprocess, sys
+sys.dont_write_bytecode = True  # keep scripts/__pycache__ out of the repo
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 PARTIAL = os.path.join(ROOT, 'scripts', 'footer.html')
@@ -97,21 +98,13 @@ def apply_stylesheets(html, page_rel, nl):
     return out[:first] + block + out[first:]
 
 
-# Early connections to Google's analytics hosts (the tag loads right after the page is parsed).
-PRECONNECT = ('<link rel="preconnect" href="https://www.googletagmanager.com">',
-              '<link rel="preconnect" href="https://www.google-analytics.com">')
-
-
 def head_tweaks(html, nl):
-    """Make the analytics loaders non-blocking and add preconnect hints (idempotent)."""
+    """Make the analytics loaders non-blocking and point scripts at their minified builds (idempotent).
+    (The preconnect hints and all meta tags come from the page registry, scripts/pages.py.)"""
     # defer: the loaders only queue events / inject an async script, so running after parse is safe
     html = re.sub(r'<script src="(/js/(?:gtm|analytics)\.(?:min\.)?js[^"]*)"></script>', r'<script src="\1" defer></script>', html)
     # pages load the minified build of each local script (js/X.js is the source)
     html = re.sub(r'(<script\b[^>]*?\bsrc="/?js/[\w-]+)\.js(["?])', r'\1.min.js\2', html)
-    if 'rel="preconnect"' not in html:
-        m = re.search(r'([ \t]*)<link rel="stylesheet"', html)
-        if m:
-            html = html[:m.start()] + ''.join(f'{m.group(1)}{x}{nl}' for x in PRECONNECT) + html[m.start():]
     return html
 
 
@@ -263,11 +256,31 @@ def write_if_changed(path, new, check, stale, label):
         open(path, 'w', encoding='utf-8', newline='').write(new)
 
 
+def read_raw(rel):
+    return open(os.path.join(ROOT, rel), encoding='utf-8', newline='').read()
+
+
 def main():
     check = '--check' in sys.argv
     read = lambda p: open(p, encoding='utf-8', newline='').read().strip().replace('\r\n', '\n')
     want_footer, want_header = read(PARTIAL), read(HEADER_PARTIAL)
     stale, pending = [], {}
+
+    # page registry (scripts/pages.json): every page must be registered; it drives each page's <head>
+    # meta block, sitemap.xml and the page lists in llms.txt
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import pages as registry
+    reg = registry.load(ROOT)
+    bad = registry.problems(ROOT, reg)
+    if bad:
+        print('\n'.join(bad))
+        return 1
+    entry_for = {e['file']: e for e in registry.generated_pages(reg)}
+    for out_name, build in (('sitemap.xml', lambda nl: registry.sitemap(ROOT, reg, nl)),
+                            ('llms.txt', lambda nl: registry.llms(read_raw('scripts/llms.template.txt'), reg, nl))):
+        target = os.path.join(ROOT, out_name)
+        cur = open(target, encoding='utf-8', newline='').read() if os.path.exists(target) else ''
+        pending[target] = build('\r\n' if '\r\n' in cur else '\n')
 
     # generated files (always LF): docs/footer.css and the minified site CSS
     pending[DOCS_CSS] = build_docs_css()
@@ -333,6 +346,7 @@ def main():
             css_link = re.search(r'[ 	]*<link rel="stylesheet" href="/docs/styles\.css[^"]*" />', new)
             new = new[:css_link.end()] + nl + '  <link rel="stylesheet" href="/docs/footer.css" />' + new[css_link.end():]
         if p != DOCS_INDEX:
+            new = registry.apply_head(new, entry_for[rel], reg, nl)
             new = apply_stylesheets(new, rel, nl)
         new = head_tweaks(new, nl)
         new = version_assets(new, p, pending)

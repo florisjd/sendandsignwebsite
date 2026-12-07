@@ -1,0 +1,556 @@
+{
+  "site": "https://sendandsign.com.au",
+  "pages": [
+    {
+      "file": "index.html",
+      "path": "/",
+      "title": "E-Signatures Inside Microsoft 365, Flat Price | Send and Sign",
+      "description": "Send for signature from SharePoint, Teams and your own Outlook mailbox. One flat AUD price per organisation, unlimited users, no per-envelope fees.",
+      "image": "https://sendandsign.com.au/assets/hero/home-v2-1920.jpg",
+      "headExtra": [
+        "<link rel=\"preload\" as=\"image\" type=\"image/webp\" imagesrcset=\"assets/hero/home-v2-960.webp 960w, assets/hero/home-v2-1440.webp 1440w, assets/hero/home-v2-1920.webp 1920w\" imagesizes=\"100vw\" fetchpriority=\"high\">"
+      ],
+      "lastmod": "2026-12-03",
+      "priority": "1.0",
+      "llms": {
+        "section": "Product",
+        "label": "Home",
+        "summary": "overview of sending for signature from SharePoint, Teams and Outlook",
+        "n": 1
+      }
+    },
+    {
+      "file": "features.html",
+      "path": "/features",
+      "title": "E-Signature Features for SharePoint & Teams | Send and Sign",
+      "description": "Send from SharePoint and Teams in two steps, route up to 20 signers, add 2FA and passkeys and track it all on one dashboard. One flat price per organisation.",
+      "image": "https://sendandsign.com.au/assets/hero/features-1920.jpg",
+      "lastmod": "2026-11-30",
+      "priority": "0.9",
+      "llms": {
+        "section": "Product",
+        "label": "Features",
+        "summary": "two-step sending, routing up to 20 signers, 2FA, passkeys and the tracking dashboard",
+        "n": 2
+      }
+    },
+    {
+      "file": "pricing.html",
+      "path": "/pricing",
+      "title": "SharePoint E-Signature Pricing in AUD | Send and Sign",
+      "description": "Free plan, then $30, $60 or $240 + GST a month, flat per organisation. Unlimited users, no per-envelope fees on paid plans. 14-day free trial.",
+      "image": "https://sendandsign.com.au/assets/hero/pricing-1920.jpg",
+      "lastmod": "2026-11-30",
+      "priority": "0.9",
+      "llms": {
+        "section": "Product",
+        "label": "Pricing",
+        "summary": "plans, envelope limits, trial and annual pricing",
+        "n": 3
+      }
+    },
+    {
+      "file": "install.html",
+      "path": "/install",
+      "title": "Install Guide: SharePoint E-Signature Setup | Send and Sign",
+      "description": "Install Send and Sign in 3–5 minutes: connect Microsoft 365, upload the package, approve four delegated permissions, add the web part and run a test.",
+      "image": "https://sendandsign.com.au/assets/hero/install-1920.jpg",
+      "lastmod": "2026-11-30",
+      "priority": "0.8",
+      "llms": {
+        "section": "Product",
+        "label": "Install",
+        "summary": "connect Microsoft 365, upload the package, approve permissions, add the web part",
+        "n": 5
+      }
+    },
+    {
+      "file": "docs/index.html",
+      "path": "/docs",
+      "sitemapOnly": true,
+      "lastmodFrom": "docs",
+      "lastmod": "",
+      "priority": "0.9"
+    },
+    {
+      "file": "solutions.html",
+      "path": "/solutions",
+      "title": "E-Signature Solutions by Team & Industry | Send and Sign",
+      "description": "How Australian HR, sales, accounting, real estate, construction and NDIS teams sign from SharePoint. Flat pricing, no seat fees.",
+      "image": "https://sendandsign.com.au/assets/hero/solutions-1920.jpg",
+      "lastmod": "2026-11-30",
+      "priority": "0.8",
+      "llms": {
+        "section": "Solutions",
+        "label": "All solutions",
+        "summary": "",
+        "n": 12
+      }
+    },
+    {
+      "file": "electronic-signatures-for-sales.html",
+      "path": "/electronic-signatures-for-sales",
+      "title": "E-Signatures for Sales Quotes & Proposals | Send and Sign",
+      "description": "Send quotes, proposals and service agreements from SharePoint and get them signed the same day. Interactive proposals with options and GST. Flat pricing.",
+      "image": "https://sendandsign.com.au/assets/hero/sales-v2-1920.jpg",
+      "lastmod": "2026-11-30",
+      "priority": "0.8",
+      "llms": {
+        "section": "Solutions",
+        "label": "Sales",
+        "summary": "quotes, proposals and service agreements",
+        "n": 14
+      }
+    },
+    {
+      "file": "electronic-signatures-for-accountants.html",
+      "path": "/electronic-signatures-for-accountants",
+      "title": "E-Signatures for Accountants & Tax Agents | Send and Sign",
+      "description": "Send APES 305 engagement letters, ATO client declarations and representation letters from SharePoint. Australian e-signatures and flat pricing for tax time.",
+      "image": "https://sendandsign.com.au/assets/hero/accountants-v2-1920.jpg",
+      "lastmod": "2026-11-30",
+      "priority": "0.8",
+      "llms": {
+        "section": "Solutions",
+        "label": "Accountants",
+        "summary": "engagement letters and ATO client declarations",
+        "n": 15
+      }
+    },
+    {
+      "file": "electronic-signatures-for-real-estate.html",
+      "path": "/electronic-signatures-for-real-estate",
+      "title": "E-Signatures for Real Estate Agents | Send and Sign",
+      "description": "Send agency agreements, tenancy agreements, renewals and condition reports from SharePoint. Flat pricing per organisation, unlimited users.",
+      "image": "https://sendandsign.com.au/assets/hero/real-estate-v2-1920.jpg",
+      "lastmod": "2026-11-30",
+      "priority": "0.8",
+      "llms": {
+        "section": "Solutions",
+        "label": "Real estate",
+        "summary": "agency and tenancy agreements, condition reports",
+        "n": 16
+      }
+    },
+    {
+      "file": "electronic-signatures-for-construction.html",
+      "path": "/electronic-signatures-for-construction",
+      "title": "E-Signatures for Builders, Trades & Architects | Send and Sign",
+      "description": "Client-architect agreements, quotes, subcontracts, signed variations and SWMS sign-on, from SharePoint or on site. Australian e-signatures with flat pricing.",
+      "image": "https://sendandsign.com.au/assets/hero/construction-v2-1920.jpg",
+      "lastmod": "2026-11-30",
+      "priority": "0.8",
+      "llms": {
+        "section": "Solutions",
+        "label": "Construction",
+        "summary": "subcontracts, variations and SWMS sign-on",
+        "n": 17
+      }
+    },
+    {
+      "file": "electronic-signatures-for-ndis-providers.html",
+      "path": "/electronic-signatures-for-ndis-providers",
+      "title": "E-Signatures for NDIS Service Agreements | Send and Sign",
+      "description": "Send NDIS service agreements, schedules of supports and consent forms from SharePoint. Participants, nominees and guardians sign on any device. Flat pricing.",
+      "image": "https://sendandsign.com.au/assets/hero/ndis-v2-1920.jpg",
+      "lastmod": "2026-11-30",
+      "priority": "0.8",
+      "llms": {
+        "section": "Solutions",
+        "label": "NDIS providers",
+        "summary": "service agreements and consent forms",
+        "n": 18
+      }
+    },
+    {
+      "file": "electronic-signatures-for-hr.html",
+      "path": "/electronic-signatures-for-hr",
+      "title": "E-Signatures for HR & Employment Contracts | Send and Sign",
+      "description": "Send offer letters, employment contracts and policy acknowledgements from SharePoint. Australian e-signatures, signed copies on the employee file, flat pricing.",
+      "image": "https://sendandsign.com.au/assets/hero/hr-v2-1920.jpg",
+      "lastmod": "2026-11-30",
+      "priority": "0.8",
+      "llms": {
+        "section": "Solutions",
+        "label": "HR",
+        "summary": "offer letters, employment contracts, policy acknowledgements",
+        "n": 13
+      }
+    },
+    {
+      "file": "compare.html",
+      "path": "/compare",
+      "title": "Compare SharePoint E-Signature Tools | Send and Sign",
+      "description": "Compare Send and Sign with Microsoft 365 eSignature, FuseSign, Annature and DocuSign: cost, signer login, setup and Australian compliance.",
+      "robots": "index, follow",
+      "ogTitle": "Send and Sign vs. Microsoft 365 eSignature, FuseSign, Annature & DocuSign",
+      "image": "https://sendandsign.com.au/assets/hero/compare-v2-1920.jpg",
+      "twitterTitle": "Compare SharePoint E-Signature Tools | Send and Sign",
+      "lastmod": "2026-11-30",
+      "priority": "0.8",
+      "llms": {
+        "section": "Product",
+        "label": "Compare",
+        "summary": "Send and Sign against Microsoft 365 eSignature, FuseSign, Annature and DocuSign for SharePoint",
+        "n": 4
+      }
+    },
+    {
+      "file": "security.html",
+      "path": "/security",
+      "title": "E-Signature Security & Architecture | Send and Sign",
+      "description": "Encrypted, time-limited signing bridge, four delegated permissions, an inspectable .sppkg and zero SharePoint access for external signers.",
+      "image": "https://sendandsign.com.au/assets/hero/security-v2-1920.jpg",
+      "lastmod": "2026-11-30",
+      "priority": "0.8",
+      "llms": {
+        "section": "Trust and compliance",
+        "label": "Security",
+        "summary": "encrypted signing bridge, delegated permissions, no SharePoint access for signers",
+        "n": 19
+      }
+    },
+    {
+      "file": "compliance.html",
+      "path": "/compliance",
+      "title": "E-Signature Compliance in Australia (ETA 1999) | Send and Sign",
+      "description": "How Send and Sign meets the Electronic Transactions Act 1999 (Cth) s 9, s 10 and s 12: identity, consent, evidence, retention and what is excluded.",
+      "image": "https://sendandsign.com.au/assets/hero/compliance-v3-1920.jpg",
+      "lastmod": "2026-11-30",
+      "priority": "0.8",
+      "llms": {
+        "section": "Trust and compliance",
+        "label": "Compliance",
+        "summary": "how Send and Sign meets ETA 1999 s 9, s 10 and s 12",
+        "n": 20
+      }
+    },
+    {
+      "file": "onthego.html",
+      "path": "/onthego",
+      "title": "Send Documents for Signature from Your Phone | Send and Sign",
+      "description": "Left the office and forgot to send the quote? Send documents for signature from the SharePoint app on iOS and Android with Send and Sign.",
+      "image": "https://sendandsign.com.au/assets/hero/onthego-v2-1920.jpg",
+      "lastmod": "2026-11-30",
+      "priority": "0.7",
+      "llms": {
+        "section": "Product",
+        "label": "On the go",
+        "summary": "sending documents for signature from a phone",
+        "n": 8
+      }
+    },
+    {
+      "file": "blog/index.html",
+      "path": "/blog/",
+      "title": "Blog: Microsoft 365 & E-Signature Guides | Send and Sign",
+      "description": "Practical guides for Australian Microsoft 365 teams: SharePoint e-signatures, ETA 1999 compliance, licensing, automation and getting more from Microsoft 365.",
+      "image": "https://sendandsign.com.au/assets/blog/microsoft-365-features-businesses-miss-1920.jpg",
+      "imageWidth": "1920",
+      "imageHeight": "1080",
+      "imageAlt": "A delighted clay-animated woman holds up a document icon from an open timber wardrobe full of app icons that still have blank price tags attached.",
+      "lastmod": "2026-12-05",
+      "priority": "0.8"
+    },
+    {
+      "file": "blog/how-to-choose-e-signature-software.html",
+      "path": "/blog/how-to-choose-e-signature-software",
+      "title": "How to Choose E-Signature Software | Send and Sign",
+      "description": "How to choose e-signature software: six takeaways on completion, data errors, billing terms and phishing that matter more than the per-seat price.",
+      "author": "Send and Sign Team",
+      "ogType": "article",
+      "ogTitle": "How to Choose E-Signature Software: 6 Counter-Intuitive Business Takeaways",
+      "image": "https://sendandsign.com.au/assets/blog/how-to-choose-e-signature-software-1920.jpg",
+      "imageWidth": "1920",
+      "imageHeight": "1080",
+      "imageAlt": "A clay-animated businesswoman at a timber desk weighs a stack of coins against a signed contract and handshake on a balance scale.",
+      "published": "2026-12-05T09:00:00+08:00",
+      "modified": "2026-12-05T09:00:00+08:00",
+      "section": "Guides",
+      "tags": [
+        "E-signature software",
+        "Pricing",
+        "Phishing",
+        "Electronic signatures",
+        "Workflow"
+      ],
+      "lastmod": "2026-12-05",
+      "priority": "0.8",
+      "sitemapImage": true
+    },
+    {
+      "file": "blog/microsoft-365-for-ndis-providers.html",
+      "path": "/blog/microsoft-365-for-ndis-providers",
+      "title": "Microsoft 365 for NDIS Providers: 5 Truths | Send and Sign",
+      "description": "Microsoft 365 for NDIS providers: what privacy law, licence tiers, incident deadlines, Copilot and flat-rate e-signing mean for your budget and audits.",
+      "author": "Send and Sign Team",
+      "ogType": "article",
+      "ogTitle": "Microsoft 365 for NDIS Providers: 5 Counter-Intuitive Truths",
+      "image": "https://sendandsign.com.au/assets/blog/microsoft-365-for-ndis-providers-1920.jpg",
+      "imageWidth": "1920",
+      "imageHeight": "1080",
+      "imageAlt": "A clay-animated support coordinator and a young man in a wheelchair review an agreement on a tablet at a timber table, with a green tick floating above it.",
+      "published": "2026-12-01T09:00:00+08:00",
+      "modified": "2026-12-01T09:00:00+08:00",
+      "section": "Microsoft 365",
+      "tags": [
+        "NDIS",
+        "Microsoft 365",
+        "Privacy Act 1988",
+        "SharePoint",
+        "Power Automate",
+        "Electronic signatures"
+      ],
+      "lastmod": "2026-12-01",
+      "priority": "0.8",
+      "sitemapImage": true,
+      "llms": {
+        "section": "Blog",
+        "label": "Microsoft 365 for NDIS providers",
+        "summary": "five things NDIS providers miss about Microsoft 365",
+        "n": 23
+      }
+    },
+    {
+      "file": "blog/microsoft-365-features-businesses-miss.html",
+      "path": "/blog/microsoft-365-features-businesses-miss",
+      "title": "6 Microsoft 365 Features Most Businesses Miss | Send and Sign",
+      "description": "Most businesses use under 30% of Microsoft 365 features. Six practical takeaways on licensing, Power Automate, Teams files, Lists and built-in tools.",
+      "author": "Send and Sign Team",
+      "ogType": "article",
+      "ogTitle": "The Digital Wardrobe Dilemma: 6 Powerful Microsoft 365 Takeaways Most Businesses Miss",
+      "image": "https://sendandsign.com.au/assets/blog/microsoft-365-features-businesses-miss-1920.jpg",
+      "imageWidth": "1920",
+      "imageHeight": "1080",
+      "imageAlt": "A delighted clay-animated woman holds up a document icon from an open timber wardrobe full of app icons that still have blank price tags attached.",
+      "published": "2026-11-27T09:00:00+08:00",
+      "modified": "2026-11-27T09:00:00+08:00",
+      "section": "Microsoft 365",
+      "tags": [
+        "Microsoft 365 licensing",
+        "Power Automate",
+        "SharePoint",
+        "Microsoft Teams",
+        "Microsoft Lists",
+        "Viva Insights",
+        "Microsoft Stream"
+      ],
+      "lastmod": "2026-11-27",
+      "priority": "0.8",
+      "sitemapImage": true,
+      "llms": {
+        "section": "Blog",
+        "label": "Microsoft 365 features businesses miss",
+        "summary": "",
+        "n": 26
+      }
+    },
+    {
+      "file": "blog/sharepoint-esignature-costs-truths.html",
+      "path": "/blog/sharepoint-esignature-costs-truths",
+      "title": "SharePoint eSignature: 5 Truths on Cost | Send and Sign",
+      "description": "What SharePoint eSignature costs, where per-seat plans cap you, where signed contracts are stored and what Australian law expects. Five practical truths.",
+      "author": "Send and Sign Team",
+      "ogType": "article",
+      "ogTitle": "5 Counter-Intuitive Truths About eSignatures, Hidden Software Costs, and SharePoint Workflows",
+      "image": "https://sendandsign.com.au/assets/blog/sharepoint-esignature-costs-truths-1920.jpg",
+      "imageWidth": "1920",
+      "imageHeight": "1080",
+      "imageAlt": "A pleasantly surprised clay-animated man lifts a glowing gold pen from his desk drawer, beside a laptop and a contract with a red seal.",
+      "published": "2026-11-27T09:00:00+08:00",
+      "modified": "2026-11-27T09:00:00+08:00",
+      "section": "Microsoft 365",
+      "tags": [
+        "Electronic signatures",
+        "SharePoint",
+        "eSignature pricing",
+        "Data residency",
+        "ETA 1999",
+        "Power Automate"
+      ],
+      "lastmod": "2026-11-27",
+      "priority": "0.8",
+      "sitemapImage": true,
+      "llms": {
+        "section": "Blog",
+        "label": "SharePoint eSignature costs: five truths",
+        "summary": "",
+        "n": 25
+      }
+    },
+    {
+      "file": "blog/electronic-signature-laws-australia.html",
+      "path": "/blog/electronic-signature-laws-australia",
+      "title": "Electronic Signatures in Australia: ETA Guide | Send and Sign",
+      "description": "Are electronic signatures legal in Australia? A plain-English guide to ETA 1999 s 10: identification, reliability, consent, deeds and audit trails.",
+      "author": "Send and Sign Team",
+      "ogType": "article",
+      "ogTitle": "Electronic Signatures in Australia: What the Electronic Transactions Act 1999 Actually Requires",
+      "image": "https://sendandsign.com.au/assets/blog/eta-1999-1920.jpg",
+      "imageWidth": "1920",
+      "imageHeight": "1070",
+      "imageAlt": "A clay-animated Australian user reviews an electronically signed document on a tablet in front of a laptop running Send and Sign in SharePoint, beside a clay koala figurine.",
+      "published": "2026-11-24T09:00:00+08:00",
+      "modified": "2026-11-24T09:00:00+08:00",
+      "section": "Australian Compliance",
+      "tags": [
+        "Electronic signatures",
+        "ETA 1999",
+        "Australian law",
+        "Audit trails",
+        "Deeds",
+        "SharePoint"
+      ],
+      "lastmod": "2026-11-24",
+      "priority": "0.8",
+      "sitemapImage": true,
+      "llms": {
+        "section": "Blog",
+        "label": "Are electronic signatures legal in Australia?",
+        "summary": "",
+        "n": 24
+      }
+    },
+    {
+      "file": "transform-with-claude.html",
+      "path": "/transform-with-claude",
+      "title": "Transform with Claude: Optional AI Add-On | Send and Sign",
+      "description": "Optional Tier 3 AI add-on. See what is sent to Anthropic in the United States, what never is, how long it is kept and your choices.",
+      "image": "https://sendandsign.com.au/assets/hero/claude-1920.jpg",
+      "lastmod": "2026-11-30",
+      "priority": "0.7",
+      "llms": {
+        "section": "Product",
+        "label": "Transform with Claude",
+        "summary": "optional Tier 3 AI add-on that turns PDFs into interactive proposals, and what data it sends",
+        "n": 9
+      }
+    },
+    {
+      "file": "branding-and-settings.html",
+      "path": "/branding-and-settings",
+      "title": "Branded E-Signatures for SharePoint | Send and Sign",
+      "description": "Your logo, colours and welcome on every signature request: branded emails, signing page and certificates, a sender contact card and brand profiles. Every plan.",
+      "image": "https://sendandsign.com.au/assets/hero/branding-1920.jpg",
+      "lastmod": "2026-11-29",
+      "priority": "0.7",
+      "llms": {
+        "section": "Product",
+        "label": "Branding and settings",
+        "summary": "logo, colours, branded emails and certificates",
+        "n": 7
+      }
+    },
+    {
+      "file": "signer-verification.html",
+      "path": "/signer-verification",
+      "title": "E-Signature 2FA & Passkeys for Signers | Send and Sign",
+      "description": "Add an access code sent outside email, plus Face ID, Touch ID or Windows Hello passkeys, on top of the emailed signing code. Included on every plan.",
+      "image": "https://sendandsign.com.au/assets/hero/twofactor-1920.jpg",
+      "lastmod": "2026-11-28",
+      "priority": "0.8",
+      "llms": {
+        "section": "Product",
+        "label": "Signer verification",
+        "summary": "access codes and Face ID, Touch ID or Windows Hello passkeys",
+        "n": 6
+      }
+    },
+    {
+      "file": "dpa.html",
+      "path": "/dpa",
+      "title": "Data Processing Agreement & Sub-Processors | Send and Sign",
+      "description": "Our data processing summary: retention schedule, security measures, sub-processor register, breach notice and offboarding for Australian organisations.",
+      "image": "https://sendandsign.com.au/assets/hero/security-v2-1920.jpg",
+      "lastmod": "2026-11-30",
+      "priority": "0.7",
+      "llms": {
+        "section": "Trust and compliance",
+        "label": "Data processing summary",
+        "summary": "retention, security measures and sub-processors",
+        "n": 22
+      }
+    },
+    {
+      "file": "signing-bridge.html",
+      "path": "/signing-bridge",
+      "title": "Signing Bridge Data Handling & Retention | Send and Sign",
+      "description": "What the Send and Sign signing bridge receives, how it's encrypted, how long each item is kept, where it's processed and which providers are involved.",
+      "image": "https://sendandsign.com.au/assets/hero/bridge-1920.jpg",
+      "lastmod": "2026-11-30",
+      "priority": "0.7",
+      "llms": {
+        "section": "Trust and compliance",
+        "label": "Signing bridge",
+        "summary": "what is processed, where, and how long it is kept",
+        "n": 21
+      }
+    },
+    {
+      "file": "custom-implementation.html",
+      "path": "/custom-implementation",
+      "title": "Custom Implementation: Azure in Australia | Send and Sign",
+      "description": "A private signing bridge in your own Azure subscription in Australia, on your own domain, with your keys and retention rules. Deployed and handed over by us.",
+      "image": "https://sendandsign.com.au/assets/hero/custom-1920.jpg",
+      "lastmod": "2026-11-30",
+      "priority": "0.7",
+      "llms": {
+        "section": "Product",
+        "label": "Custom Implementation",
+        "summary": "a private signing bridge in your own Azure subscription in Australia",
+        "n": 10
+      }
+    },
+    {
+      "file": "contact.html",
+      "path": "/contact",
+      "title": "Book a Demo of SharePoint E-Signing | Send and Sign",
+      "description": "Book a 20-minute demo: send a real document from SharePoint, sign it on a phone with no login, and see the signed copy filed back in the same folder.",
+      "image": "https://sendandsign.com.au/assets/hero/home-v2-1920.jpg",
+      "lastmod": "2026-11-30",
+      "priority": "0.7",
+      "llms": {
+        "section": "Product",
+        "label": "Book a demo",
+        "summary": "20-minute demo or 14-day pilot request",
+        "n": 11
+      }
+    },
+    {
+      "file": "privacy.html",
+      "path": "/privacy",
+      "title": "Privacy Policy | Send and Sign",
+      "description": "How Send and Sign collects, uses, stores and deletes personal information across our website, signing service and signing bridge.",
+      "image": "https://sendandsign.com.au/assets/hero/home-v2-1920.jpg",
+      "lastmod": "2026-11-30",
+      "priority": "0.3",
+      "llms": {
+        "section": "Optional",
+        "label": "Privacy policy",
+        "summary": "",
+        "n": 27
+      }
+    },
+    {
+      "file": "terms.html",
+      "path": "/terms",
+      "title": "Terms of Service | Send and Sign",
+      "description": "The terms that govern your organisation's use of Send and Sign: SharePoint e-signatures, the signing portal, plans and payment, data, liability and integrations.",
+      "image": "https://sendandsign.com.au/assets/hero/home-v2-1920.jpg",
+      "lastmod": "2026-11-30",
+      "priority": "0.3",
+      "llms": {
+        "section": "Optional",
+        "label": "Terms",
+        "summary": "",
+        "n": 28
+      }
+    }
+  ],
+  "defaults": {
+    "robots": "index, follow, max-image-preview:large",
+    "themeColor": "#fffaf0",
+    "locale": "en_AU",
+    "siteName": "Send and Sign"
+  }
+}
