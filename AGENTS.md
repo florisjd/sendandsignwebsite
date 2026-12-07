@@ -34,7 +34,6 @@ CSS and JS are cached for a year. When you change a CSS or JS file, change the `
 
 ## Editing tips
 - Files use a mix of CRLF and LF line endings. Preserve them (in Python open files with `newline=''`).
-- `docs/video-prompts.md` is intentionally never committed.
 - Privacy and terms pages must have no placeholders left (the checker enforces this).
 - Server rules live in `.htaccess`: clean URLs (no `.html`), `/docs` served without a trailing slash, old domain 301 to the new one. Test redirects with `curl -I` after deploy.
 
