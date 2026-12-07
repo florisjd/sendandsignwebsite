@@ -2486,3 +2486,27 @@ mark.todo { background: #ffe58a; color: #5a3d00; padding: 0 4px; border-radius: 
   .sw-ms { grid-column: 3; grid-row: 2; }
 }
 @media (prefers-reduced-motion: reduce) { .sw-overall[data-state="up"]::before { animation: none; } }
+
+/* ---- security: Essential Eight table, one colour per strategy row ---- */
+.e8-table .data-table { counter-reset: e8; }
+.e8-table .data-table th { background: var(--teal); color: #fff; }
+.e8-table .data-table tbody tr { counter-increment: e8; --c: #1f6f6a; --c-soft: #e3f1ef; --c-line: #b9dbd7; --c-ink: #fff; }
+.e8-table .data-table tbody tr:nth-child(2) { --c: #2f5fb3; --c-soft: #e6edf9; --c-line: #c3d3ef; }
+.e8-table .data-table tbody tr:nth-child(3) { --c: #b5502a; --c-soft: #fbe8de; --c-line: #f1c7b1; }
+.e8-table .data-table tbody tr:nth-child(4) { --c: #8cc63f; --c-soft: #eef7e1; --c-line: #cfe6ac; --c-ink: #1a3a3a; }
+.e8-table .data-table tbody tr:nth-child(5) { --c: #b8336d; --c-soft: #fbe4ee; --c-line: #f0bfd4; }
+.e8-table .data-table tbody tr:nth-child(6) { --c: #f2b632; --c-soft: #fdf3d9; --c-line: #f2d88e; --c-ink: #1a3a3a; }
+.e8-table .data-table tbody tr:nth-child(7) { --c: #6b4fb3; --c-soft: #ece7f8; --c-line: #d3c8ee; }
+.e8-table .data-table tbody tr:nth-child(8) { --c: #3f6b4c; --c-soft: #e4efe7; --c-line: #bfd6c6; }
+.e8-table .data-table td { border-bottom-color: var(--c-line); }
+.e8-table .data-table td:first-child { background: var(--c-soft); box-shadow: inset 5px 0 0 var(--c); padding-left: 24px; }
+.e8-table .data-table td:first-child::before {
+  content: counter(e8); display: inline-grid; place-items: center; width: 26px; height: 26px; margin-right: 10px;
+  border-radius: 50%; background: var(--c); color: var(--c-ink); font-size: 13px; font-weight: 700;
+}
+.e8-table .data-table td:last-child { background: var(--c-soft); color: var(--ink); font-weight: 600; font-size: 14px; }
+.e8-table .data-table code { background: rgba(255,255,255,.7); }
+@media (hover: hover) {
+  .e8-table .data-table tbody tr:hover td { background: var(--c-soft); }
+  .e8-table .data-table tbody tr:hover td:nth-child(2) { background: color-mix(in srgb, var(--c-soft) 55%, #fff); }
+}
