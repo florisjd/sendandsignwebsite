@@ -8,7 +8,7 @@ Fragment format (docs/verticals/<slug>.frag.html), sections separated by marker 
   @@MAIN         everything inside <main id="main">...</main>
 
 Usage: python docs/tools/build-vertical.py <slug> [<slug> ...]
-Then run apply-solutions-nav.py to set the current-page state in the nav.
+Then run python scripts/build-site.py to set the nav, footer and asset versions.
 """
 import pathlib
 import re
