@@ -2419,3 +2419,22 @@ mark.todo { background: #ffe58a; color: #5a3d00; padding: 0 4px; border-radius: 
   .vp-card.vp-wide { grid-column: auto; flex-direction: column; align-items: flex-start; gap: 10px; }
 }
 @media (prefers-reduced-motion: reduce) { .vp-card, .vp-stat::after { transition: none; } }
+
+/* ---- security: trust strip under hero (bright green icons) ---- */
+.trust-strip { padding: 28px 0 0; }
+.trust-strip .footer-trust {
+  margin-top: 0; padding: 16px 18px; border: 1px solid var(--hairline); border-radius: 18px;
+  background: #fff; box-shadow: var(--shadow-lift);
+}
+.trust-strip .trust-badge { padding: 10px 16px 10px 10px; }
+.trust-strip .trust-badge-icon,
+.trust-strip .trust-badge-aplus {
+  width: 44px; height: 44px; border-radius: 12px;
+  background: #22e06b; color: #06301a;
+  box-shadow: 0 0 0 4px rgba(34, 224, 107, .22);
+}
+.trust-strip .trust-badge-aplus { font-size: 16px; font-weight: 800; }
+.trust-strip .trust-badge-icon svg { width: 24px; height: 24px; }
+.trust-strip .trust-badge-text strong { font-size: 15px; }
+.trust-strip .trust-badge-text span { font-size: 13px; }
+.trust-strip .trust-badge:hover { border-color: #22e06b; }
