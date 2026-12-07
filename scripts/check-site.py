@@ -4,7 +4,7 @@
 Fails (exit 1) if any rule in AGENTS.md has been broken, for example by a tool that
 regenerated docs/ from an old template. Usage:  python scripts/check-site.py
 """
-import glob, os, re, sys
+import os, re, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 SKIP_DIRS = {'.git', '.claude', 'node_modules'}
@@ -108,13 +108,14 @@ if not re.search(r'sendandsign\\.online.*\n\s*RewriteRule \^\(\.\*\)\$ https://s
 if 'RewriteRule ^docs$ docs/index.html' not in ht:
     fail(os.path.join(ROOT, '.htaccess'), 'the /docs (no trailing slash) rule is missing')
 
-# One universal footer: every page's <footer> must match scripts/footer.html
-# (edit that file, then run: python scripts/build-footer.py).
-_want = read(os.path.join('scripts', 'footer.html')).strip().replace('\r\n', '\n')
-for _p in sorted(glob.glob(os.path.join(ROOT, '*.html')) + glob.glob(os.path.join(ROOT, 'blog', '*.html'))):
-    _m = re.search(r'<footer\b.*?</footer>', open(_p, encoding='utf-8', newline='').read(), re.S)
-    if _m and _m.group(0).replace('\r\n', '\n') != _want:
-        fail(_p, 'footer differs from scripts/footer.html (run: python scripts/build-footer.py)')
+# One universal footer: every page (docs app included) must match scripts/footer.html and
+# docs/footer.css must be current. Fix with: python scripts/build-footer.py
+import subprocess
+_r = subprocess.run([sys.executable, os.path.join(ROOT, 'scripts', 'build-footer.py'), '--check'],
+                    capture_output=True, text=True)
+if _r.returncode != 0:
+    fail(os.path.join(ROOT, 'scripts', 'footer.html'),
+         'footer out of sync (' + _r.stdout.strip() + ') - run: python scripts/build-footer.py')
 
 if problems:
     print('SITE CHECK FAILED:\n')

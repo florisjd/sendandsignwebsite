@@ -28,7 +28,7 @@ First time in a fresh clone, enable the hook: `git config core.hooksPath .githoo
 - Plan matrix must keep the row "Reminders, link expiry & DD/MM/YYYY Australian time zones: Included" on every plan.
 
 ## Universal footer
-Every page uses the same footer. The single source is `scripts/footer.html`. To change the footer, edit that file, then run `python scripts/build-footer.py` to stamp it into all pages (it keeps each file's line endings). Never edit a `<footer>` directly in a page: `scripts/check-site.py` fails if any page differs from `scripts/footer.html`. If a footer change adds CSS, rebuild the CSS and bump `?v=` as usual. The docs app (`docs/`) has no `<footer>` element and is not covered.
+Every page uses the same footer, including the docs app. The single source for the markup is `scripts/footer.html`; the look comes from the footer rules in `css/styles.css`. To change either, edit it, then run `python scripts/build-footer.py`. It stamps the footer into all root pages, blog pages and `docs/index.html` (keeping each file's line endings), and regenerates `docs/footer.css` (the docs app has its own stylesheet; never edit `docs/footer.css` by hand, and its `?v=` in `docs/index.html` is set by the script). Never edit a `<footer>` directly in a page: `scripts/check-site.py` fails if anything is out of sync. If a footer change touches `css/styles.css`, also run `python docs/tools/minify-css.py` and bump `?v=` as usual. To add a new footer selector to the docs build, add it to `FOOTER_SELECTORS` in `scripts/build-footer.py`.
 
 ## Caching
 CSS and JS are cached for a year. When you change a CSS or JS file, change the `?v=` number where pages reference it.
