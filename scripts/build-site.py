@@ -157,7 +157,7 @@ def version_assets(html, page_path, pending):
         ref = m.group(2)
         if re.match(r'(https?:)?//', ref):
             return m.group(0)
-        path = os.path.join(ROOT, ref.lstrip('/')) if ref.startswith('/') else os.path.normpath(os.path.join(os.path.dirname(page_path), ref))
+        path = os.path.normpath(os.path.join(ROOT, ref.lstrip('/')) if ref.startswith('/') else os.path.join(os.path.dirname(page_path), ref))
         if path in pending:
             v = hashlib.md5(pending[path].replace('\r\n', '\n').encode('utf-8')).hexdigest()[:8]
         elif os.path.exists(path):
@@ -259,6 +259,7 @@ def write_if_changed(path, new, check, stale, label):
         return
     stale.append(label)
     if not check:
+        os.makedirs(os.path.dirname(path), exist_ok=True)
         open(path, 'w', encoding='utf-8', newline='').write(new)
 
 
@@ -292,6 +293,16 @@ def main():
         pending[dest] = out
     if not js_ok:
         print('warning: Node/esbuild not available; JS minification not verified' + ('' if check else ' (kept existing js/*.min.js)'))
+    # docs app data: split docs/docs-data.js into an index + one JSON file per page (loaded on demand)
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import docs_split
+    split = docs_split.split(ROOT)
+    for rel, text in split.items():
+        pending[os.path.normpath(os.path.join(ROOT, *rel.split('/')))] = text
+    for rel in docs_split.orphans(ROOT, split):
+        stale.append(rel + ' (orphan)')
+        if not check:
+            os.remove(os.path.join(ROOT, *rel.split('/')))
     for path, content in pending.items():
         write_if_changed(path, content, check, stale, os.path.relpath(path, ROOT))
 

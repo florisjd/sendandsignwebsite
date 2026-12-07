@@ -15,6 +15,31 @@
   var searchResults = document.getElementById('search-results');
   var mobileBtn = document.getElementById('mobile-menu-btn');
 
+  // Page bodies (html, markdown, headings) live in /docs/content/<file>.json and load on demand;
+  // data.pages only carries metadata. Files are versioned (?v=) so they can be cached for a year.
+  function loadContent(page) {
+    if (page._c) return Promise.resolve(page._c);
+    if (page._p) return page._p;
+    page._p = fetch('/docs/content/' + page.file + '?v=' + page.v)
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (c) { page._c = c; return c; })
+      .catch(function (err) { page._p = null; throw err; });
+    return page._p;
+  }
+
+  var searchData = null;
+  var searchPromise = null;
+  function loadSearch() {
+    if (searchData) return Promise.resolve(searchData);
+    if (!searchPromise) {
+      searchPromise = fetch('/docs/content/' + data.searchFile + '?v=' + data.searchV)
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function (d) { searchData = d; return d; })
+        .catch(function (err) { searchPromise = null; throw err; });
+    }
+    return searchPromise;
+  }
+
   var useHistory = window.location.protocol === 'http:' || window.location.protocol === 'https:';
   var currentSlug = '/docs';
   var activeRole = 'all';
@@ -91,6 +116,23 @@
     updateHeadMeta(page);
     renderSidebar();
 
+    if (page._c) {
+      paintPage(page, anchorId);
+      return;
+    }
+    articleEl.innerHTML = '<p class="search-hit-sub" role="status">Loading…</p>';
+    tocEl.innerHTML = '';
+    feedbackEl.innerHTML = '';
+    loadContent(page).then(function () {
+      if (currentSlug === page.slug) paintPage(page, anchorId);
+    }).catch(function () {
+      if (currentSlug !== page.slug) return;
+      articleEl.innerHTML = '<p>This page could not be loaded. Check your connection and <a href="' + makeHref(page.slug) + '" data-doc-slug="' + escapeHtml(page.slug) + '">try again</a>.</p>';
+    });
+  }
+
+  function paintPage(page, anchorId) {
+    var c = page._c;
     var roleChips = page.slug === '/docs'
       ? '<div class="role-filter-bar" role="group" aria-label="Filter navigation by role">' +
           ['all', 'admin', 'sender', 'signer', 'security'].map(function (r) {
@@ -113,10 +155,10 @@
         (page.printable ? '<button type="button" class="util-btn" id="print-btn">Print IT Sheet</button>' : '') +
       '</div>';
 
-    articleEl.innerHTML = roleChips + page.html;
+    articleEl.innerHTML = roleChips + c.html;
 
-    if (page.headings && page.headings.length > 0) {
-      tocEl.innerHTML = page.headings.map(function (h) {
+    if (c.headings && c.headings.length > 0) {
+      tocEl.innerHTML = c.headings.map(function (h) {
         var cls = h.level === 3 ? 'toc-l3' : '';
         return '<li class="' + cls + '"><a href="' + makeHref(page.slug, h.id) + '" data-doc-slug="' + escapeHtml(page.slug) + '" data-anchor="' + escapeHtml(h.id) + '">' + escapeHtml(h.text) + '</a></li>';
       }).join('');
@@ -145,7 +187,7 @@
     var copyMd = document.getElementById('copy-md-btn');
     if (copyMd) {
       copyMd.addEventListener('click', function () {
-        copyText(page.markdown, copyMd, 'Copied');
+        copyText(page._c.markdown, copyMd, 'Copied');
       });
     }
     var printBtn = document.getElementById('print-btn');
@@ -193,8 +235,15 @@
   }
 
   function runSearch(q) {
+    if (!searchData) {
+      searchResults.innerHTML = '<div class="search-hit"><div class="search-hit-sub">Loading search…</div></div>';
+      loadSearch().then(function () { runSearch(searchInput.value); }).catch(function () {
+        searchResults.innerHTML = '<div class="search-hit"><div class="search-hit-sub">Search could not be loaded. Check your connection and try again.</div></div>';
+      });
+      return;
+    }
     var needle = (q || '').trim().toLowerCase();
-    var hits = data.searchIndex.filter(function (item) {
+    var hits = searchData.filter(function (item) {
       if (!needle) return true;
       return (
         item.title.toLowerCase().indexOf(needle) !== -1 ||
@@ -249,6 +298,15 @@
       navigateTo(split[0], split[1] || '', true);
     }
   });
+
+  // Warm the cache when someone is about to open a page
+  function prefetch(e) {
+    var link = e.target.closest ? e.target.closest('a[data-doc-slug]') : null;
+    var page = link && pageBySlug[link.getAttribute('data-doc-slug')];
+    if (page) loadContent(page).catch(function () {});
+  }
+  document.addEventListener('mouseover', prefetch);
+  document.addEventListener('touchstart', prefetch, { passive: true });
 
   document.getElementById('search-trigger').addEventListener('click', openSearch);
   searchBackdrop.addEventListener('click', function (e) { if (e.target === searchBackdrop) closeSearch(); });

@@ -74,7 +74,7 @@ for needle, why in [
     ('<link rel="canonical" href="https://sendandsign.com.au/docs"', 'canonical tag is missing or wrong'),
     ('href="/docs"', 'brand link must be the clean /docs URL'),
     ('/docs/styles.css?v=', 'styles.css needs a ?v= cache-busting version'),
-    ('/docs/docs-data.js?v=', 'docs-data.js needs a ?v= cache-busting version'),
+    ('/docs/docs-index.js?v=', 'docs-index.js needs a ?v= cache-busting version'),
     ('/docs/docs-app.js?v=', 'docs-app.js needs a ?v= cache-busting version'),
 ]:
     if needle not in d:
