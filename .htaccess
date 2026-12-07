@@ -74,6 +74,7 @@ AddType image/webp .webp
 AddType video/mp4 .mp4
 AddType text/vtt .vtt
 AddType application/json .json
+AddType application/manifest+json .webmanifest
 AddCharset utf-8 .txt .json .md
 
 <IfModule mod_headers.c>

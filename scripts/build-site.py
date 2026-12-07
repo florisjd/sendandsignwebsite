@@ -97,6 +97,22 @@ def apply_stylesheets(html, page_rel, nl):
     return out[:first] + block + out[first:]
 
 
+# Early connections to Google's analytics hosts (the tag loads right after the page is parsed).
+PRECONNECT = ('<link rel="preconnect" href="https://www.googletagmanager.com">',
+              '<link rel="preconnect" href="https://www.google-analytics.com">')
+
+
+def head_tweaks(html, nl):
+    """Make the analytics loaders non-blocking and add preconnect hints (idempotent)."""
+    # defer: the loaders only queue events / inject an async script, so running after parse is safe
+    html = re.sub(r'<script src="(/js/(?:gtm|analytics)\.js[^"]*)"></script>', r'<script src="\1" defer></script>', html)
+    if 'rel="preconnect"' not in html:
+        m = re.search(r'([ \t]*)<link rel="stylesheet"', html)
+        if m:
+            html = html[:m.start()] + ''.join(f'{m.group(1)}{x}{nl}' for x in PRECONNECT) + html[m.start():]
+    return html
+
+
 def load_minify():
     sys.dont_write_bytecode = True  # do not leave __pycache__ in docs/tools
     spec = importlib.util.spec_from_file_location('minify_css', os.path.join(ROOT, 'docs', 'tools', 'minify-css.py'))
@@ -269,6 +285,7 @@ def main():
             new = new[:css_link.end()] + nl + '  <link rel="stylesheet" href="/docs/footer.css" />' + new[css_link.end():]
         if p != DOCS_INDEX:
             new = apply_stylesheets(new, rel, nl)
+        new = head_tweaks(new, nl)
         new = version_assets(new, p, pending)
         write_if_changed(p, new, check, stale, rel)
 
