@@ -18,7 +18,7 @@
   <link rel="icon" href="assets/favicon-48.png" type="image/png" sizes="48x48">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="stylesheet" href="css/styles.min.css?v=20261215">
+  <link rel="stylesheet" href="css/styles.min.css?v=20261216">
 <script src="/js/gtm.js"></script>
   <script type="application/ld+json">
 {
@@ -265,6 +265,51 @@
           <li>No telemetry trackers or third-party analytics</li>
         </ul>
         <p class="mt-md">Our build pipeline runs strict Opengrep SAST, OSV-Scanner runtime dependency checks, Gitleaks secret scanning, npm licence checks and produces a CycloneDX software bill of materials.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section anchor-offset" id="status" style="padding-top:0" aria-labelledby="status-title">
+    <div class="container">
+      <div class="status-widget reveal" id="status-widget">
+        <div class="sw-head">
+          <div>
+            <p class="eyebrow">Live system status</p>
+            <h2 id="status-title" class="display-md">Is Send and Sign up right now?</h2>
+          </div>
+          <span class="sw-overall" data-overall data-state="checking" role="status" aria-live="polite">Checking&hellip;</span>
+        </div>
+        <div class="sw-body">
+          <div>
+            <h3 class="sw-sub">Checked live from your browser</h3>
+            <ul class="sw-rows">
+            <li class="sw-row" data-check data-url="https://sign.sendandsign.com.au/health" data-state="checking">
+              <span class="sw-dot" aria-hidden="true"></span>
+              <span class="sw-name"><strong>Signing portal</strong><code>sign.sendandsign.com.au</code></span>
+              <span class="sw-state" data-label>Checking&hellip;</span>
+              <span class="sw-ms" data-ms></span>
+            </li>
+            <li class="sw-row" data-check data-url="https://bridge.sendandsign.com.au/health" data-state="checking">
+              <span class="sw-dot" aria-hidden="true"></span>
+              <span class="sw-name"><strong>Signing bridge API</strong><code>bridge.sendandsign.com.au</code></span>
+              <span class="sw-state" data-label>Checking&hellip;</span>
+              <span class="sw-ms" data-ms></span>
+            </li>
+            </ul>
+            <p class="sw-fine">Last checked <strong data-checked>&hellip;</strong> &middot; refreshes every minute. If your network blocks the check, we show &ldquo;Unable to check&rdquo; rather than a false green tick.</p>
+            <noscript><p class="sw-fine">Turn on JavaScript to see live status.</p></noscript>
+          </div>
+          <div>
+            <h3 class="sw-sub">Where it runs</h3>
+            <dl class="sw-facts">
+              <div><dt>Server location</dt><dd>Jakarta, Indonesia</dd></div>
+              <div><dt>Hosting</dt><dd>Hostinger KVM VPS &middot; Ubuntu 24.04 LTS</dd></div>
+              <div><dt>Encryption</dt><dd>AES-256-GCM at rest &middot; TLS 1.2 &amp; 1.3 in transit</dd></div>
+              <div><dt>Your documents</dt><dd>Temporary encrypted copy, deleted on a fixed schedule</dd></div>
+              <div><dt>Australian hosting</dt><dd>Available with <a href="/custom-implementation">Custom Implementation</a></dd></div>
+            </dl>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -559,5 +604,6 @@
 </footer>
 
 <script src="js/main.js?v=20261211" defer></script>
+<script src="js/security-status.js?v=20261216" defer></script>
 </body>
 </html>
