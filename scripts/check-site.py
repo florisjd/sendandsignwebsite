@@ -109,13 +109,13 @@ if 'RewriteRule ^docs$ docs/index.html' not in ht:
     fail(os.path.join(ROOT, '.htaccess'), 'the /docs (no trailing slash) rule is missing')
 
 # One universal footer: every page (docs app included) must match scripts/footer.html and
-# docs/footer.css must be current. Fix with: python scripts/build-footer.py
+# docs/footer.css must be current. Fix with: python scripts/build-site.py
 import subprocess
-_r = subprocess.run([sys.executable, os.path.join(ROOT, 'scripts', 'build-footer.py'), '--check'],
+_r = subprocess.run([sys.executable, os.path.join(ROOT, 'scripts', 'build-site.py'), '--check'],
                     capture_output=True, text=True)
 if _r.returncode != 0:
     fail(os.path.join(ROOT, 'scripts', 'footer.html'),
-         'footer out of sync (' + _r.stdout.strip() + ') - run: python scripts/build-footer.py')
+         'footer out of sync (' + _r.stdout.strip() + ') - run: python scripts/build-site.py')
 
 if problems:
     print('SITE CHECK FAILED:\n')

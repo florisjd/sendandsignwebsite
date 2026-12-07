@@ -16,3 +16,5 @@ desktop.ini
 # Dependencies & logs
 node_modules/
 *.log
+
+__pycache__/
