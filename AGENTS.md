@@ -27,6 +27,9 @@ First time in a fresh clone, enable the hook: `git config core.hooksPath .githoo
 - If you regenerate `docs-data.js`, `search-index.json`, `llms.txt` or `llms-full.txt`, run the checker afterwards and compare with `git diff` before committing. Content generators must output the new domain and "Send and Sign".
 - Plan matrix must keep the row "Reminders, link expiry & DD/MM/YYYY Australian time zones: Included" on every plan.
 
+## Universal footer
+Every page uses the same footer. The single source is `scripts/footer.html`. To change the footer, edit that file, then run `python scripts/build-footer.py` to stamp it into all pages (it keeps each file's line endings). Never edit a `<footer>` directly in a page: `scripts/check-site.py` fails if any page differs from `scripts/footer.html`. If a footer change adds CSS, rebuild the CSS and bump `?v=` as usual. The docs app (`docs/`) has no `<footer>` element and is not covered.
+
 ## Caching
 CSS and JS are cached for a year. When you change a CSS or JS file, change the `?v=` number where pages reference it.
 - Pages use `css/styles.min.css` and `css/blog.min.css`: edit the source CSS, then run `python docs/tools/minify-css.py`.
