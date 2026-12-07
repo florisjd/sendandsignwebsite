@@ -10,6 +10,8 @@ This repo is the static marketing site and documentation for Send and Sign (http
 ## Before every commit
 Run `python scripts/check-site.py`. The git hook in `.githooks/` runs it automatically. If it fails, fix the problem. Do not commit with `--no-verify`.
 
+Besides the rules below, the checker fails on: any local link, image, script or stylesheet that does not exist (clean URLs, `#anchors` and srcsets included); an `<img>` without `alt` (use `alt=""` for decorative images); a page without exactly one `<h1>`; a page title outside 20-65 characters or a description outside 70-165 (set in `scripts/pages.json`); duplicate titles or descriptions; a sitemap `lastmod` that is not `YYYY-MM-DD` or is in the future; a `NAV_STATE` entry for a page that does not exist; and any page missing from `scripts/pages.json`.
+
 First time in a fresh clone, enable the hook: `git config core.hooksPath .githooks`
 
 ## Non-negotiable facts

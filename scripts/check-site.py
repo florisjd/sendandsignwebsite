@@ -108,6 +108,107 @@ if not re.search(r'sendandsign\\.online.*\n\s*RewriteRule \^\(\.\*\)\$ https://s
 if 'RewriteRule ^docs$ docs/index.html' not in ht:
     fail(os.path.join(ROOT, '.htaccess'), 'the /docs (no trailing slash) rule is missing')
 
+# ---------------------------------------------------------------------------------------------
+# Content checks: links, images, titles, headings, registry. These keep edits by any tool honest.
+# ---------------------------------------------------------------------------------------------
+import datetime, glob, html as _html, json
+
+PAGES = [p.replace(os.sep, '/') for pat in ('*.html', 'blog/*.html') for p in sorted(glob.glob(os.path.join(ROOT, pat)))]
+PAGES = [os.path.relpath(p, ROOT).replace(os.sep, '/') for p in PAGES] + ['docs/index.html']
+PAGE_SRC = {p: open(os.path.join(ROOT, p), encoding='utf-8', newline='').read() for p in PAGES}
+_ids = {}
+
+
+def ids_of(rel):
+    if rel not in _ids:
+        s = PAGE_SRC.get(rel)
+        if s is None:
+            s = open(os.path.join(ROOT, rel), encoding='utf-8', errors='ignore').read()
+        _ids[rel] = set(re.findall(r'\sid="([^"]+)"', s))
+    return _ids[rel]
+
+
+def page_for_url(path):
+    """Map a clean URL path (as .htaccess serves it) to a file on disk, or None."""
+    path = path.split('?')[0].split('#')[0]
+    if path in ('', '/'):
+        return 'index.html'
+    p = path.lstrip('/')
+    if p == 'docs' or p.startswith('docs/'):
+        # the docs app (SPA) answers every /docs/... route; real files there are checked as files
+        return p if os.path.isfile(os.path.join(ROOT, p)) else 'docs/index.html'
+    if p.endswith('/') and os.path.isfile(os.path.join(ROOT, p, 'index.html')):
+        return p + 'index.html'
+    if os.path.isfile(os.path.join(ROOT, p)):
+        return p
+    if os.path.isfile(os.path.join(ROOT, p + '.html')):
+        return p + '.html'
+    return None
+
+
+ATTR_RE = re.compile(r'\b(href|src|srcset|poster|imagesrcset)="([^"]*)"')
+LDJSON_RE = re.compile(r'<script\b[^>]*type="application/ld\+json"[^>]*>.*?</script>', re.S)
+for rel, s in PAGE_SRC.items():
+    path = os.path.join(ROOT, rel)
+    for m in ATTR_RE.finditer(LDJSON_RE.sub('', s)):
+        attr, val = m.group(1), _html.unescape(m.group(2))
+        vals = [x.strip().split(' ')[0] for x in val.split(',')] if 'srcset' in attr else [val]
+        for v in vals:
+            if not v or re.match(r'(https?:)?//|mailto:|tel:|javascript:|data:|\{', v):
+                continue
+            if v.startswith('#'):
+                if v != '#' and not rel.startswith('docs/') and v[1:] not in ids_of(rel):
+                    fail(path, f'link {v} points at an id that is not on the page')
+                continue
+            base, _, frag = v.partition('#')
+            base = base.split('?')[0]
+            if base.startswith('/'):
+                target = page_for_url(base)
+            else:
+                t = os.path.normpath(os.path.join(os.path.dirname(rel), base)).replace(os.sep, '/')
+                target = t if os.path.exists(os.path.join(ROOT, t)) else None
+            if target is None or not os.path.exists(os.path.join(ROOT, target)):
+                fail(path, f'{attr}="{v}" does not exist (broken link or missing file)')
+            elif frag and target.endswith('.html') and not target.startswith('docs/') and frag not in ids_of(target):
+                fail(path, f'link {v} points at an id that is not on {target}')
+
+# Every <img> needs an alt attribute (use alt="" for purely decorative images); one <h1> per page.
+for rel, s in PAGE_SRC.items():
+    for m in re.finditer(r'<img\b[^>]*>', s):
+        if not re.search(r'\salt=', m.group(0)):
+            fail(os.path.join(ROOT, rel), f'<img> without alt attribute: {m.group(0)[:80]}')
+    n_h1 = len(re.findall(r'<h1\b', s))
+    if rel != 'docs/index.html' and n_h1 != 1:
+        fail(os.path.join(ROOT, rel), f'needs exactly one <h1> (found {n_h1})')
+
+# Page registry sanity: title/description lengths, duplicates, lastmod, nav state.
+_reg = json.load(open(os.path.join(ROOT, 'scripts', 'pages.json'), encoding='utf-8'))
+_seen_t, _seen_d = {}, {}
+_today = datetime.date.today().isoformat()
+for e in _reg['pages']:
+    where = os.path.join(ROOT, 'scripts', 'pages.json')
+    if e.get('lastmod') and not re.match(r'\d{4}-\d{2}-\d{2}$', e['lastmod']):
+        fail(where, f"{e['path']}: lastmod \"{e['lastmod']}\" must be YYYY-MM-DD")
+    elif e.get('lastmod') and e['lastmod'] > _today:
+        fail(where, f"{e['path']}: lastmod {e['lastmod']} is in the future")
+    if e.get('sitemapOnly'):
+        continue
+    t, d = e['title'], e['description']
+    if not 20 <= len(t) <= 65:
+        fail(where, f"{e['path']}: title is {len(t)} characters (keep it 20-65 so it is not cut off in search results)")
+    if not 70 <= len(d) <= 165:
+        fail(where, f"{e['path']}: description is {len(d)} characters (keep it 70-165)")
+    if t in _seen_t:
+        fail(where, f"{e['path']}: same title as {_seen_t[t]}")
+    if d in _seen_d:
+        fail(where, f"{e['path']}: same description as {_seen_d[d]}")
+    _seen_t[t], _seen_d[d] = e['path'], e['path']
+_build = open(os.path.join(ROOT, 'scripts', 'build-site.py'), encoding='utf-8').read()
+_nav = re.search(r'NAV_STATE\s*=\s*\{(.*?)\n\}', _build, re.S)
+for k in re.findall(r"'([\w./-]+\.html)'\s*:", _nav.group(1)) if _nav else []:
+    if k not in PAGES:
+        fail(os.path.join(ROOT, 'scripts', 'build-site.py'), f'NAV_STATE lists {k}, which is not a page')
+
 # One universal footer: every page (docs app included) must match scripts/footer.html and
 # docs/footer.css must be current. Fix with: python scripts/build-site.py
 import subprocess
