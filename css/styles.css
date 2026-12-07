@@ -2438,3 +2438,10 @@ mark.todo { background: #ffe58a; color: #5a3d00; padding: 0 4px; border-radius: 
 .trust-strip .trust-badge-text strong { font-size: 15px; }
 .trust-strip .trust-badge-text span { font-size: 13px; }
 .trust-strip .trust-badge:hover { border-color: #22e06b; }
+
+/* ---- step numbers inside coloured feature cards (e.g. security 5-minute IT verification) ---- */
+.feature-card .step-num { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-weight: 600; font-size: 16px; background: var(--teal); color: #fff; transition: scale var(--dur) var(--ease); }
+.feature-card.card-teal .step-num { background: #fff; color: var(--teal); }
+.feature-card.reveal .step-num { scale: .6; }
+.feature-card.reveal.in .step-num { scale: 1; transition-delay: .2s; }
+.feature-card .step-num + h3 { margin-top: 4px; }
