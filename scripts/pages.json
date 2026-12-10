@@ -10,7 +10,7 @@
       "headExtra": [
         "<link rel=\"preload\" as=\"image\" type=\"image/webp\" imagesrcset=\"assets/hero/home-v2-960.webp 960w, assets/hero/home-v2-1440.webp 1440w, assets/hero/home-v2-1920.webp 1920w\" imagesizes=\"100vw\" fetchpriority=\"high\">"
       ],
-      "lastmod": "2026-12-03",
+      "lastmod": "2026-12-11",
       "priority": "1.0",
       "llms": {
         "section": "Product",
@@ -186,7 +186,7 @@
       "ogTitle": "Send and Sign vs. Microsoft 365 eSignature, FuseSign, Annature & DocuSign",
       "image": "https://sendandsign.com.au/assets/hero/compare-v2-1920.jpg",
       "twitterTitle": "Compare SharePoint E-Signature Tools | Send and Sign",
-      "lastmod": "2026-11-30",
+      "lastmod": "2026-12-11",
       "priority": "0.8",
       "llms": {
         "section": "Product",
@@ -201,7 +201,7 @@
       "title": "E-Signature Security & Architecture | Send and Sign",
       "description": "Encrypted, time-limited signing bridge, four delegated permissions, an inspectable .sppkg and zero SharePoint access for external signers.",
       "image": "https://sendandsign.com.au/assets/hero/security-v2-1920.jpg",
-      "lastmod": "2026-11-30",
+      "lastmod": "2026-12-11",
       "priority": "0.8",
       "llms": {
         "section": "Trust and compliance",
