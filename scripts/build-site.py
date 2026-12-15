@@ -50,8 +50,8 @@ EXTRA_RULES = '.footer-grid > * { min-width: 0; }'
 # page file -> hrefs that get aria-current="page"; a page not listed here has no current link.
 _VERTICALS = ['electronic-signatures-for-' + v for v in ('hr', 'sales', 'accountants', 'real-estate', 'construction', 'ndis-providers')]
 NAV_STATE = {
-    'features.html': ['/features'], 'branding-and-settings.html': ['/features'], 'onthego.html': ['/features'],
-    'compare.html': ['/compare'], 'compliance.html': ['/compliance'], 'install.html': ['/install'],
+    'features.html': ['/features'], 'branding-and-settings.html': ['/features'], 'onthego.html': ['/onthego'],
+    'compliance.html': ['/compliance'], 'install.html': ['/install'],
     'pricing.html': ['/pricing'], 'security.html': ['/security'], 'signer-verification.html': ['/security'],
 }
 NAV_STATE.update({v + '.html': ['/' + v] for v in _VERTICALS})
