@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" role="img" aria-labelledby="t2-title t2-desc">
   <title id="t2-title">Signing Bridge Data Minimisation and Automatic Deletion Schedule</title>
-  <desc id="t2-desc">Timeline showing automatic purge intervals on the Signing Bridge: 0h immediate deletion of originals after verified SharePoint save-back, 30m session and Studio preview caches, 1h purge for declined or expired files, 7 days for signed copies, 14 days for encrypted backups, 90 days for metadata, and up to 12 months safety net for unsaved signed copies, while SharePoint holds permanent records.</desc>
+  <desc id="t2-desc">Timeline showing automatic purge intervals on the Signing Bridge: 0h immediate deletion of originals after verified SharePoint save-back, 30m session and Studio preview caches, 1h purge for declined or expired files, 7 days for signed copies, 14 days for encrypted backups on the server (about 38 days for the Azure copy), 90 days for metadata, and up to 12 months safety net for unsaved signed copies, while SharePoint holds permanent records.</desc>
   <defs>
     <style>
       .bg { fill: #FFFAF0; }
@@ -52,8 +52,8 @@
   <rect x="28" y="186" width="290" height="114" rx="14" class="card"/>
   <text x="44" y="212" class="clock-teal">14 Days</text>
   <text x="44" y="234" class="title">Encrypted SQLite Backups</text>
-  <text x="44" y="254" class="body">AES-256-GCM snapshots stored separately</text>
-  <text x="44" y="272" class="body">from decryption key and auto-rotated.</text>
+  <text x="44" y="254" class="body">On the server. A second encrypted copy in</text>
+  <text x="44" y="272" class="body">Azure (Melbourne) lasts about 38 days.</text>
 
   <rect x="334" y="186" width="292" height="114" rx="14" class="card-ochre"/>
   <text x="350" y="212" class="clock">90 Days</text>

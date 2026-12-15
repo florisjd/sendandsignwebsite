@@ -438,13 +438,13 @@ foreach ($req in $pending) {
             <tr><td>Signed copy</td><td>7 days after confirmed save-back to SharePoint</td></tr>
             <tr><td>Envelope details and audit trail</td><td>90 days after the envelope finishes</td></tr>
             <tr><td>Signer sessions</td><td>30 minutes</td></tr>
-            <tr><td>Encrypted backups</td><td>14 days</td></tr>
+            <tr><td>Encrypted backups</td><td>14 days on the server. A second encrypted copy in Microsoft Azure (Melbourne) lasts about 38 days</td></tr>
           </tbody>
         </table>
       </div>
       <div class="grid grid-3 mt-xl">
         <div class="content-card"><h3 class="title-md">Protection</h3><p>TLS 1.2 or 1.3 in transit and AES-256-GCM encryption for each envelope. Signing links, session IDs, download links and one-time codes are stored only as hashes.</p></div>
-        <div class="content-card"><h3 class="title-md">Hosting</h3><p>The bridge runs on an Onidel server in Sydney. Signing emails are sent from Singapore, and some server backups may be held there. <a class="text-link" href="/signing-bridge">Full signing bridge disclosure</a>.</p></div>
+        <div class="content-card"><h3 class="title-md">Hosting</h3><p>The bridge runs on an Onidel server in Sydney. Signing emails are sent from Singapore, and some server backups may be held there. A second encrypted backup copy is kept in Microsoft Azure in Melbourne. <a class="text-link" href="/signing-bridge">Full signing bridge disclosure</a>.</p></div>
         <div class="content-card"><h3 class="title-md">AI is optional</h3><p>Core signing never uses AI. Only when a user runs Transform with Claude is the chosen document sent to Anthropic in the United States. It is never used to train AI models and Anthropic deletes it within 30 days (<a class="text-link" href="/transform-with-claude#ai-privacy">details</a>). <a class="text-link" href="/transform-with-claude">What is sent and kept</a>.</p></div>
       </div>
     </div>

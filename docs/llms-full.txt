@@ -1857,7 +1857,7 @@ The **Signing Bridge** (`https://bridge.sendandsign.com.au`) and **Zero-Sign-In 
 |---|---|
 | **Transport security** | HTTPS (TLS 1.2 / 1.3) fronted by Caddy with HSTS, `X-Frame-Options: DENY` / strict framing headers, and explicit CORS allow-listing. |
 | **At-rest encryption** | Envelope documents, signer PII, and audit payloads live in SQLite encrypted per-envelope with **AES-256-GCM** using the envelope ID as Additional Authenticated Data (`AAD`)—preventing row tampering or cross-envelope swaps—with key rotation support (`BRIDGE_DATA_KEY_PREVIOUS`) and `PRAGMA secure_delete = ON` (overwrites freed database pages on deletion). |
-| **14-day encrypted backups** | AES-256-GCM encrypted SQLite snapshots stored separately from the decryption key and rotated every 14 days. |
+| **14-day encrypted backups** | AES-256-GCM encrypted SQLite snapshots stored separately from the decryption key and rotated every 14 days. A second encrypted copy in Microsoft Azure (Melbourne) lasts about 38 days. |
 | **Irreversible credential hashing** | 256-bit single-use signing tokens, download tokens, and session IDs are stored **only as SHA-256 digests**; 6-digit email OTPs use constant-time hash comparison; Out-of-Band Access Codes use `scrypt`. |
 | **Non-PII structured logging** | Request logging omits signing tokens, OTPs, Access Codes, and document contents. |
 
@@ -1915,7 +1915,7 @@ Send and Sign treats the external Signing Bridge (`https://bridge.sendandsign.co
 | **Envelope metadata & audit trail (names, emails, fingerprints, events)** | **90 days** after completion/closure *(held longer only while awaiting unsaved-copy write-back)* | Powers the **90-day Revise & Re-issue** prefill window before permanent purge (`BRIDGE_RETENTION_DAYS=90`). |
 | **External signer browser sessions** | **30 minutes** | Stored strictly as a SHA-256 hash in an `HttpOnly; Secure; SameSite=Strict` session. |
 | **Transform with Claude preview cache** *(Tier 3 / Custom only)* | **30 minutes** (RAM-only) | Never written to disk; **never** used during standard PDF/HTML signing. |
-| **Encrypted SQLite database backups** | **14 days** | Encrypted separately from the decryption key and rotated automatically every 14 days. |
+| **Encrypted SQLite database backups** | **14 days** | Encrypted separately from the decryption key and rotated automatically every 14 days. A second encrypted copy in Microsoft Azure (Melbourne) lasts about 38 days. |
 
 Every deletion event is recorded in the envelope's hash-chained audit trail before metadata purge. Once the bridge deletes an envelope, your **`SendAndSignTracking`** SharePoint list retains the `OriginalSha256`, `SignedSha256`, and `AuditLogJson` for as long as your organisation keeps them.
 
@@ -1970,7 +1970,7 @@ Send and Sign discloses its exact hosting locations and sub-processors plainly s
 | Component | Hosting Location Today | What Is Stored There |
 |---|---|---|
 | **Your Permanent Records** *(Originals, `_Signed.pdf`, `_Signed.html`, `SendAndSignTracking`, Audit Archives)* | **Inside your Microsoft 365 / SharePoint Online tenant** *(Microsoft Australia East / Australia Southeast for most Australian tenants)* | 100% of your permanent contracts, audit lists, and JSON archive ledgers. |
-| **Shared Signing Bridge & Signing Portal** *(`bridge.sendandsign.com.au`, `sign.sendandsign.com.au`)* | **Onidel VPS in Sydney, Australia** | Temporary AES-256-GCM encrypted in-flight envelopes, hashed tokens, and 14-day encrypted backups. Onidel's automatic server backups are held in Sydney and Singapore. |
+| **Shared Signing Bridge & Signing Portal** *(`bridge.sendandsign.com.au`, `sign.sendandsign.com.au`)* | **Onidel VPS in Sydney, Australia** | Temporary AES-256-GCM encrypted in-flight envelopes, hashed tokens, and 14-day encrypted backups. Onidel's automatic server backups are held in Sydney and Singapore. A second encrypted copy is kept in Microsoft Azure (Melbourne) for about 38 days. |
 | **Dedicated Australian Azure Hosting** *(Custom Plan Option)* | **Customer-chosen Australian Azure region** *(available on request for Custom plans)* | Dedicated single-tenant bridge + converter deployment inside your Azure subscription or dedicated Australian environment. |
 
 > [!IMPORTANT]
@@ -1983,7 +1983,8 @@ Send and Sign discloses its exact hosting locations and sub-processors plainly s
 | Sub-Processor | Role | Location | Data They Can Access |
 |---|---|---|---|
 | **Microsoft 365** *(Customer-controlled)* | Your SharePoint storage, Entra ID authentication, and Graph `/me/sendMail` initial invitations. | Your Microsoft 365 tenant region | Controlled strictly by your tenant policies and 4 delegated scopes. |
-| **Onidel Pty Ltd** *(VPS Infrastructure)* | Hosts the shared Signing Bridge, isolated Word converter, Signing Portal, and 14-day encrypted backups. Onidel's automatic server backups are held in Sydney and Singapore. | **Sydney, Australia** (automatic server backups: Sydney and Singapore) | AES-256-GCM encrypted envelope store & backups on the VPS. |
+| **Onidel Pty Ltd** *(VPS Infrastructure)* | Hosts the shared Signing Bridge, isolated Word converter, Signing Portal, and 14-day encrypted backups. Onidel's automatic server backups are held in Sydney and Singapore. A second encrypted copy is kept in Microsoft Azure (Melbourne) for about 38 days. | **Sydney, Australia** (automatic server backups: Sydney and Singapore) | AES-256-GCM encrypted envelope store & backups on the VPS. |
+| **Microsoft** *(Azure Storage)* | Holds a second, encrypted copy of server backups. | **Melbourne, Australia** | Encrypted files only; the decryption key is not held by Microsoft or the server. |
 | **Hostinger Mail** *(Transactional SMTP)* | Delivers 6-digit email OTPs, automated/manual bridge reminders, sequential turn invitations, and completion emails. | **Singapore** | Recipient email addresses and email bodies (including held sequential attachments and completion PDFs `<= 10 MiB`). |
 | **Let's Encrypt** | Automated TLS certificate issuance (`HTTPS`). | Global CA | Domain verification only; **zero customer contract data**. |
 | **Stripe, Inc.** | Subscription checkout, recurring AUD + 10% GST billing, ABN collection, and Customer Portal. | **United States & Global** | Admin billing name, email, billing address, ABN, payment card details *(never stored by Send and Sign)*. |
@@ -2169,7 +2170,7 @@ This page consolidates every hard limit, timeout, and supported standard in **Se
 | **Link expiry options** | **`7` to `90` days** (`14` days default). |
 | **Automated reminders** | **`2`, `3`, `5` *(default)*, `7` days**, or **`Off`**; skips signers active within **`24 hours`**; sequential turn invitations retry every **5 minutes**. |
 | **Dashboard auto-refresh & sync** | **`30 seconds`** quiet polling; SharePoint pagination up to **`2,000` rows** (`$top=200`) + automatic merge of all older unfinished rows. |
-| **Bridge purge schedule** | Originals: **`0h`** on confirmed write-back (`1h` on Decline/Revoke/Expire); Signed copies: **`7 days`** after write-back; Unsaved signed copies: up to **`12 months`** (reminders days `3/10/30/90/180/330`); Metadata & Revise prefill: **`90 days`**; Backups: **`14 days`**; Studio RAM preview: **`30 minutes`**. |
+| **Bridge purge schedule** | Originals: **`0h`** on confirmed write-back (`1h` on Decline/Revoke/Expire); Signed copies: **`7 days`** after write-back; Unsaved signed copies: up to **`12 months`** (reminders days `3/10/30/90/180/330`); Metadata & Revise prefill: **`90 days`**; Backups: **`14 days`** on the server (about 38 days for the Azure copy); Studio RAM preview: **`30 minutes`**. |
 
 ---
 

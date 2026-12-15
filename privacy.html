@@ -177,7 +177,7 @@
               <tr><td>Original document, if declined, cancelled or expired</td><td>Within the hour.</td></tr>
               <tr><td>Envelope record: names, emails, fingerprints, audit trail</td><td>90 days after the envelope finishes.</td></tr>
               <tr><td>Signed copy not yet saved to SharePoint, with its original and record</td><td>Kept until saved, for up to 12 months after signing, with reminders to the sender.</td></tr>
-              <tr><td>Encrypted backups</td><td>After 14 days.</td></tr>
+              <tr><td>Encrypted backups</td><td>On the server, after 14 days. The second copy in Microsoft Azure, after about 38 days.</td></tr>
               <tr><td>Saved passkeys</td><td>Until removed on request.</td></tr>
             </tbody>
           </table>
@@ -192,6 +192,7 @@
             <thead><tr><th>Provider</th><th>Purpose</th><th>Location</th></tr></thead>
             <tbody>
               <tr><td>Onidel Pty Ltd</td><td>Signing bridge, signing portal and server backups</td><td>Sydney, Australia (automatic server backups: Sydney and Singapore)</td></tr>
+              <tr><td>Microsoft (Azure Storage)</td><td>Second, encrypted copy of server backups</td><td>Melbourne, Australia</td></tr>
               <tr><td>Hostinger Mail</td><td>One-time codes and service emails</td><td>Singapore</td></tr>
               <tr><td>Microsoft</td><td>Your Microsoft 365 tenant. Invitations and reminders are sent from the sender's own mailbox through Microsoft Graph</td><td>Your tenant's region</td></tr>
               <tr><td>Anthropic (optional)</td><td>Transform with Claude, only when a user runs it</td><td>United States</td></tr>
