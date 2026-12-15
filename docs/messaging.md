@@ -12,7 +12,7 @@ Staff never leave the tools they already use.
 - Clients sign in any browser, with **no Microsoft login or guest account**.
 
 Say: "inside Microsoft 365", "from SharePoint and Teams", "filed back in your SharePoint".
-Avoid: claiming documents never leave the tenant (a temporary encrypted copy is processed on our signing server outside Australia while signatures are collected).
+Avoid: claiming documents never leave the tenant (a temporary encrypted copy is processed on our signing server in Sydney while signatures are collected).
 
 ## 2. One flat price
 

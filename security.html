@@ -311,11 +311,11 @@
           <div>
             <h3 class="sw-sub">Where it runs</h3>
             <dl class="sw-facts">
-              <div><dt>Server location</dt><dd>Jakarta, Indonesia</dd></div>
-              <div><dt>Hosting</dt><dd>Hostinger KVM VPS &middot; Ubuntu 24.04 LTS</dd></div>
+              <div><dt>Server location</dt><dd>Sydney, Australia</dd></div>
+              <div><dt>Hosting</dt><dd>Onidel VPS &middot; Ubuntu 26.04 LTS</dd></div>
               <div><dt>Encryption</dt><dd>AES-256-GCM at rest &middot; TLS 1.2 &amp; 1.3 in transit</dd></div>
               <div><dt>Your documents</dt><dd>Temporary encrypted copy, deleted on a fixed schedule</dd></div>
-              <div><dt>Australian hosting</dt><dd>Available with <a href="/custom-implementation">Custom Implementation</a></dd></div>
+              <div><dt>Outside Australia</dt><dd>Signing email (Singapore); some server backups (Singapore)</dd></div>
             </dl>
           </div>
         </div>
@@ -399,9 +399,9 @@
           <div class="vp-head"><span class="vp-tag">Infrastructure</span><span class="vp-pass">Verified</span></div>
           <h3>Linux server hardening</h3>
           
-          <p>Key-only SSH, UFW firewall, <code>fail2ban</code>, <code>auditd</code>, automated OS security updates and monthly Lynis drift checks.</p><div class="chip-row"><span class="chip chip-ok">Hardened baseline</span></div>
-          <p class="vp-tool">OpenSCAP CIS Level 1 &amp; Lynis &middot; Ubuntu 24.04 LTS</p>
-          <div class="vp-foot"><span>Last verified</span><span>6 Dec 2026</span></div>
+          <p>Key-only SSH, UFW firewall, <code>fail2ban</code>, <code>auditd</code>, CrowdSec blocking and automated OS security updates.</p><div class="chip-row"><span class="chip chip-ok">Hardened baseline</span></div>
+          <p class="vp-tool">Server configuration check &middot; Ubuntu 26.04 LTS</p>
+          <div class="vp-foot"><span>Last verified</span><span>15 Dec 2026</span></div>
         </article>
         <article class="vp-card vp-wide reveal">
           <div class="vp-grade"><strong>603</strong></div>
@@ -413,7 +413,7 @@
           </div>
         </article>
       </div>
-      <p class="mt-md" style="font-size:.95rem;color:var(--muted)">Public trust links: <a href="https://cloudsecurityalliance.org/star/registry/send-and-sign" target="_blank" rel="noopener noreferrer">CSA STAR Registry (Level 1 &amp; STAR for AI Self-Assessments)</a>, <a href="https://securityheaders.com/?q=https%3A%2F%2Fsendandsign.com.au&followRedirects=on" target="_blank" rel="noopener noreferrer">Check live headers on SecurityHeaders.com &#8599;</a>, <a href="https://sendandsign.com.au/.well-known/security.txt">sendandsign.com.au/.well-known/security.txt</a>, <a href="https://sign.sendandsign.com.au/.well-known/security.txt">sign.sendandsign.com.au/.well-known/security.txt</a> and our <a href="#essential-eight">ASD Essential Eight alignment note</a>. Hosted on Hostinger infrastructure (vendor ISO/IEC 27001 details available on request).</p>
+      <p class="mt-md" style="font-size:.95rem;color:var(--muted)">Public trust links: <a href="https://cloudsecurityalliance.org/star/registry/send-and-sign" target="_blank" rel="noopener noreferrer">CSA STAR Registry (Level 1 &amp; STAR for AI Self-Assessments)</a>, <a href="https://securityheaders.com/?q=https%3A%2F%2Fsendandsign.com.au&followRedirects=on" target="_blank" rel="noopener noreferrer">Check live headers on SecurityHeaders.com &#8599;</a>, <a href="https://sendandsign.com.au/.well-known/security.txt">sendandsign.com.au/.well-known/security.txt</a>, <a href="https://sign.sendandsign.com.au/.well-known/security.txt">sign.sendandsign.com.au/.well-known/security.txt</a> and our <a href="#essential-eight">ASD Essential Eight alignment note</a>. The signing server is hosted by Onidel in Sydney.</p>
       <div class="btn-row mt-lg">
         <a class="btn btn-primary" href="/contact?intent=audit-report">Request Audit Report (PDF)</a>
         <a class="btn btn-secondary" href="https://cloudsecurityalliance.org/star/registry/send-and-sign" target="_blank" rel="noopener noreferrer">View CSA STAR Registry Entry &#8599;</a>
@@ -438,7 +438,7 @@
             <tr><td>Multi-factor authentication</td><td>Internal staff sign in through your Microsoft Entra ID SSO, MFA and Conditional Access; external signers require a 256-bit single-use link plus a mandatory 6-digit email verification code (5 wrong guesses lock the challenge), with optional out-of-band Access Codes and tenant-scoped WebAuthn passkeys.</td><td>Customer Entra ID &amp; Signing Portal</td></tr>
             <tr><td>Restrict administrative privileges</td><td>Only 4 user-delegated SPFx scopes (<code>User.Read</code>, <code>Mail.Send</code>, <code>Sites.Read.All</code>, <code>Envelope.ReadWrite</code>); the Signing Bridge holds zero SharePoint or Microsoft Graph credentials; audit archiving and licence activation are restricted to SharePoint or Entra Administrators; production VPS SSH is Ed25519 key-only.</td><td>Customer M365 &amp; Send and Sign infrastructure</td></tr>
             <tr><td>Patch applications</td><td>Automated per-PR and weekly CI enforces strict Opengrep SAST, OSV-Scanner runtime dependency gating (<code>0</code> open runtime advisories), <code>npm audit</code>, Gitleaks secret scanning, CycloneDX SBOM generation and an in-app SPFx update checker.</td><td>Send and Sign CI/CD &amp; release pipeline</td></tr>
-            <tr><td>Patch operating systems</td><td>Production Ubuntu 24.04 LTS host runs automated daily OS security updates (<code>unattended-upgrades</code>), CIS Level 1 baseline hardening and automated monthly Lynis drift checks.</td><td>Send and Sign VPS</td></tr>
+            <tr><td>Patch operating systems</td><td>Production Ubuntu 26.04 LTS host runs automated daily OS security updates (<code>unattended-upgrades</code>).</td><td>Send and Sign VPS</td></tr>
             <tr><td>Regular backups</td><td>Permanent originals, signed copies, tracking lists and SHA-256 sealed audit archives live natively in your SharePoint Online tenant under your existing Microsoft 365 backup and retention policies; transient bridge data runs daily AES-256-GCM encrypted backups (14-day retention, encryption key stored separately).</td><td>Customer SharePoint Online &amp; bridge</td></tr>
           </tbody>
         </table>

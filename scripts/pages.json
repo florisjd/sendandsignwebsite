@@ -10,7 +10,7 @@
       "headExtra": [
         "<link rel=\"preload\" as=\"image\" type=\"image/webp\" imagesrcset=\"assets/hero/home-v2-960.webp 960w, assets/hero/home-v2-1440.webp 1440w, assets/hero/home-v2-1920.webp 1920w\" imagesizes=\"100vw\" fetchpriority=\"high\">"
       ],
-      "lastmod": "2026-12-11",
+      "lastmod": "2026-12-15",
       "priority": "1.0",
       "llms": {
         "section": "Product",
@@ -55,7 +55,7 @@
       "title": "Install Guide: SharePoint E-Signature Setup | Send and Sign",
       "description": "Install Send and Sign in 3–5 minutes: connect Microsoft 365, upload the package, approve four delegated permissions, add the web part and run a test.",
       "image": "https://sendandsign.com.au/assets/hero/install-1920.jpg",
-      "lastmod": "2026-11-30",
+      "lastmod": "2026-12-15",
       "priority": "0.8",
       "llms": {
         "section": "Product",
@@ -108,7 +108,7 @@
       "title": "E-Signatures for Accountants & Tax Agents | Send and Sign",
       "description": "Send APES 305 engagement letters, ATO client declarations and representation letters from SharePoint. Australian e-signatures and flat pricing for tax time.",
       "image": "https://sendandsign.com.au/assets/hero/accountants-v2-1920.jpg",
-      "lastmod": "2026-11-30",
+      "lastmod": "2026-12-15",
       "priority": "0.8",
       "llms": {
         "section": "Solutions",
@@ -123,7 +123,7 @@
       "title": "E-Signatures for Real Estate Agents | Send and Sign",
       "description": "Send agency agreements, tenancy agreements, renewals and condition reports from SharePoint. Flat pricing per organisation, unlimited users.",
       "image": "https://sendandsign.com.au/assets/hero/real-estate-v2-1920.jpg",
-      "lastmod": "2026-11-30",
+      "lastmod": "2026-12-15",
       "priority": "0.8",
       "llms": {
         "section": "Solutions",
@@ -153,7 +153,7 @@
       "title": "E-Signatures for NDIS Service Agreements | Send and Sign",
       "description": "Send NDIS service agreements, schedules of supports and consent forms from SharePoint. Participants, nominees and guardians sign on any device. Flat pricing.",
       "image": "https://sendandsign.com.au/assets/hero/ndis-v2-1920.jpg",
-      "lastmod": "2026-11-30",
+      "lastmod": "2026-12-15",
       "priority": "0.8",
       "llms": {
         "section": "Solutions",
@@ -168,7 +168,7 @@
       "title": "E-Signatures for HR & Employment Contracts | Send and Sign",
       "description": "Send offer letters, employment contracts and policy acknowledgements from SharePoint. Australian e-signatures, signed copies on the employee file, flat pricing.",
       "image": "https://sendandsign.com.au/assets/hero/hr-v2-1920.jpg",
-      "lastmod": "2026-11-30",
+      "lastmod": "2026-12-15",
       "priority": "0.8",
       "llms": {
         "section": "Solutions",
@@ -201,7 +201,7 @@
       "title": "E-Signature Security & Architecture | Send and Sign",
       "description": "Encrypted, time-limited signing bridge, four delegated permissions, an inspectable .sppkg and zero SharePoint access for external signers.",
       "image": "https://sendandsign.com.au/assets/hero/security-v2-1920.jpg",
-      "lastmod": "2026-12-11",
+      "lastmod": "2026-12-15",
       "priority": "0.8",
       "llms": {
         "section": "Trust and compliance",
@@ -216,7 +216,7 @@
       "title": "E-Signature Compliance in Australia (ETA 1999) | Send and Sign",
       "description": "How Send and Sign meets the Electronic Transactions Act 1999 (Cth) s 9, s 10 and s 12: identity, consent, evidence, retention and what is excluded.",
       "image": "https://sendandsign.com.au/assets/hero/compliance-v3-1920.jpg",
-      "lastmod": "2026-11-30",
+      "lastmod": "2026-12-15",
       "priority": "0.8",
       "llms": {
         "section": "Trust and compliance",
@@ -301,7 +301,7 @@
         "Power Automate",
         "Electronic signatures"
       ],
-      "lastmod": "2026-12-01",
+      "lastmod": "2026-12-15",
       "priority": "0.8",
       "sitemapImage": true,
       "llms": {
@@ -417,7 +417,7 @@
       "title": "Transform with Claude: Optional AI Add-On | Send and Sign",
       "description": "Optional Tier 3 AI add-on. See what is sent to Anthropic in the United States, what never is, how long it is kept and your choices.",
       "image": "https://sendandsign.com.au/assets/hero/claude-1920.jpg",
-      "lastmod": "2026-11-30",
+      "lastmod": "2026-12-15",
       "priority": "0.7",
       "llms": {
         "section": "Product",
@@ -462,7 +462,7 @@
       "title": "Data Processing Agreement & Sub-Processors | Send and Sign",
       "description": "Our data processing summary: retention schedule, security measures, sub-processor register, breach notice and offboarding for Australian organisations.",
       "image": "https://sendandsign.com.au/assets/hero/security-v2-1920.jpg",
-      "lastmod": "2026-11-30",
+      "lastmod": "2026-12-15",
       "priority": "0.7",
       "llms": {
         "section": "Trust and compliance",
@@ -477,7 +477,7 @@
       "title": "Signing Bridge Data Handling & Retention | Send and Sign",
       "description": "What the Send and Sign signing bridge receives, how it's encrypted, how long each item is kept, where it's processed and which providers are involved.",
       "image": "https://sendandsign.com.au/assets/hero/bridge-1920.jpg",
-      "lastmod": "2026-11-30",
+      "lastmod": "2026-12-15",
       "priority": "0.7",
       "llms": {
         "section": "Trust and compliance",
@@ -492,7 +492,7 @@
       "title": "Custom Implementation: Azure in Australia | Send and Sign",
       "description": "A private signing bridge in your own Azure subscription in Australia, on your own domain, with your keys and retention rules. Deployed and handed over by us.",
       "image": "https://sendandsign.com.au/assets/hero/custom-1920.jpg",
-      "lastmod": "2026-11-30",
+      "lastmod": "2026-12-15",
       "priority": "0.7",
       "llms": {
         "section": "Product",
@@ -522,7 +522,7 @@
       "title": "Privacy Policy | Send and Sign",
       "description": "How Send and Sign collects, uses, stores and deletes personal information across our website, signing service and signing bridge.",
       "image": "https://sendandsign.com.au/assets/hero/home-v2-1920.jpg",
-      "lastmod": "2026-11-30",
+      "lastmod": "2026-12-15",
       "priority": "0.3",
       "llms": {
         "section": "Optional",

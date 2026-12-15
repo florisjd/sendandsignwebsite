@@ -254,7 +254,7 @@
     }).slice(0, 12);
 
     if (hits.length === 0) {
-      searchResults.innerHTML = '<div class="search-hit"><div class="search-hit-sub">No matching documentation pages. Try "AADSTS65001", "Jakarta", "Passkey", or "Teams".</div></div>';
+      searchResults.innerHTML = '<div class="search-hit"><div class="search-hit-sub">No matching documentation pages. Try "AADSTS65001", "Sydney", "Passkey", or "Teams".</div></div>';
       return;
     }
 

@@ -17,7 +17,7 @@ First time in a fresh clone, enable the hook: `git config core.hooksPath .githoo
 ## Non-negotiable facts
 - **Domain:** `sendandsign.com.au` (signing app `sign.sendandsign.com.au`, API `bridge.sendandsign.com.au`). The old `sendandsign.online` is retired and only appears in `.htaccess` (the 301 redirect) and in email addresses (`@sendandsign.online`).
 - **Brand name:** "Send and Sign". Never "Send & Sign" or "Send &amp; Sign".
-- **Australia only:** no US messaging. Say Australian hosting only for the Custom Implementation plan.
+- **Australia only:** no US messaging. The shared signing server is in Sydney (Onidel). Never claim everything stays in Australia or "data residency": signing e-mail is sent from Singapore and Onidel's automatic backups are in Sydney and Singapore.
 - **Lead with two messages:** "inside Microsoft 365" and "one flat price for your whole organisation". See `docs/messaging.md`.
 - **No Zoho** anywhere.
 - **Docs are authoritative** for product facts (plans, limits, versions, retention). The main site must match them.

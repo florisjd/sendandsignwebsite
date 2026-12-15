@@ -102,7 +102,7 @@ Send and Sign avoids both risks using a **two-tier architecture**:
 | Location | What Lives Here | Access Control |
 |---|---|---|
 | **Your SharePoint Online Tenant** | Original contracts, `_Signed.pdf` / `_Signed.html` copies, `SendAndSignTracking` list (status, SHA-256 hashes, RFC 8785 audit trail, `BridgeEnvelopeId`, hashed token pointers), `SendAndSignSettings` (branding/hub config), and admin-exported archive ledgers. | Controlled strictly by your Microsoft 365 Entra ID and SharePoint permissions. Send and Sign's bridge has **zero** access. |
-| **Signing Bridge (`bridge.sendandsign.com.au`)** | Temporary AES-256-GCM encrypted envelope copy during signing (`0h` original purge after save-back; `7d` signed copy; `90d` metadata; `12m` safeguard for unsaved signed copies). Currently hosted on a **Hostinger VPS in Jakarta, Indonesia** (custom dedicated Australian Azure hosting is available on Custom plans). | Isolated per Entra Tenant ID (`tid`); every API call requires a verified RS256 Microsoft Entra JWT. |
+| **Signing Bridge (`bridge.sendandsign.com.au`)** | Temporary AES-256-GCM encrypted envelope copy during signing (`0h` original purge after save-back; `7d` signed copy; `90d` metadata; `12m` safeguard for unsaved signed copies). Currently hosted on an **Onidel VPS in Sydney, Australia** (custom dedicated Australian Azure hosting is available on Custom plans). | Isolated per Entra Tenant ID (`tid`); every API call requires a verified RS256 Microsoft Entra JWT. |
 
 ---
 
@@ -1897,7 +1897,7 @@ To keep security assessments completely factual:
 Send and Sign treats the external Signing Bridge (`https://bridge.sendandsign.com.au`) as a **short-lived encrypted courier**, never a permanent document repository. **Your Microsoft 365 SharePoint Online tenant is always your permanent system of record.**
 
 > [!NOTE]
-> **Hosting disclosure:** The shared Signing Bridge currently runs on a **Hostinger VPS in Jakarta, Indonesia** (dedicated single-tenant Australian Azure hosting is available on Custom plans). Full hosting and sub-processor details are documented in our Privacy & Trust disclosures.
+> **Hosting disclosure:** The shared Signing Bridge currently runs on an **Onidel VPS in Sydney, Australia** (dedicated single-tenant Australian Azure hosting is available on Custom plans). Full hosting and sub-processor details are documented in our Privacy & Trust disclosures.
 
 ---
 
@@ -1970,11 +1970,11 @@ Send and Sign discloses its exact hosting locations and sub-processors plainly s
 | Component | Hosting Location Today | What Is Stored There |
 |---|---|---|
 | **Your Permanent Records** *(Originals, `_Signed.pdf`, `_Signed.html`, `SendAndSignTracking`, Audit Archives)* | **Inside your Microsoft 365 / SharePoint Online tenant** *(Microsoft Australia East / Australia Southeast for most Australian tenants)* | 100% of your permanent contracts, audit lists, and JSON archive ledgers. |
-| **Shared Signing Bridge & Signing Portal** *(`bridge.sendandsign.com.au`, `sign.sendandsign.com.au`)* | **Hostinger VPS in Jakarta, Indonesia** *(outside Australia)* | Temporary AES-256-GCM encrypted in-flight envelopes, hashed tokens, and 14-day encrypted backups. |
+| **Shared Signing Bridge & Signing Portal** *(`bridge.sendandsign.com.au`, `sign.sendandsign.com.au`)* | **Onidel VPS in Sydney, Australia** | Temporary AES-256-GCM encrypted in-flight envelopes, hashed tokens, and 14-day encrypted backups. Onidel's automatic server backups are held in Sydney and Singapore. |
 | **Dedicated Australian Azure Hosting** *(Custom Plan Option)* | **Customer-chosen Australian Azure region** *(available on request for Custom plans)* | Dedicated single-tenant bridge + converter deployment inside your Azure subscription or dedicated Australian environment. |
 
 > [!IMPORTANT]
-> **No misleading residency claims:** While Australian-only hosting is not required for everyday simple contracts under the *Electronic Transactions Act 1999 (Cth)*, Send and Sign **does not** claim "100% Australian hosted" for the shared multi-tenant service. Shared bridge traffic routes through **Jakarta, Indonesia**.
+> **No misleading residency claims:** While Australian-only hosting is not required for everyday simple contracts under the *Electronic Transactions Act 1999 (Cth)*, Send and Sign **does not** claim "100% Australian hosted" for the shared multi-tenant service. The signing server is in **Sydney**, but signing e-mail is sent from Singapore and some server backups may be held there.
 
 ---
 
@@ -1983,8 +1983,8 @@ Send and Sign discloses its exact hosting locations and sub-processors plainly s
 | Sub-Processor | Role | Location | Data They Can Access |
 |---|---|---|---|
 | **Microsoft 365** *(Customer-controlled)* | Your SharePoint storage, Entra ID authentication, and Graph `/me/sendMail` initial invitations. | Your Microsoft 365 tenant region | Controlled strictly by your tenant policies and 4 delegated scopes. |
-| **Hostinger** *(VPS Infrastructure)* | Hosts the shared Signing Bridge, isolated Word converter, Signing Portal, and 14-day encrypted backups. | **Jakarta, Indonesia** | AES-256-GCM encrypted envelope store & backups on the VPS. |
-| **Hostinger Mail** *(Transactional SMTP)* | Delivers 6-digit email OTPs, automated/manual bridge reminders, sequential turn invitations, and completion emails. | **Outside Australia** | Recipient email addresses and email bodies (including held sequential attachments and completion PDFs `<= 10 MiB`). |
+| **Onidel Pty Ltd** *(VPS Infrastructure)* | Hosts the shared Signing Bridge, isolated Word converter, Signing Portal, and 14-day encrypted backups. Onidel's automatic server backups are held in Sydney and Singapore. | **Sydney, Australia** (automatic server backups: Sydney and Singapore) | AES-256-GCM encrypted envelope store & backups on the VPS. |
+| **Hostinger Mail** *(Transactional SMTP)* | Delivers 6-digit email OTPs, automated/manual bridge reminders, sequential turn invitations, and completion emails. | **Singapore** | Recipient email addresses and email bodies (including held sequential attachments and completion PDFs `<= 10 MiB`). |
 | **Let's Encrypt** | Automated TLS certificate issuance (`HTTPS`). | Global CA | Domain verification only; **zero customer contract data**. |
 | **Stripe, Inc.** | Subscription checkout, recurring AUD + 10% GST billing, ABN collection, and Customer Portal. | **United States & Global** | Admin billing name, email, billing address, ABN, payment card details *(never stored by Send and Sign)*. |
 | **Anthropic, PBC** *(Optional — Tier 3 & Custom only)* | Powers **Transform with Claude Document Studio** (`claude-sonnet-4-6`). **Never used during standard PDF/HTML signing or Free/Tier 1/Tier 2/Trial plans.** | **United States** | Only when an authorised user triggers Studio after viewing the on-screen notice: sends the chosen PDF/text, filename, layout preset, org name, and prompt. **Signer details and signing evidence are never sent.** |

@@ -76,7 +76,7 @@
 
   <rect x="366" y="220" width="228" height="92" rx="12" fill="#244C4C" stroke="#3E6B6B" stroke-width="1"/>
   <text x="380" y="242" class="body-light" style="font-weight:600;">AES-256-GCM Temp Store</text>
-  <text x="380" y="262" class="sub-light">Hostinger VPS (Jakarta, ID)</text>
+  <text x="380" y="262" class="sub-light">Onidel VPS (Sydney, AU)</text>
   <text x="380" y="280" class="sub-light">256-bit tokens stored as SHA-256</text>
   <text x="380" y="298" class="sub-light">Originals deleted on verified sync</text>
 

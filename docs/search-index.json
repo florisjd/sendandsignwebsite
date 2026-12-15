@@ -626,7 +626,7 @@
     "sectionId": "security-and-compliance",
     "sectionTitle": "Security & Compliance",
     "title": "Hosting Location & Sub-Processors",
-    "description": "Transparent disclosure of where Send and Sign runs today (Jakarta VPS for shared bridge, M365 tenant for permanent storage), sub-processors, and optional AU Azure hosting.",
+    "description": "Transparent disclosure of where Send and Sign runs today (Sydney VPS for shared bridge, M365 tenant for permanent storage), sub-processors, and optional AU Azure hosting.",
     "diataxis": "reference",
     "audience": [
       "security",
