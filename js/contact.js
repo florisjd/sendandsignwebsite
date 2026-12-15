@@ -16,7 +16,7 @@
       btn.textContent = "Request Audit Report";
       note.textContent = "We'll email you the Send and Sign Security Audit Summary PDF (plus NDA evidence pack options).";
     } else {
-      btn.textContent = "Book my demo";
+      btn.textContent = "Send my request";
       note.textContent = "We'll only use these details to arrange your demo.";
     }
   };
