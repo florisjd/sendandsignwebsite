@@ -37,7 +37,7 @@
 ## Signer Guide
 - [How Signing Works (No Microsoft Account Needed)](https://sendandsign.com.au/docs/signing/signer-overview): What external signers can expect when opening a Send and Sign link: zero logins, 3-step verification, mobile-friendly signing, and your own signed copy.
 - [Email Codes, Access Codes & Passkeys](https://sendandsign.com.au/docs/signing/identity-verification-otp-passkeys): How Send and Sign's three-layer verification works for external signers, what happens after 5 wrong guesses, and how to fall back if you lose your passkey.
-- [Reviewing, Placing Your Signature & Completing](https://sendandsign.com.au/docs/signing/review-place-and-sign): How external signers read a verified document, zoom and place signatures by touch, mouse, or keyboard, select HTML proposal options, and complete signing.
+- [Reviewing, Signing & Completing](https://sendandsign.com.au/docs/signing/review-place-and-sign): How external signers read a verified document, check where their signature will go, select HTML proposal options, and complete signing.
 - [Declining, Requesting Paper Signing & Evidence Packs](https://sendandsign.com.au/docs/signing/decline-paper-and-evidence-pack): How external signers can decline with a reason, ask to sign on paper under Australian ETA consent, keep completion copies, and verify their RFC 8785 JSON Evidence Pack.
 
 ## Security & Compliance

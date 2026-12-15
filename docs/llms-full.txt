@@ -69,7 +69,7 @@ If you are not a Global Administrator or SharePoint Administrator, open **[https
 
 ## Why an External Signing Bridge Exists
 
-SharePoint Online does not allow anonymous external clients to verify their identity with a one-time code, review a private PDF, place a signature, and write a new signed copy back into a restricted library without either:
+SharePoint Online does not allow anonymous external clients to verify their identity with a one-time code, review a private PDF, sign it, and write a new signed copy back into a restricted library without either:
 1. Creating Microsoft Entra B2B guest accounts for every client; or
 2. Opening anonymous editable sharing links into your SharePoint folders.
 
@@ -90,7 +90,7 @@ Send and Sign avoids both risks using a **two-tier architecture**:
 2. **Encrypted Handoff (To Signing Bridge):** The web part registers the envelope over TLS with the Signing Bridge using a short-lived delegated Microsoft Entra token (`esign-api / Envelope.ReadWrite`). Only raw-byte-verified SHA-256 fingerprints and AES-256-GCM encrypted envelope data are stored; raw 256-bit signing links are **never** stored in readable form in SharePoint or on the bridge.
 3. **External Verification & Signing (`sign.sendandsign.com.au`):**
    - Nothing (neither the document nor other signers' details) is released until the signer completes identity verification in that browser visit.
-   - Signers read the document (consent and signing remain locked until the document has loaded), accept the server-owned *Electronic Transactions Act 1999 (Cth)* simple-contract consent, place their signature, and click **Sign and Complete Document**.
+   - Signers read the document (consent and signing remain locked until the document has loaded), accept the server-owned *Electronic Transactions Act 1999 (Cth)* simple-contract consent, add their signature, and click **Sign and Complete Document**.
    - In **Sequential** routing (`Tier 2+`), the Signing Bridge automatically emails each later signer a fresh link when their turn begins.
 4. **Sealing & Completion Copies:** The bridge stamps visual signatures, appends a multi-page **A4 Certificate of Electronic Signature & Audit Trail** (or seals a self-contained `_Signed.html` proposal), and emails completion copies to the sender and every signer.
 5. **Same-Folder Save-Back & Early Deletion:** When your staff member's SharePoint dashboard next syncs (every 30 seconds while open, or on click of **Refresh**), the web part verifies the `%PDF-` / HTML markers and whole-file `SignedSha256` hash, then uploads `{OriginalName}_Signed.pdf` (or `_Signed.html`) into the **exact same SharePoint folder** next to the untouched original. Existing signed copies are never overwritten (`_Signed (2)`). As soon as SharePoint confirms save-back, the Signing Bridge **deletes the original document immediately** and removes the signed copy **7 days** later.
@@ -234,7 +234,7 @@ This tutorial walks through sending your first contract from SharePoint—from p
 
 ## Step 1 — Open New Document & Choose Your File
 
-1. Open your SharePoint Send and Sign workspace and click **New Document** in the top navigation bar (or **+ New envelope** on the Dashboard).
+1. Open your SharePoint Send and Sign workspace and click **New Document** in the top navigation bar (or **+ New document** on the Dashboard).
 2. In **Step 1 (Choose document)**, browse your SharePoint **Site**, **Document Library**, and **Folder** using the breadcrumb picker.
    - You only see sites and folders you already have SharePoint permission to access.
 3. Select a **`.pdf`** file (up to ~18 MB) or a **`.docx`** Word file:
@@ -255,7 +255,6 @@ This tutorial walks through sending your first contract from SharePoint—from p
 2. *(Optional)* **Add an Access Code (`$0` 2FA):** Turn on **Require Access Code** to enter or generate a second-factor code. Share that code with your client via Microsoft Teams, SMS, or phone—**never** inside the invitation email.
 3. *(Optional)* **Attach supporting files (`up to 2.2 MB`):** Attach reference brochures, schedules, or specifications from SharePoint or your computer.
 4. *(Optional)* **Set schedule & timezone:** Adjust link expiry (`7–90` days), automated reminder interval (`2, 3, 5, 7` days or `Off`), and the Australian state/territory timezone (`DD/MM/YYYY`) shown on the certificate.
-5. *(Optional)* **Click to place signature position:** Preview the PDF and click where you want the signer's signature box to land (or leave signers free to place it on their screen).
 
 ---
 
@@ -915,13 +914,13 @@ Removing the `.sppkg` package halts the client-side web parts immediately, while
 
 # Selecting Documents, Word Conversion & Attachments
 
-Send and Sign uses a dedicated 2-step **New Document** workspace (`Send-and-Sign-New-Envelope.aspx`, or the **+ New envelope** wizard) so staff never have to download files to their computer before sending.
+Send and Sign uses a dedicated 2-step **New Document** workspace (`Send-and-Sign-New-Envelope.aspx`, or the **+ New document** wizard) so staff never have to download files to their computer before sending.
 
 ---
 
 ## 1. Browse SharePoint Without Leaving Microsoft 365
 
-1. Open **New Document** (or click **+ New envelope** on the Dashboard).
+1. Open **New Document** (or click **+ New document** on the Dashboard).
 2. Use the **Site → Document Library → Folder** breadcrumb browser in **Step 1**:
    - Click any folder row to drill down, or click a breadcrumb segment to jump back up.
    - File rows display **file type**, **file size**, and **last modified date**.
@@ -988,7 +987,7 @@ Whether you are sending a 1-person quote or a 10-party commercial contract, Step
 
 ### Recipient Roles
 
-- **Signer:** Must verify identity, accept consent, place/apply a signature, and complete execution.
+- **Signer:** Must verify identity, accept consent, apply a signature, and complete execution.
 - **Approver:** Signs/confirms approval in sequence alongside Signers.
 - **CC:** Receives **only the final completed document** (attached PDF ≤ 10 MiB or 7-day download link) once all Signers/Approvers finish—CC recipients never receive a signing link.
 
@@ -1022,9 +1021,9 @@ Need to countersign an agreement yourself without manually typing your own name 
 
 ---
 
-## 4. Placing Signature Boxes Up Front (Optional)
+## 4. Where Signatures Go
 
-Before clicking **Send for Signature**, you can optionally preview the PDF pages in Step 2 and click where each signature should appear (coordinates are stored in PDF points so mobile and desktop signers stay pixel-accurate). If you skip pre-placement, signers can tap, click, or use arrow keys on their own screen to place their signature box.
+Signatures always go at the bottom of the last page of the document. With more than one signer, they sit side by side, so all signatures are in the same place. Neither you nor your signers need to place anything, and the boxes cannot be moved.
 
 ---
 
@@ -1216,7 +1215,6 @@ Once an envelope is **Signed**, **Declined**, **Revoked**, or **Expired**, its s
 2. Send and Sign opens **New Document** (`Send-and-Sign-New-Envelope.aspx?reissueEnvelopeId=...`) automatically pre-filled with:
    - Recipients, roles (`Signer` / `Approver` / `CC`), and routing order (`Parallel` / `Sequential`);
    - Access Code flag, reminder cadence, expiry days, and Australian timezone; and
-   - Signature placement coordinates (where applicable).
 3. Swap or pick your updated document in Step 1, tweak any recipient in Step 2, and optionally check **Revoke superseded envelope** if the old envelope was still active so stale links return `410 Gone` immediately.
 4. Click **Send for Signature**.
 
@@ -1558,12 +1556,12 @@ To protect confidential contracts, **nothing is visible until you verify your id
 
 ---
 
-### Step 2 — Review & Place Your Signature
+### Step 2 — Check & Add Your Signature
 
 Once verified, the document opens on your screen:
 
 1. **Read the document carefully.** Consent and signing stay locked until the document finishes loading on your device.
-   - **PDF contracts:** Zoom from `50%` to `300%` and tap, click, or use arrow keys to position your signature box (if the sender hasn't already placed it).
+   - **PDF contracts:** Zoom from `50%` to `300%`. Your signature goes in a fixed **Sign here** box at the bottom of the last page.
    - **Interactive proposals:** Tick your optional extras or select a tier—any pricing and GST totals update automatically.
 2. **Need paper instead or want to decline?**
    - You can click **Decline** at any time to stop signing and record a reason for the sender.
@@ -1653,11 +1651,11 @@ If you sign documents regularly for the same organisation, you can save a **Pass
 
 ---
 
-<!-- URL: https://sendandsign.com.au/docs/signing/review-place-and-sign | Title: Reviewing, Placing Your Signature & Completing | Verified: 2026-12-06 -->
+<!-- URL: https://sendandsign.com.au/docs/signing/review-place-and-sign | Title: Reviewing, Signing & Completing | Verified: 2026-12-06 -->
 
-# Reviewing, Placing Your Signature & Completing
+# Reviewing, Signing & Completing
 
-Once you pass identity verification on `https://sign.sendandsign.com.au`, Step 2 and Step 3 unlock so you can read the agreement, choose any proposal options, place your signature, and complete execution.
+Once you pass identity verification on `https://sign.sendandsign.com.au`, Step 2 and Step 3 unlock so you can read the agreement, choose any proposal options, add your signature, and complete execution.
 
 ---
 
@@ -1668,13 +1666,11 @@ Once you pass identity verification on `https://sign.sendandsign.com.au`, Step 2
 
 ---
 
-## 2. Reviewing & Placing Your Signature on a PDF
+## 2. Checking Where Your Signature Goes
 
 1. Use the sticky PDF toolbar to jump pages and zoom between **`50%` and `300%`**.
-2. **If the sender already placed a signature box:** Scroll to the highlighted box and confirm its position.
-3. **If you need to place the signature box yourself:**
-   - **Touch or mouse:** Tap or click directly on the PDF page where your signature belongs.
-   - **Keyboard accessibility:** Select **Place box**, then use your **arrow keys** to nudge the signature box into exact position.
+2. Your signature always goes at the bottom of the last page. Select **Go to signature page** to jump there.
+3. A **Sign here** box shows your spot. With more than one signer, the boxes sit side by side so all signatures are in the same place. The box is fixed and cannot be moved.
 
 ---
 
@@ -2022,7 +2018,7 @@ Send and Sign is engineered specifically for **Australian simple commercial cont
 | ETA 1999 s 10 Requirement | How Send and Sign Implements It |
 |---|---|
 | **1. Identity** *(identify the signer)* | Each recipient receives a unique 256-bit single-use link (SHA-256 hashed at rest), completes mandatory **6-digit Email OTP** verification (or org-scoped Passkey) plus an optional **`$0` Out-of-Band Access Code**, and is bound on the Certificate to their token-verified recipient record. *(Any different typed signature name is recorded separately as `AdoptedName`, never replacing their verified identity.)* |
-| **2. Intention** *(indicate intention to be bound)* | Consent and signing stay locked until the document opens on the signer's device (*Read-before-sign* gate). Signers place/apply their signature, tick explicit consent, and press **Sign and Complete Document**. |
+| **2. Intention** *(indicate intention to be bound)* | Consent and signing stay locked until the document opens on the signer's device (*Read-before-sign* gate). Signers apply their signature, tick explicit consent, and press **Sign and Complete Document**. |
 | **3. Reliability** *(method as reliable as appropriate)* | The Signing Bridge computes `OriginalSha256` from the exact uploaded bytes (refusing mismatches), builds an **RFC 8785 (JCS) hash-chained audit trail**, appends a multi-page Certificate of Electronic Signature, embeds `#sendandsign-evidence-pack` into signed HTML proposals, and verifies whole-file `SignedSha256` before SharePoint save-back. |
 | **4. Consent** *(recipient agreed to sign electronically)* | Before signing, signers review and accept server-owned consent wording (**`AU-ETA-2026-v2`**)—which explicitly informs them they may decline or ask to sign on paper—and the exact SHA-256 fingerprint of the consent text shown is stored on the certificate. |
 

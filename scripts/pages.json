@@ -25,7 +25,7 @@
       "title": "E-Signature Features for SharePoint & Teams | Send and Sign",
       "description": "Send from SharePoint and Teams in two steps, route up to 20 signers, add 2FA and passkeys and track it all on one dashboard. One flat price per organisation.",
       "image": "https://sendandsign.com.au/assets/hero/features-1920.jpg",
-      "lastmod": "2026-11-30",
+      "lastmod": "2026-12-15",
       "priority": "0.9",
       "llms": {
         "section": "Product",
@@ -231,7 +231,7 @@
       "title": "Send Documents for Signature from Your Phone | Send and Sign",
       "description": "Left the office and forgot to send the quote? Send documents for signature from the SharePoint app on iOS and Android with Send and Sign.",
       "image": "https://sendandsign.com.au/assets/hero/onthego-v2-1920.jpg",
-      "lastmod": "2026-11-30",
+      "lastmod": "2026-12-15",
       "priority": "0.7",
       "llms": {
         "section": "Product",

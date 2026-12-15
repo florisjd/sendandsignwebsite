@@ -279,7 +279,7 @@
       "4. Adding Supporting Email Attachments (Step 2)",
       "Next Steps"
     ],
-    "excerpt": "# Selecting Documents, Word Conversion & Attachments Send and Sign uses a dedicated 2-step New Document workspace (Send-and-Sign-New-Envelope.aspx, or the + New envelope wizard) so staff never have to download files to their computer before sending. --- ## 1. Browse SharePoint Without Leaving Microsoft 365 1. Open New Do"
+    "excerpt": "# Selecting Documents, Word Conversion & Attachments Send and Sign uses a dedicated 2-step New Document workspace (Send-and-Sign-New-Envelope.aspx, or the + New document wizard) so staff never have to download files to their computer before sending. --- ## 1. Browse SharePoint Without Leaving Microsoft 365 1. Open New Do"
   },
   {
     "slug": "/docs/user-guide/recipients-routing-and-sender-signs",
@@ -296,7 +296,7 @@
       "Recipient Roles",
       "2. Parallel vs. Sequential Routing (Tier 2+)",
       "3. \"Sender Signs Too\" (Sign First or Sign Last)",
-      "4. Placing Signature Boxes Up Front (Optional)",
+      "4. Where Signatures Go",
       "Next Steps"
     ],
     "excerpt": "# Recipients, Parallel/Sequential Routing & Sender Signs Too Whether you are sending a 1-person quote or a 10-party commercial contract, Step 2 of New Document handles roles, order, and internal countersignatures cleanly. --- ## 1. Recipient Limits & Roles by Plan | Plan | Signing Recipients (Signer / Approver) | CC Re"
@@ -490,7 +490,7 @@
       "Before You Start",
       "What Happens Step by Step",
       "Step 1 — Verify Your Identity",
-      "Step 2 — Review & Place Your Signature",
+      "Step 2 — Check & Add Your Signature",
       "Step 3 — Sign & Confirm",
       "Next Steps"
     ],
@@ -521,20 +521,20 @@
     "slug": "/docs/signing/review-place-and-sign",
     "sectionId": "signing",
     "sectionTitle": "Signer Guide",
-    "title": "Reviewing, Placing Your Signature & Completing",
-    "description": "How external signers read a verified document, zoom and place signatures by touch, mouse, or keyboard, select HTML proposal options, and complete signing.",
+    "title": "Reviewing, Signing & Completing",
+    "description": "How external signers read a verified document, check where their signature will go, select HTML proposal options, and complete signing.",
     "diataxis": "how-to",
     "audience": [
       "signer"
     ],
     "headings": [
       "1. Read Before Signing",
-      "2. Reviewing & Placing Your Signature on a PDF",
+      "2. Checking Where Your Signature Goes",
       "3. Selecting Options in an Interactive HTML Proposal",
       "4. Apply Your Signature & Confirm Consent",
       "Next Steps"
     ],
-    "excerpt": "# Reviewing, Placing Your Signature & Completing Once you pass identity verification on https://sign.sendandsign.com.au, Step 2 and Step 3 unlock so you can read the agreement, choose any proposal options, place your signature, and complete execution. --- ## 1. Read Before Signing - Locked until loaded: The Electronic "
+    "excerpt": "# Reviewing, Signing & Completing Once you pass identity verification on https://sign.sendandsign.com.au, Step 2 and Step 3 unlock so you can read the agreement, choose any proposal options, add your signature, and complete execution. --- ## 1. Read Before Signing - Locked until loaded: The Electronic "
   },
   {
     "slug": "/docs/signing/decline-paper-and-evidence-pack",
