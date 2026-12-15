@@ -140,10 +140,10 @@
           </div>
         </div>
         <div class="shot-panel active" role="tabpanel" id="panel-wiz-1" aria-labelledby="tab-wiz-1">
-          <picture><source type="image/webp" srcset="assets/screens/env-step1-640.webp 640w, assets/screens/env-step1-1280.webp 1280w, assets/screens/env-step1.webp 1907w" sizes="(max-width: 600px) 82vw, (max-width: 1180px) 38vw, 504px"><img class="screenshot-shot" src="assets/screens/env-step1.png" alt="Step 1 of the New Document wizard in SharePoint: simple-contract notice, e-signature legal framework selector, SharePoint site and document library pickers, folder search and the Transform with Claude button." width="1907" height="872" loading="lazy"></picture>
+          <picture><source type="image/webp" srcset="assets/screens/env-step1-v2-640.webp 640w, assets/screens/env-step1-v2-1280.webp 1280w, assets/screens/env-step1-v2.webp 1917w" sizes="(max-width: 600px) 82vw, (max-width: 1180px) 38vw, 504px"><img class="screenshot-shot" src="assets/screens/env-step1-v2.png" alt="Step 1 of New Document in SharePoint: the Australian simple-contract notice, SharePoint site and document library pickers, two PDFs to choose from and the envelope summary." width="1917" height="868" loading="lazy"></picture>
         </div>
         <div class="shot-panel" role="tabpanel" id="panel-wiz-2" aria-labelledby="tab-wiz-2" hidden>
-          <picture><source type="image/webp" srcset="assets/screens/env-step2-640.webp 640w, assets/screens/env-step2-1280.webp 1280w, assets/screens/env-step2.webp 1917w" sizes="(max-width: 600px) 82vw, (max-width: 1180px) 38vw, 504px"><img class="screenshot-shot" src="assets/screens/env-step2.png" alt="Step 2 of the New Document wizard: selected document, agreement title, single or multiple signatures, recipient name and email, optional message and supporting attachments." width="1917" height="882" loading="lazy"></picture>
+          <picture><source type="image/webp" srcset="assets/screens/env-step2-v2-640.webp 640w, assets/screens/env-step2-v2-1280.webp 1280w, assets/screens/env-step2-v2.webp 1917w" sizes="(max-width: 600px) 82vw, (max-width: 1180px) 38vw, 504px"><img class="screenshot-shot" src="assets/screens/env-step2-v2.png" alt="Step 2 of New Document: the chosen PDF, agreement title, single or multiple signatures, whether you need to sign too, and the envelope summary with Send for signature." width="1917" height="872" loading="lazy"></picture>
         </div>
       </div>
     </div>
@@ -166,6 +166,9 @@
             <li><strong>Unsafe files refused:</strong> <code>.docx</code> only, up to 10 MB. Files with macros, passwords or externally linked content are rejected</li>
             <li>Only signed-in senders with a current licence can convert</li>
           </ul>
+        </div>
+        <div class="mt-lg">
+          <picture><source type="image/webp" srcset="assets/screens/word-to-pdf-640.webp 640w, assets/screens/word-to-pdf-1280.webp 1280w, assets/screens/word-to-pdf.webp 1916w" sizes="(max-width: 767px) 86vw, 1040px"><img class="screenshot-shot" src="assets/screens/word-to-pdf.png" alt="New Document in SharePoint after converting a Word file: the new PDF is selected, a note links to open it, and the box confirming it is correct is ticked." width="1916" height="871" loading="lazy"></picture>
         </div>
       </div>
     </div>
@@ -285,6 +288,7 @@
           <li>Automatic reminders every 2, 3, 5 or 7 days (or off), plus one-click reminders that issue a fresh link and retire the old one; links expire after 7 to 90 days (14 by default)</li>
           <li>Revoke any unused link with a clear confirmation step</li>
           <li><a class="text-link" href="#edit">Edit a sent envelope or re-issue a finished one</a> without starting from scratch</li>
+          <li>Full-width SharePoint pages, so the app uses your whole screen</li>
         </ul>
       </div>
       <div class="mockup-frame has-shot card-ochre reveal">
@@ -293,16 +297,20 @@
             <button class="tab" role="tab" id="tab-dash-trail" aria-controls="panel-dash-trail" aria-selected="true">Audit trail</button>
             <button class="tab" role="tab" id="tab-dash-sp" aria-controls="panel-dash-sp" aria-selected="false" tabindex="-1">SharePoint</button>
             <button class="tab" role="tab" id="tab-dash-teams" aria-controls="panel-dash-teams" aria-selected="false" tabindex="-1">Teams</button>
+            <button class="tab" role="tab" id="tab-dash-home" aria-controls="panel-dash-home" aria-selected="false" tabindex="-1">Home</button>
           </div>
         </div>
         <div class="shot-panel active" role="tabpanel" id="panel-dash-trail" aria-labelledby="tab-dash-trail">
-          <picture><source type="image/webp" srcset="assets/screens/audit-trail-v2-640.webp 640w, assets/screens/audit-trail-v2-1280.webp 1280w, assets/screens/audit-trail-v2.webp 1911w" sizes="(max-width: 600px) 82vw, (max-width: 1180px) 38vw, 504px"><img class="screenshot-shot" src="assets/screens/audit-trail-v2.png" alt="Send and Sign audit trail drawer in SharePoint showing the Signed status, origin folder, signed copy, Original and Signed SHA-256 fingerprints with Copy buttons, a Verify HTML Integrity button and a timestamped activity log." width="1911" height="867" loading="lazy"></picture>
+          <picture><source type="image/webp" srcset="assets/screens/audit-trail-v3-640.webp 640w, assets/screens/audit-trail-v3-1280.webp 1280w, assets/screens/audit-trail-v3.webp 1915w" sizes="(max-width: 600px) 82vw, (max-width: 1180px) 38vw, 504px"><img class="screenshot-shot" src="assets/screens/audit-trail-v3.png" alt="Audit trail panel in SharePoint showing the Signed status, origin folder, signed copy, original and signed SHA-256 fingerprints with Copy buttons and the sent, opened and signed history." width="1915" height="870" loading="lazy"></picture>
         </div>
         <div class="shot-panel" role="tabpanel" id="panel-dash-sp" aria-labelledby="tab-dash-sp" hidden>
-          <picture><source type="image/webp" srcset="assets/screens/hub-desktop-640.webp 640w, assets/screens/hub-desktop-1280.webp 1280w, assets/screens/hub-desktop.webp 1912w" sizes="(max-width: 600px) 82vw, (max-width: 1180px) 38vw, 504px"><img class="screenshot-shot" src="assets/screens/hub-desktop.png" alt="Send and Sign hub dashboard inside SharePoint Online with KPI cards for awaiting, signed, reminder sent and declined envelopes, plus active agreements with Open folder actions." width="1912" height="867" loading="lazy"></picture>
+          <picture><source type="image/webp" srcset="assets/screens/hub-desktop-v2-640.webp 640w, assets/screens/hub-desktop-v2-1280.webp 1280w, assets/screens/hub-desktop-v2.webp 1917w" sizes="(max-width: 600px) 82vw, (max-width: 1180px) 38vw, 504px"><img class="screenshot-shot" src="assets/screens/hub-desktop-v2.png" alt="Send and Sign dashboard filling a SharePoint page: counts of documents awaiting signature, signed, reminded and declined, above a list with recipients, status and actions." width="1917" height="868" loading="lazy"></picture>
         </div>
         <div class="shot-panel" role="tabpanel" id="panel-dash-teams" aria-labelledby="tab-dash-teams" hidden>
           <picture><source type="image/webp" srcset="assets/screens/teams-desktop-v2-640.webp 640w, assets/screens/teams-desktop-v2-1280.webp 1280w, assets/screens/teams-desktop-v2.webp 1912w" sizes="(max-width: 600px) 82vw, (max-width: 1180px) 38vw, 504px"><img class="screenshot-shot" src="assets/screens/teams-desktop-v2.png" alt="Send and Sign running as a personal app inside Microsoft Teams desktop with KPI tiles, signed envelopes and Open folder actions." width="1912" height="871" loading="lazy"></picture>
+        </div>
+        <div class="shot-panel" role="tabpanel" id="panel-dash-home" aria-labelledby="tab-dash-home" hidden>
+          <picture><source type="image/webp" srcset="assets/screens/home-desktop-640.webp 640w, assets/screens/home-desktop-1280.webp 1280w, assets/screens/home-desktop.webp 1917w" sizes="(max-width: 600px) 82vw, (max-width: 1180px) 38vw, 504px"><img class="screenshot-shot" src="assets/screens/home-desktop.png" alt="Send and Sign home page in SharePoint with buttons to send a document, open the dashboard, set branding and send yourself a test contract, above four steps showing how signing works." width="1917" height="873" loading="lazy"></picture>
         </div>
       </div>
     </div>
