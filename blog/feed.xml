@@ -6,7 +6,21 @@
     <atom:link href="https://sendandsign.com.au/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Practical guides on SharePoint e-signatures and Australian compliance for Microsoft 365 teams.</description>
     <language>en-au</language>
-    <lastBuildDate>Sat, 05 Dec 2026 01:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 01:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Office 365 Digital Signature: Three Ways to Get Documents Signed in Microsoft 365</title>
+      <link>https://sendandsign.com.au/blog/office-365-digital-signature</link>
+      <guid isPermaLink="true">https://sendandsign.com.au/blog/office-365-digital-signature</guid>
+      <pubDate>Wed, 16 Dec 2026 01:00:00 GMT</pubDate>
+      <category>Microsoft 365</category>
+      <category>Office 365</category>
+      <category>Microsoft 365 eSignature</category>
+      <category>SharePoint</category>
+      <category>Electronic signatures</category>
+      <category>Microsoft Marketplace</category>
+
+      <description>Word&#x27;s certificate signing, Microsoft 365 eSignature or a Marketplace app: what each one costs, who can sign and where the catches are.</description>
+    </item>
     <item>
       <title>How to Choose E-Signature Software: 6 Counter-Intuitive Business Takeaways</title>
       <link>https://sendandsign.com.au/blog/how-to-choose-e-signature-software</link>

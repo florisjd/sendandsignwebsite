@@ -186,7 +186,7 @@
       "ogTitle": "Send and Sign vs. Microsoft 365 eSignature, FuseSign, Annature & DocuSign",
       "image": "https://sendandsign.com.au/assets/hero/compare-v2-1920.jpg",
       "twitterTitle": "Compare SharePoint E-Signature Tools | Send and Sign",
-      "lastmod": "2026-12-11",
+      "lastmod": "2026-12-16",
       "priority": "0.8",
       "llms": {
         "section": "Product",
@@ -249,8 +249,34 @@
       "imageWidth": "1920",
       "imageHeight": "1080",
       "imageAlt": "A delighted clay-animated woman holds up a document icon from an open timber wardrobe full of app icons that still have blank price tags attached.",
-      "lastmod": "2026-12-05",
+      "lastmod": "2026-12-16",
       "priority": "0.8"
+    },
+    {
+      "file": "blog/office-365-digital-signature.html",
+      "path": "/blog/office-365-digital-signature",
+      "title": "Office 365 Digital Signature: 3 Ways to Get Documents Signed",
+      "description": "Need an Office 365 digital signature? Compare Word's built-in signing, Microsoft 365 eSignature and Marketplace apps, with real costs and catches.",
+      "author": "Send and Sign Team",
+      "ogType": "article",
+      "ogTitle": "Office 365 Digital Signature: Three Ways to Get Documents Signed in Microsoft 365",
+      "image": "https://sendandsign.com.au/assets/blog/office-365-digital-signature-1920.jpg",
+      "imageWidth": "1920",
+      "imageHeight": "1080",
+      "imageAlt": "A clay-animated office worker studies three small arched doorways on his desk, marked with a wax seal, a cloud and a paper plane.",
+      "published": "2026-12-16T09:00:00+08:00",
+      "modified": "2026-12-16T09:00:00+08:00",
+      "section": "Microsoft 365",
+      "tags": [
+        "Office 365",
+        "Microsoft 365 eSignature",
+        "SharePoint",
+        "Electronic signatures",
+        "Microsoft Marketplace"
+      ],
+      "lastmod": "2026-12-16",
+      "priority": "0.8",
+      "sitemapImage": true
     },
     {
       "file": "blog/how-to-choose-e-signature-software.html",
@@ -368,7 +394,7 @@
         "ETA 1999",
         "Power Automate"
       ],
-      "lastmod": "2026-11-27",
+      "lastmod": "2026-12-16",
       "priority": "0.8",
       "sitemapImage": true,
       "llms": {
