@@ -725,7 +725,20 @@ textarea.text-input { min-height: 120px; resize: vertical; }
 
 @media (max-width: 1080px) {
   .nav-links, .nav-cta .btn-text { display: none; }
+  /* the empty <nav> would still add a flex gap and push the menu button off screen on phones */
+  .top-nav nav { display: none; }
   .nav-toggle { display: inline-flex; }
+}
+
+@media (max-width: 480px) {
+  .top-nav .container { gap: 12px; }
+  .nav-cta { gap: 12px; }
+  .nav-cta .btn-primary { padding: 12px 16px; }
+}
+
+/* very narrow phones: the Book a demo button is also in the mobile menu */
+@media (max-width: 360px) {
+  .nav-cta .btn-primary { display: none; }
 }
 
 @media (max-width: 767px) {
